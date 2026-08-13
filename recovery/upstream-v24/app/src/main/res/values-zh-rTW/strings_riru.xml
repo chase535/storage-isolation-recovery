@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="riru_not_found">未安裝/未被載入</string>
-    <string name="riru_unknown_version">未知（版本號 %d）</string>
-</resources>

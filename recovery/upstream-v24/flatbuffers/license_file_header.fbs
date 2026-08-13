@@ -1,7 +1,0 @@
-namespace License;
-
-table LicenseFileHeader {
-  version:ubyte;
-}
-
-root_type LicenseFileHeader;

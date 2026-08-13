@@ -1,7 +1,0 @@
-namespace RequestHandler;
-
-table CheckProcessReply {
-  license:ubyte;
-}
-
-root_type CheckProcessReply;

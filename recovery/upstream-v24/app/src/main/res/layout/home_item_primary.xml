@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/MainItemStyle.PrimaryItem"
-    android:layout_marginBottom="8dp"
-    android:gravity="center_vertical">
-
-    <include layout="@layout/home_item_inner" />
-
-</LinearLayout>

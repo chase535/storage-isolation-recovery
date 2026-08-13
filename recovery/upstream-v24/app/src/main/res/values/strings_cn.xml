@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="payment_alipay_not_ready" translatable="false">尚未获取到购买信息，请稍后再试。\n如果长时间仍未可用，请尝试更换网络环境并检查是否可以访问 api.rikka.app 后重新进入该页面。</string>
-
-</resources>

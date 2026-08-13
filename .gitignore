@@ -1,9 +1,6 @@
+/.gradle/
+/**/build/
 /out/
-/.cache/
-/reconstruction/core/build/
-/recovery/storageredirect-v24-history.bundle
-*.recovered.zip
-*.patched.zip
 
 # Editors and host build products
 .idea/
@@ -11,7 +8,6 @@
 *.iml
 .DS_Store
 **/.gradle/
-**/build/
 **/.cxx/
 **/cmake-build-*/
 

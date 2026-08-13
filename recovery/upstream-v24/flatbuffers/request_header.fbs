@@ -1,8 +1,0 @@
-namespace RequestHandler;
-
-table RequestHeader {
-  action:ubyte;
-  token:string (required);
-}
-
-root_type RequestHeader;

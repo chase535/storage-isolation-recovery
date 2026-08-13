@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources">
-    <string name="permission_group_label" translatable="false">@string/app_name</string>
-    <string name="permission_group_description">read configuration from \"Storage Isolation\"</string>
-    <string name="permission_label">read Storage Isolation configuration</string>
-    <string name="permission_description">Allow the app to read configuration from \"Storage Isolation\".</string>
-</resources>
