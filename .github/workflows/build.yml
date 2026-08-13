@@ -1,4 +1,4 @@
-name: CI
+name: Build
 
 on:
   push:
@@ -18,18 +18,17 @@ jobs:
   verify-and-build:
     name: Verify recovery and build ZIP
     runs-on: ubuntu-22.04
-    timeout-minutes: 35
 
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Set up JDK 17
-        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        uses: actions/setup-java@v5
         with:
-          distribution: temurin
+          distribution: zulu
           java-version: '17'
 
       - name: Install host dependencies
@@ -63,7 +62,7 @@ jobs:
 
       - name: Cache fixed Android framework jar
         id: android-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/android-all-13-robolectric-9030017.jar
           key: android-all-13-robolectric-9030017-6e67dca8
@@ -85,7 +84,7 @@ jobs:
           echo '6e67dca81d30295e31ee6a28cfb601b6b66aaeaee51a92386ed099a64cea5996  '"$ANDROID_ALL_JAR" | sha256sum -c -
 
       - name: Cache fixed Smali dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache@v6
         with:
           path: .cache/smali-3.0.9
           key: smali-3.0.9-${{ hashFiles('tools/fetch-smali.sh') }}
@@ -110,7 +109,7 @@ jobs:
           )
 
       - name: Upload recovered module
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@v7
         with:
           name: storage-isolation-v29-recovered-${{ github.sha }}
           path: |
@@ -118,4 +117,3 @@ jobs:
             out/storage-isolation-zygisk-v29.0.1-recovered.zip.sha256
           if-no-files-found: error
           compression-level: 0
-          retention-days: 14
