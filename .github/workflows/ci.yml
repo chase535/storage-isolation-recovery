@@ -17,7 +17,7 @@ concurrency:
 jobs:
   verify-and-build:
     name: Verify recovery and build ZIP
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 35
 
     steps:

@@ -55,7 +55,7 @@
 
 ## 持续集成
 
-GitHub Actions 配置位于 `.github/workflows/ci.yml`。它在固定的 Ubuntu 24.04 与
+GitHub Actions 配置位于 `.github/workflows/ci.yml`。它在固定的 Ubuntu 22.04 与
 JDK 17 环境中运行完整 host/provenance 测试，校验固定哈希的 Android framework
 编译依赖，随后生成确定性的恢复模块 ZIP 并作为 14 天保留的私有 workflow artifact
 上传。Actions 使用最小 `contents: read` 权限，第三方 action 均固定到 commit SHA。
