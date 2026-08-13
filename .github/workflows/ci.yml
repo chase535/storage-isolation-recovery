@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ANDROID_ALL_JAR: ${{ runner.temp }}/android-all-13-robolectric-9030017.jar
+
+jobs:
+  verify-and-build:
+    name: Verify recovery and build ZIP
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install host dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            binutils bubblewrap ca-certificates cmake curl diffutils file \
+            findutils g++ git grep make ripgrep sed tar unzip zip
+
+      - name: Verify private publish scope
+        run: |
+          if git ls-files --error-unmatch \
+            recovery/storageredirect-v24-history.bundle >/dev/null 2>&1; then
+            echo '::error::Credential-bearing historical bundle must not be tracked'
+            exit 1
+          fi
+
+      - name: Verify native-analysis sandbox
+        run: |
+          bwrap --unshare-all --die-with-parent --new-session --clearenv \
+            --cap-drop ALL \
+            --ro-bind /usr /usr \
+            --ro-bind /lib /lib \
+            --ro-bind /lib64 /lib64 \
+            --proc /proc \
+            --dev /dev \
+            --tmpfs /tmp \
+            /usr/bin/true
+
+      - name: Cache fixed Android framework jar
+        id: android-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.ANDROID_ALL_JAR }}
+          key: android-all-13-robolectric-9030017-6e67dca8
+
+      - name: Download fixed Android framework jar
+        if: steps.android-cache.outputs.cache-hit != 'true'
+        run: |
+          curl --fail --location --retry 3 --retry-all-errors \
+            --connect-timeout 15 --max-time 600 \
+            --output "$ANDROID_ALL_JAR" \
+            https://repo.maven.apache.org/maven2/org/robolectric/android-all/13-robolectric-9030017/android-all-13-robolectric-9030017.jar
+
+      - name: Verify Android framework jar
+        run: |
+          echo '6e67dca81d30295e31ee6a28cfb601b6b66aaeaee51a92386ed099a64cea5996  '"$ANDROID_ALL_JAR" | sha256sum -c -
+
+      - name: Cache fixed Smali dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/smali-3.0.9
+          key: smali-3.0.9-${{ hashFiles('tools/fetch-smali.sh') }}
+
+      - name: Fetch and verify fixed Smali dependencies
+        run: ./tools/fetch-smali.sh
+
+      - name: Run host and provenance suite
+        run: ./tests/run.sh
+
+      - name: Build deterministic module ZIP
+        run: |
+          ./tools/repack-release.sh \
+            storage-isolation-zygisk-v29.0.1-release.zip \
+            out/storage-isolation-zygisk-v29.0.1-recovered.zip
+          sha256sum out/storage-isolation-zygisk-v29.0.1-recovered.zip \
+            > out/storage-isolation-zygisk-v29.0.1-recovered.zip.sha256
+
+      - name: Upload recovered module
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: storage-isolation-v29-recovered-${{ github.sha }}
+          path: |
+            out/storage-isolation-zygisk-v29.0.1-recovered.zip
+            out/storage-isolation-zygisk-v29.0.1-recovered.zip.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

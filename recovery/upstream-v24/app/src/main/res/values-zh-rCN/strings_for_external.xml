@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources">
+    <string name="permission_group_description">从“存储空间隔离”读取配置</string>
+    <string name="permission_label">读取存储空间隔离配置</string>
+    <string name="permission_description">允许应用从“存储空间隔离”读取配置。</string>
+</resources>

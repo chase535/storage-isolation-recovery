@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <DisabledSwitchPreference
+        android:enabled="false"
+        android:key="module_early_start"
+        android:summary="@string/settings_enhance_module_early_start_summary"
+        android:title="@string/settings_enhance_module_early_start"
+        android:widgetLayout="@layout/preference_disabled_switch" />
+
+    <DisabledSwitchPreference
+        android:enabled="false"
+        android:key="module_block_remount"
+        android:summary="@string/settings_enhance_block_remount_summary"
+        android:title="@string/settings_enhance_block_remount"
+        android:widgetLayout="@layout/preference_disabled_switch" />
+
+    <SwitchPreference
+        android:defaultValue="true"
+        android:enabled="false"
+        android:key="new_app_notification"
+        android:summary="@string/settings_package_added_notification_summary"
+        android:title="@string/settings_package_added_notification"
+        app:dividerBelowVisibility="enforced"/>
+
+    <DisabledSwitchPreference
+        android:enabled="false"
+        android:key="module_stop"
+        android:summary="@string/settings_enhance_module_stop_summary"
+        android:title="@string/settings_enhance_module_stop"
+        android:widgetLayout="@layout/preference_disabled_switch" />
+
+    <SwitchPreference
+        android:enabled="false"
+        android:key="module_file_monitor"
+        android:summary="@string/settings_enhance_module_file_monitor_summary"
+        android:title="@string/settings_enhance_module_file_monitor" />
+
+    <SwitchPreference
+        android:enabled="false"
+        android:key="module_fix_rename"
+        android:summary="@string/settings_enhance_module_fix_rename_summary"
+        android:title="@string/settings_enhance_module_fix_rename" />
+
+    <SwitchPreference
+        android:enabled="false"
+        android:key="module_fix_interaction"
+        android:summary="@string/settings_enhance_module_fix_interaction_summary"
+        android:title="@string/settings_enhance_module_fix_interaction" />
+
+    <!--<SwitchPreference
+        android:dependency="module_fix_interaction"
+        android:disableDependentsState="false"
+        android:enabled="false"
+        android:key="module_fix_interaction_show_toast"
+        android:summary="@string/settings_enhance_module_fix_interaction_show_toast_summary"
+        android:title="@string/settings_enhance_module_fix_interaction_show_toast" />-->
+
+    <SwitchPreference
+        android:enabled="false"
+        android:key="module_disable_export_notification"
+        android:summary="@string/settings_disable_export_notification_summary"
+        android:title="@string/settings_disable_export_notification" />
+
+</PreferenceScreen>

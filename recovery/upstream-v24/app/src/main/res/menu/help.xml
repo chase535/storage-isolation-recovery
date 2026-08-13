@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/action_system_info"
+        android:showAsAction="never"
+        android:title="@string/system_info" />
+
+    <item
+        android:id="@+id/action_changelog"
+        android:showAsAction="never"
+        android:title="@string/action_changelog" />
+
+    <item
+        android:id="@+id/action_about"
+        android:showAsAction="never"
+        android:title="@string/helplib_action_about" />
+
+</menu>

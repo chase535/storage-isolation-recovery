@@ -1,0 +1,22 @@
+# executed 21 decryptors
+0x4e90  /proc/%d/cmdline
+0x4eb0  excel %s failed with %d: %s
+0x4ecc  --from-zygisk
+0x4eda  execute %s...
+0x4ee8  found %s
+0x4ef1  %s/%s
+0x4ef7  daemon-v%d
+0x4f10  %s not exists, wait 1s
+0x4f30  /data/adb/storage-isolation/bin
+0x4f50  zygote64
+0x4f59  mode=0755
+0x4f63  tmpfs
+0x4f70  /data/adb/storage-isolation/.tmp
+0x4fa0  KernelSU not found, should be Magisk!
+0x4fd0  KernelSU detected!
+0x4ff0  StorageRedirectStarter
+0x500c  /proc
+0x5012  zygisksu
+0x5020  readlink failed with %d: %s
+0x5040  StorageRedirectInject
+0x5056  /proc/self/exe

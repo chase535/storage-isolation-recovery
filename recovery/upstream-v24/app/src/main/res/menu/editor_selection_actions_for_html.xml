@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/action_bold"
+        android:title="@string/bold"
+        android:icon="@drawable/ic_format_bold_24dp"
+        android:menuCategory="container"
+        android:orderInCategory="100"/>
+
+    <item
+        android:id="@+id/action_italic"
+        android:title="@string/italic"
+        android:icon="@drawable/ic_format_italic_24dp"
+        android:menuCategory="container"
+        android:orderInCategory="100"/>
+
+</menu>

@@ -1,0 +1,23 @@
+# Alternative reading map: v24 class lineage -> v29 DEX class.
+#
+# Every entry below has a direct structural/behavioral v24 correspondent.
+# This file does NOT prove that v29 retained the v24 private identifier. Do not
+# combine it with recovered-r8.map or use it as a release obfuscation mapping.
+
+moe.shizuku.redirectstorage.binder.ServiceManagerProxy -> rikka.storageisolation.u0:
+moe.shizuku.redirectstorage.binder.IBinderWrapper -> rikka.storageisolation.h0:
+moe.shizuku.redirectstorage.binder.BinderWrapper -> rikka.storageisolation.e:
+moe.shizuku.redirectstorage.binder.Transaction -> rikka.storageisolation.g1:
+moe.shizuku.redirectstorage.binder.TransactionCodeExporter -> rikka.storageisolation.h1:
+moe.shizuku.redirectstorage.proxy.HookedBinderProxy -> rikka.storageisolation.g0:
+moe.shizuku.redirectstorage.proxy.provider.ContentProviderProxyV26 -> rikka.storageisolation.o:
+moe.shizuku.redirectstorage.proxy.provider.ContentProviderProxyV30 -> rikka.storageisolation.q:
+moe.shizuku.redirectstorage.proxy.provider.MediaProviderProxy -> rikka.storageisolation.q0:
+moe.shizuku.redirectstorage.proxy.provider.DownloadProviderProxy -> rikka.storageisolation.v:
+moe.shizuku.redirectstorage.proxy.vold.VoldProxyV28 -> rikka.storageisolation.l1:
+moe.shizuku.redirectstorage.proxy.vold.VoldProxy -> rikka.storageisolation.m1:
+moe.shizuku.redirectstorage.server.StorageIsolationBridgeService -> rikka.storageisolation.a1:
+moe.shizuku.redirectstorage.server.PackageReceiver -> rikka.storageisolation.s0:
+moe.shizuku.redirectstorage.utils.ParcelUtils -> rikka.storageisolation.t0:
+moe.shizuku.redirectstorage.utils.Logger -> rikka.storageisolation.m0:
+moe.shizuku.redirectstorage.utils.RomUtils -> rikka.storageisolation.f:

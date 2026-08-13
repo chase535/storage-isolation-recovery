@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <rikka.widget.borderview.BorderRecyclerView
+        android:id="@android:id/list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/rd_activity_horizontal_margin"
+        android:paddingTop="?actionBarSize"
+        android:paddingEnd="@dimen/rd_activity_horizontal_margin"
+        android:scrollbarStyle="insideOverlay"
+        android:scrollbars="vertical"
+        app:borderBottomVisibility="never"
+        app:borderTopDrawable="@null"
+        app:borderTopVisibility="whenTop"
+        app:fastScrollHorizontalThumbDrawable="?android:fastScrollThumbDrawable"
+        app:fastScrollHorizontalTrackDrawable="?android:fastScrollTrackDrawable"
+        app:fastScrollVerticalThumbDrawable="?android:fastScrollThumbDrawable"
+        app:fastScrollVerticalTrackDrawable="?android:fastScrollTrackDrawable"
+        app:fitSystemWindowsInsets="top|bottom"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:visbility="visible" />
+
+    <include
+        android:id="@+id/help_button"
+        layout="@layout/app_detail_help_button"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+</FrameLayout>

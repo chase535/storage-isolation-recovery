@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/backup_title">
+
+        <Preference android:key="create_backup"
+            android:title="@string/create_new_backup_file_title"
+            android:summary="@string/create_new_backup_file_summary"
+            android:icon="@drawable/ic_file_color_text_tertiary_24dp"
+            app:dividerBelowVisibility="forbidden"/>
+
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/restore_title">
+
+        <Preference android:key="restore"
+            android:title="@string/restore_from_file_title"
+            android:summary="@string/restore_from_file_summary"
+            android:icon="@drawable/ic_restore_color_text_tertiary_24dp"
+            app:dividerBelowVisibility="enforced"/>
+
+    </PreferenceCategory>
+
+    <Preference android:key="help"
+        android:summary="@string/backup_restore_document_help"
+        android:icon="@drawable/ic_settings_info_outline_24dp"/>
+
+</PreferenceScreen>

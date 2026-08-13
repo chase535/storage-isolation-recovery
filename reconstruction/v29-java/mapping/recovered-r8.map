@@ -1,0 +1,227 @@
+# Recovered semantic map for the v29.0.1 DEX.
+#
+# Direction is ProGuard/R8 standard: recovered semantic name -> DEX name.
+# This is NOT the lost original mapping.txt.  See class-map.tsv for the
+# evidence and confidence of every class name.
+
+rikka.parcelablelist.ParcelableListSlice -> rikka.parcelablelist.ParcelableListSlice:
+rikka.parcelablelist.ParcelableListSlice$1 -> rikka.parcelablelist.ParcelableListSlice$a:
+rikka.storageisolation.DownloadProviderProcess -> rikka.storageisolation.DownloadProviderProcess:
+rikka.storageisolation.DownloadProviderProcess$ActivityManagerHook -> rikka.storageisolation.DownloadProviderProcess$a:
+rikka.storageisolation.ManagerApplicationProcess -> rikka.storageisolation.ManagerApplicationProcess:
+rikka.storageisolation.MediaProviderProcess -> rikka.storageisolation.MediaProviderProcess:
+rikka.storageisolation.MediaProviderProcess$ActivityManagerHook -> rikka.storageisolation.MediaProviderProcess$a:
+rikka.storageisolation.ModulePackageConfig -> rikka.storageisolation.ModulePackageConfig:
+    java.lang.String packageName -> a
+    int uid -> b
+    int targetSdkVersion -> c
+    int flags -> d
+    java.lang.String targetPath -> e
+    java.util.ArrayList accessibleFolders -> f
+    android.util.ArraySet mounts -> g
+    android.util.ArraySet observers -> h
+    android.util.ArraySet readPairSet(android.os.Parcel) -> a
+    void writePairSet(android.os.Parcel,android.util.ArraySet) -> b
+rikka.storageisolation.ModulePackageConfig$Creator -> rikka.storageisolation.ModulePackageConfig$a:
+rikka.storageisolation.SystemProcess -> rikka.storageisolation.SystemProcess:
+    rikka.storageisolation.SystemServerBridge BRIDGE -> c
+    java.util.ArrayList REQUIRED_SERVICES -> d
+    java.util.ArrayList pendingServices -> b
+rikka.storageisolation.ActivityManagerInterceptor -> rikka.storageisolation.a:
+    java.util.HashSet INTERCEPTED_CODES -> c
+    android.app.IActivityManager original -> a
+    rikka.storageisolation.ActivityManagerBinderHook owner -> b
+    boolean isTransactionIntercepted(int) -> b
+rikka.storageisolation.ActivityManagerBinderHook -> rikka.storageisolation.b:
+    rikka.storageisolation.ActivityManagerInterceptor interceptor -> b
+    void onContentProviderPublished(android.app.ContentProviderHolder) -> a
+org.lsposed.hiddenapibypass.Helper$HandleInfo -> rikka.storageisolation.a0:
+rikka.storageisolation.SystemServerBridge -> rikka.storageisolation.a1:
+    java.util.Set isolatedUids -> a
+    java.util.concurrent.atomic.AtomicBoolean serviceReady -> b
+    android.os.IBinder coreService -> c
+    boolean onTransact(android.os.Parcel,android.os.Parcel) -> a
+org.lsposed.hiddenapibypass.Helper$InvokeStub -> rikka.storageisolation.b0:
+rikka.storageisolation.ConfigServiceClient$DispatchRunnable -> rikka.storageisolation.b1:
+androidx.collection.ArrayMap -> rikka.storageisolation.c:
+androidx.collection.ArrayMap$EntrySet -> rikka.storageisolation.c$a:
+androidx.collection.ArrayMap$KeyIterator -> rikka.storageisolation.c$b:
+androidx.collection.ArrayMap$KeySet -> rikka.storageisolation.c$c:
+androidx.collection.ArrayMap$MapIterator -> rikka.storageisolation.c$d:
+androidx.collection.ArrayMap$ValueCollection -> rikka.storageisolation.c$e:
+androidx.collection.ArrayMap$ValueIterator -> rikka.storageisolation.c$f:
+org.lsposed.hiddenapibypass.Helper$MethodHandleImpl -> rikka.storageisolation.c0:
+rikka.storageisolation.ConfigServiceClient$ServiceDeathRecipient -> rikka.storageisolation.c1:
+rikka.parcelablelist.BaseParcelableListSlice -> rikka.storageisolation.d:
+    java.util.List list -> a
+    void writeChunk(java.util.Iterator,android.os.Parcel,int) -> a
+rikka.parcelablelist.BaseParcelableListSlice$1 -> rikka.storageisolation.d$a:
+org.lsposed.hiddenapibypass.Helper$NeverCall -> rikka.storageisolation.d0:
+rikka.storageisolation.ConfigServiceClient -> rikka.storageisolation.d1:
+    java.util.Map configsByUid -> a
+    rikka.storageisolation.CoreService service -> b
+    rikka.storageisolation.ConfigServiceClient$ConnectRunnable connectRunnable -> c
+    rikka.storageisolation.ConfigServiceClient$ConfigCallback callback -> d
+    rikka.storageisolation.ModulePackageConfig getEnabledConfig(int) -> a
+    java.lang.String configKeyForUid(int) -> b
+    void withService(rikka.storageisolation.ConfigServiceClient$ServiceConsumer) -> c
+rikka.storageisolation.ConfigServiceClient$ConnectRunnable -> rikka.storageisolation.d1$a:
+rikka.storageisolation.ConfigServiceClient$ConfigCallback -> rikka.storageisolation.d1$b:
+rikka.storageisolation.ConfigServiceClient$HandlerHolder -> rikka.storageisolation.d1$c:
+rikka.storageisolation.ConfigServiceClient$ServiceConsumer -> rikka.storageisolation.d1$d:
+    void accept(rikka.storageisolation.CoreService) -> a
+rikka.storageisolation.ForwardingLocalBinder -> rikka.storageisolation.e:
+    android.os.Binder original -> a
+rikka.storageisolation.MethodHandlesApiModelOutline -> rikka.storageisolation.e0:
+rikka.storageisolation.PackageReceiver$RegisterRunnable -> rikka.storageisolation.e1:
+rikka.storageisolation.RomUtils -> rikka.storageisolation.f:
+org.lsposed.hiddenapibypass.HiddenApiBypass -> rikka.storageisolation.f0:
+    java.lang.Object invokeBypass(java.lang.Class,java.lang.Object,java.lang.String,java.lang.Object[]) -> a
+    void addHiddenApiExemptions(java.lang.String[]) -> b
+rikka.storageisolation.LazyServiceBinder -> rikka.storageisolation.f1:
+    rikka.storageisolation.LazyServiceBinder$Factory factory -> a
+    android.os.IBinder binder -> b
+    android.content.pm.IPackageManager service -> c
+    android.os.IInterface getServiceInterface() -> a
+    android.os.IBinder getBinder() -> c
+rikka.storageisolation.LazyServiceBinder$Factory -> rikka.storageisolation.f1$a:
+rikka.storageisolation.MergedRuntimeState -> rikka.storageisolation.g:
+    int moduleVersionCode -> c
+    java.lang.String moduleVersionName -> d
+    java.lang.String moduleVariant -> e
+    java.lang.String externalStoragePath -> f
+    java.lang.String getExternalStoragePath() -> a
+    java.lang.String getExternalStoragePrefix() -> b
+    boolean startsWithIgnoreCase(java.lang.String,java.lang.String) -> c
+rikka.storageisolation.InterceptableBinder -> rikka.storageisolation.g0:
+    boolean isTransactionIntercepted(int) -> b
+rikka.storageisolation.InterceptTransaction -> rikka.storageisolation.g1:
+rikka.storageisolation.ProviderOperationInterceptor -> rikka.storageisolation.h:
+    void onBulkInsert(rikka.storageisolation.BulkInsertRequest) -> a
+    void onUpdate(rikka.storageisolation.UpdateRequest) -> b
+    void onInsert(rikka.storageisolation.InsertRequest) -> c
+    void onQuery(rikka.storageisolation.QueryRequest) -> d
+    void onDelete(rikka.storageisolation.DeleteRequest) -> e
+rikka.storageisolation.ForwardingBinder -> rikka.storageisolation.h0:
+    android.os.IBinder original -> a
+rikka.storageisolation.BinderTransactionCodeResolver -> rikka.storageisolation.h1:
+    java.lang.Object generatedProxy -> a
+    rikka.storageisolation.BinderTransactionCodeResolver$RecordingBinder recordingBinder -> b
+    java.util.HashSet resolve(java.lang.Class,java.lang.Class) -> a
+    java.util.HashSet resolveAnnotated(java.lang.Class,java.lang.String) -> b
+rikka.storageisolation.BinderTransactionCodeResolver$RecordingBinder -> rikka.storageisolation.h1$a:
+    int lastCode -> a
+rikka.storageisolation.BulkInsertRequest -> rikka.storageisolation.i:
+    java.lang.String callingPackage -> a
+    android.net.Uri uri -> b
+    android.content.ContentValues[] values -> c
+rikka.storageisolation.CoreService -> rikka.storageisolation.i0:
+    void registerApplication(rikka.storageisolation.ConfigServiceClient$ConfigCallback) -> a
+    void reportEvent(java.lang.String,java.lang.String,java.lang.String,int) -> c
+rikka.storageisolation.CoreService$Stub -> rikka.storageisolation.i0$a:
+rikka.storageisolation.CoreService$Stub$Proxy -> rikka.storageisolation.i0$a$a:
+androidx.versionedparcelable.VersionedParcel -> rikka.storageisolation.i1:
+rikka.storageisolation.DeleteRequest -> rikka.storageisolation.j:
+    java.lang.String callingPackage -> a
+    android.net.Uri uri -> b
+    java.lang.String selection -> c
+    java.lang.String[] selectionArgs -> d
+    android.os.Bundle queryArgs -> e
+rikka.storageisolation.StorageIsolationApplicationStub -> rikka.storageisolation.j0:
+androidx.versionedparcelable.VersionedParcelParcel -> rikka.storageisolation.j1:
+rikka.storageisolation.InsertRequest -> rikka.storageisolation.k:
+    java.lang.String callingPackage -> a
+    android.net.Uri uri -> b
+    android.content.ContentValues values -> c
+    boolean shortCircuited -> d
+    android.net.Uri result -> e
+rikka.storageisolation.IconApiModelOutline -> rikka.storageisolation.k0:
+androidx.versionedparcelable.VersionedParcelable -> rikka.storageisolation.k1:
+rikka.storageisolation.QueryRequest -> rikka.storageisolation.l:
+    android.content.AttributionSource attributionSource -> a
+    java.lang.String callingPackage -> b
+    java.lang.String attributionTag -> c
+    android.net.Uri uri -> d
+    java.lang.String[] projection -> e
+    java.lang.String selection -> f
+    java.lang.String[] selectionArgs -> g
+    android.os.Bundle queryArgs -> h
+    android.os.ICancellationSignal cancellationSignal -> i
+    android.content.IContentProvider originalProvider -> j
+    boolean queried -> k
+    android.database.Cursor result -> l
+    android.database.Cursor queryOriginal() -> a
+androidx.collection.IndexBasedArrayIterator -> rikka.storageisolation.l0:
+rikka.storageisolation.VoldInterceptor -> rikka.storageisolation.l1:
+    android.os.IVold original -> a
+    java.util.HashSet INTERCEPTED_CODES -> b
+    boolean isTransactionIntercepted(int) -> b
+rikka.storageisolation.UpdateRequest -> rikka.storageisolation.m:
+    java.lang.String callingPackage -> a
+    android.net.Uri uri -> b
+    android.content.ContentValues values -> c
+    android.os.Bundle queryArgs -> d
+rikka.storageisolation.Logger -> rikka.storageisolation.m0:
+    java.lang.String tag -> a
+    rikka.storageisolation.Logger INSTANCE -> b
+    void debug(java.lang.String,java.lang.Object[]) -> a
+    void warn(java.lang.String) -> b
+    void warn(java.lang.String,java.lang.Object[]) -> c
+    void warn(java.lang.Throwable,java.lang.String,java.lang.Object[]) -> d
+rikka.storageisolation.VoldBinderHook -> rikka.storageisolation.m1:
+    rikka.storageisolation.VoldInterceptor interceptor -> b
+    java.util.LinkedHashMap MOUNT_MODES -> c
+rikka.storageisolation.ContentProviderFacade -> rikka.storageisolation.n:
+    rikka.storageisolation.ContentProviderBinderHook binder -> a
+rikka.storageisolation.ProviderEventCallback1 -> rikka.storageisolation.n0:
+rikka.storageisolation.ContentProviderStubApi26 -> rikka.storageisolation.o:
+    android.content.IContentProvider original -> a
+    rikka.storageisolation.ProviderOperationInterceptor interceptor -> b
+    java.util.HashSet INTERCEPTED_CODES -> c
+rikka.storageisolation.ProviderEventCallback2 -> rikka.storageisolation.o0:
+rikka.storageisolation.ReflectiveContentProviderFactory -> rikka.storageisolation.p:
+rikka.storageisolation.ProviderEventCallback3 -> rikka.storageisolation.p0:
+rikka.storageisolation.ContentProviderStubApi30 -> rikka.storageisolation.q:
+    android.content.IContentProvider original -> a
+    rikka.storageisolation.ProviderOperationInterceptor interceptor -> b
+    java.util.HashSet INTERCEPTED_CODES -> c
+rikka.storageisolation.MediaProviderInterceptor -> rikka.storageisolation.q0:
+    rikka.storageisolation.MediaProviderInterceptor INSTANCE -> a
+rikka.storageisolation.MediaProviderInterceptor$MediaCursor -> rikka.storageisolation.q0$a:
+rikka.storageisolation.ContentProviderStubApi31 -> rikka.storageisolation.r:
+    android.content.IContentProvider original -> a
+    rikka.storageisolation.ProviderOperationInterceptor interceptor -> b
+    java.util.HashSet INTERCEPTED_CODES -> c
+rikka.storageisolation.ProcessIdentity -> rikka.storageisolation.r0:
+    int UID -> a
+rikka.storageisolation.ContentProviderBinderHook -> rikka.storageisolation.s:
+    android.content.ContentProviderNative interceptorStub -> b
+rikka.storageisolation.PackageReceiver -> rikka.storageisolation.s0:
+    rikka.storageisolation.PackageReceiver$Receiver RECEIVER -> a
+rikka.storageisolation.PackageReceiver$Receiver -> rikka.storageisolation.s0$a:
+rikka.storageisolation.CrossProcessCursorWrapper -> rikka.storageisolation.t:
+    android.database.CrossProcessCursor delegate -> a
+rikka.storageisolation.NativeParcelCompat -> rikka.storageisolation.t0:
+    java.lang.reflect.Method obtainMethod -> a
+    android.os.Parcel obtainFromNativePointer(long) -> a
+rikka.storageisolation.ProviderEventCallback0 -> rikka.storageisolation.u:
+rikka.storageisolation.ServiceManagerHook -> rikka.storageisolation.u0:
+    android.os.IServiceManager original -> a
+    void onServiceAdded(java.lang.String) -> a
+    android.os.IBinder onServiceAdding(java.lang.String,android.os.IBinder) -> b
+    android.os.IBinder onServiceLookup(java.lang.String,android.os.IBinder) -> c
+rikka.storageisolation.DownloadProviderInterceptor -> rikka.storageisolation.v:
+    rikka.storageisolation.DownloadProviderInterceptor INSTANCE -> a
+rikka.storageisolation.DownloadProviderInterceptor$DownloadCursor -> rikka.storageisolation.v$a:
+rikka.storageisolation.PackageManagerAsInterfaceFactory -> rikka.storageisolation.v0:
+rikka.storageisolation.FileNameSanitizer -> rikka.storageisolation.w:
+    java.lang.String sanitize(java.lang.String) -> a
+rikka.storageisolation.PackageManagerHolder -> rikka.storageisolation.w0:
+    rikka.storageisolation.LazyServiceBinder PACKAGE_MANAGER -> a
+org.lsposed.hiddenapibypass.Helper$AccessibleObject -> rikka.storageisolation.x:
+androidx.collection.SimpleArrayMap -> rikka.storageisolation.x0:
+org.lsposed.hiddenapibypass.Helper$Class -> rikka.storageisolation.y:
+rikka.storageisolation.StorageIsolationApplicationCallback -> rikka.storageisolation.y0:
+org.lsposed.hiddenapibypass.Helper$Executable -> rikka.storageisolation.z:
+rikka.storageisolation.SystemServerBridge$CoreServiceDeathRecipient -> rikka.storageisolation.z0:
+org.lsposed.hiddenapibypass.Helper$MethodHandle -> org.lsposed.hiddenapibypass.a:

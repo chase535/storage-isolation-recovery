@@ -1,0 +1,10 @@
+namespace License;
+
+table LicenseFile {
+  instance_id:string (required);
+  google:string;
+  alipay:string;
+  redeem:string;
+}
+
+root_type LicenseFile;

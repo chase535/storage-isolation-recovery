@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:animateLayoutChanges="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="top"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <rikka.html.widget.HtmlCompatTextView
+            android:id="@+id/status_text_folders"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1"
+            android:textColor="?android:textColorPrimary"
+            android:textSize="14sp"
+            tools:text="Current location: Storage root/Android/data/moe.shizuku.file.monitor" />
+
+        <ImageView
+            android:id="@+id/back_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="-8dp"
+            android:layout_marginEnd="-8dp"
+            android:layout_marginBottom="-8dp"
+            android:clickable="true"
+            android:contentDescription="@string/file_picker_up"
+            android:focusable="true"
+            android:padding="8dp"
+            android:src="@drawable/ic_file_picker_up_24dp"
+            android:tint="?android:textColorPrimary"
+            android:tintMode="src_in"
+            android:tooltipText="@string/file_picker_up" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?android:listDivider" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <FrameLayout
+            android:id="@+id/list_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@android:id/list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/multi_picker_file_item" />
+
+            <LinearLayout
+                android:id="@+id/empty_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/list_item_padding"
+                android:paddingTop="16dp"
+                android:paddingEnd="@dimen/list_item_padding"
+                android:paddingBottom="16dp"
+                android:visibility="gone"
+                tools:background="?android:windowBackground"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="32dp"
+                    android:adjustViewBounds="true"
+                    android:importantForAccessibility="no"
+                    android:maxWidth="40dp"
+                    android:maxHeight="40dp"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="16dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_folder_open_24dp"
+                    android:tint="?android:textColorSecondaryNoDisable"
+                    android:tintMode="src_in" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:animateLayoutChanges="true"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    tools:ignore="NestedWeights">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="marquee"
+                        android:singleLine="true"
+                        android:text="@string/file_browser_empty_hint"
+                        android:textAppearance="?android:attr/textAppearanceListItem"
+                        android:textColor="?android:textColorSecondaryNoDisable" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/progress_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#7FFFFFFF"
+            android:visibility="gone">
+
+            <ProgressBar
+                android:id="@android:id/progress"
+                style="?android:progressBarStyleLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center" />
+
+        </FrameLayout>
+
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?android:windowBackground"
+        android:elevation="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/view_selected_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="?android:selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="@string/multi_picker_view_list_button"
+            android:focusable="true"
+            android:padding="10dp"
+            android:src="@drawable/ic_view_detail_24dp"
+            android:tint="?android:textColorSecondary"
+            android:tintMode="src_in"
+            android:tooltipText="@string/multi_picker_view_list_button" />
+
+        <TextView
+            android:id="@+id/selected_count_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="16dp"
+            android:layout_weight="1"
+            tools:text="Selected 10 items" />
+
+        <Button
+            android:id="@+id/select_all_button"
+            style="?borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:minWidth="64dp"
+            android:text="@string/select_mode_select_all"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/clear_button"
+            style="?borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:minWidth="64dp"
+            android:text="@string/select_mode_clear"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+
+</LinearLayout>

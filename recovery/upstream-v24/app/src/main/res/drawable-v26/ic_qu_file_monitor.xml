@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <foreground>
+        <aapt:attr name="android:drawable">
+            <vector
+                android:width="24.0dip"
+                android:height="24.0dip"
+                android:viewportWidth="60.0"
+                android:viewportHeight="60.0">
+                <path
+                    android:fillColor="#FF8F00"
+                    android:pathData="m27,31a3,3 0 0 0 3,3a3,3 0 0 0 3,-3a3,3 0 0 0 -3,-3a3,3 0 0 0 -3,3m11,6.59l0,-11.59l-6,-6l-8,0a2,2 0 0 0 -2,2l0,16a2,2 0 0 0 2,2l12,0c0.45,0 0.85,-0.15 1.19,-0.4l-4.43,-4.43c-0.8,0.52 -1.76,0.83 -2.76,0.83a5,5 0 0 1 -5,-5a5,5 0 0 1 5,-5a5,5 0 0 1 5,5c0,1 -0.31,1.96 -0.83,2.75l3.83,3.84z" />
+            </vector>
+        </aapt:attr>
+    </foreground>
+    <background android:drawable="@drawable/ic_qu_background" />
+</adaptive-icon>

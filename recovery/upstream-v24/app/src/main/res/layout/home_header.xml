@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<moe.shizuku.redirectstorage.widget.RaisedLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/MainItemStyle"
+    android:layout_marginStart="@dimen/rd_activity_horizontal_margin"
+    android:layout_marginEnd="@dimen/rd_activity_horizontal_margin"
+    android:background="?android:windowBackground"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="?android:listPreferredItemPaddingLeft"
+    android:paddingEnd="?android:listPreferredItemPaddingRight"
+    android:stateListAnimator="@animator/appbar_animator"
+    app:fitSystemWindowsInsets="top"
+    tools:showIn="@layout/activity_home">
+
+    <ImageView
+        android:layout_width="48dp"
+        android:layout_height="?actionBarSize"
+        android:layout_marginStart="@dimen/rd_activity_horizontal_margin"
+        android:importantForAccessibility="no"
+        android:padding="8dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_launcher" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@android:id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/app_name"
+            android:textAppearance="?textAppearanceSubtitle1"
+            android:textColor="?android:textColorPrimary"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@android:id/summary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-condensed"
+            android:text="@string/app_subtitle_trail"
+            android:textColor="?android:textColorSecondary"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+
+    <!--
+        <dimen name="action_button_min_width_overflow_material">36dp</dimen>
+        <dimen name="action_button_min_width_material">48dp</dimen>
+        <dimen name="action_button_min_height_material">48dp</dimen>
+    -->
+    <ImageView
+        android:id="@android:id/button1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="-8dp"
+        android:background="?android:actionBarItemBackground"
+        android:contentDescription="@string/menu_more"
+        android:minWidth="36dp"
+        android:minHeight="40dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_menu_moreoverflow_24dp"
+        android:tint="?android:textColorPrimary"
+        android:tintMode="src_in"
+        app:tooltipText="@string/menu_more" />
+
+</moe.shizuku.redirectstorage.widget.RaisedLinearLayout>

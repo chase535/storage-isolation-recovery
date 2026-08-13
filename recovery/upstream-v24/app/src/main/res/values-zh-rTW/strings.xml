@@ -1,0 +1,830 @@
+<resources>
+    <string name="app_name">儲存空間隔離</string>
+    <string name="app_subtitle">程式儲存空間隔離</string>
+    <string name="app_subtitle_trail">試用，最多三個程式</string>
+    <string name="app_info">程式資訊</string>
+    <string name="detail_enable_redirect">啟用儲存空間隔離</string>
+    <string name="list_summary_on">開啟</string>
+    <plurals name="list_summary_on">
+        <item quantity="other">開啟，已隔離 %d 個資料夾</item>
+    </plurals>
+    <string name="list_summary_off">關閉</string>
+    <string name="list_summary_off_and_app_is_verified">關閉，已認證的程式</string>
+    <string name="detail_summary_system_app">系統程式</string>
+    <string name="detail_summary_system_app_non_regular">關鍵系統程式，請務必謹慎</string>
+    <string name="detail_item_link_title"><![CDATA[同步<b>%1$s</b>]]></string>
+    <string name="detail_item_link_summary"><![CDATA[從 <font face="sans-serif-condensed">&lt;隔離儲存空間&gt;/</font><font face="sans-serif-condensed-medium">%1$s</font><br>至 <font face="sans-serif-condensed-medium">%2$s</font>]]></string>
+    <string name="toast_failed">失敗。\n%1$s</string>
+    <string name="settings">設定</string>
+    <string name="settings_user_interface">使用者介面</string>
+    <string name="settings_language">語言</string>
+    <string name="follow_system">跟隨系統</string>
+    <string name="settings_start">啟動</string>
+    <string name="settings_delayed_boot">延遲啟動</string>
+    <string name="settings_delayed_boot_summary_on">為避免無法還原的錯誤，收到開機啟動廣播後等待 10 秒後啟動服務，可以輕觸通知中的「取消」來停止啟動\n確定可以使用後建議關閉</string>
+    <string name="settings_delayed_boot_summary_off">收到開機啟動廣播後立即啟動服務</string>
+    <string name="dialog_introduction_title">介紹</string>
+    <string name="dialog_introduction_message"><![CDATA[%1$s用於解決 Android 生態系統中最大的問題之一——濫用儲存權限。
+    <p>您可以想象，當您授予了程式儲存權限後，它們就可以完全掌控儲存空間。
+    <br>您無法控制哪些檔案可以被程式使用。
+    <br>甚至，許多「壞程式」會藉此儲存追蹤使用者的標識檔案。這些檔案可以逃脫解除安裝並在多個程式間共享。如果您看到儲存空間中有許多你不知道的檔案，很有可能就是這樣的情況。
+    <p><b>%1$s做了什麼？</b>
+    <br>%1$s可以給您指定的程式一個隔離的儲存空間。它們無法再使用真實的儲存空間，而您還可以指定它們可以使用哪些檔案。
+    <p><b>提示：</b>
+    <br>如果您的程式在隔離後無法正常工作，請閱讀幫助。幫助很詳細且非常易懂。]]></string>
+    <string name="dialog_restart_message">是否重新啟動核心服務？</string>
+    <string name="dialog_update_server_title">核心服務需要更新</string>
+    <string name="dialog_update_server_message"><![CDATA[請重新啟動核心服務以更新其至 %1$s，正在執行 %2$s。]]></string>
+    <string name="settings_behavior">行為</string>
+    <string name="settings_github">GitHub 帳戶</string>
+    <string name="settings_github_clear_token">清除 Access token</string>
+    <string name="app_rules_request_title">請求程式規則</string>
+    <string name="app_rules_request_if_recommended"><![CDATA[你<b>推薦</b>為該程式開啟重新導向嗎？]]></string>
+    <string name="app_rules_request_if_recommended_summary"><![CDATA[該程式開啟重新導向<b>不會導致程式無法使用</b>時推薦。]]></string>
+    <string name="app_rules_request_if_having_bad_behavior"><![CDATA[該程式在存取外部儲存時有<b>壞行為</b>嗎？]]></string>
+    <string name="app_rules_request_if_having_bad_behavior_summary"><![CDATA[如果該程式產生了<b>不規範的資料夾</b>，則應該被標記為有壞行為。]]></string>
+    <string name="app_rules_request_directories_link_rules">「同步資料夾」規則</string>
+    <string name="app_rules_request_directories_link_rules_information"><![CDATA[注意，「同步資料夾」功能以<b>還原程式原本功能</b>為目標。<br>比如，<i>儲存到相簿</i>功能在開啟重新導向後失效，需要透過連結還原該功能。<br><b>不可超越程式原先行為</b>。]]></string>
+    <string name="app_rules_request_create_new_link_rules">建立新的「同步資料夾」…</string>
+    <string name="dialog_create_new_link_choose_source_title">選擇源目錄</string>
+    <string name="dialog_create_new_link_choose_source_current_path"><![CDATA[<font face="sans-serif-condensed">&lt;隔離儲存空間&gt;</font>]]></string>
+    <string name="dialog_create_new_link_choose_source_no_directories">這個應用程式未在啟用隔離後建立資料夾。</string>
+    <string name="app_rules_request_submit_button">上傳</string>
+    <string name="dialog_github_need_login_message">上傳規則需要 GitHub 帳號，請在進入嚮導前先登入。</string>
+    <string name="dialog_github_need_login_login">登入/註冊</string>
+    <string name="toast_login_failed">登入失敗。</string>
+    <string name="toast_submit_successfully">上傳成功。</string>
+    <string name="dialog_submitting_title">上傳中…請稍等。</string>
+    <string name="toast_need_make_choices">請在上傳前回答所有問題。</string>
+    <string name="app_rules_request_reason_edit_title">特別說明（選填）</string>
+    <string name="app_rules_request_reason_edit_summary">您想補充更具體的說明時填寫。</string>
+    <string name="yes">是</string>
+    <string name="no">否</string>
+    <string name="not_sure">我不清楚</string>
+    <string name="about_icon_credits"><![CDATA[感謝 <a href="http://weibo.com/528556720"><font face="sans-serif-medium">小雅</font></a> 繪製程式圖示]]></string>
+    <string name="unlock_title">解鎖完整版</string>
+    <string name="payment_summary">解鎖完整版本。</string>
+    <string name="payment_feature_1">無限制程式數量</string>
+    <string name="payment_feature_1_summary">可以為任意數量的程式開啟儲存空間隔離。</string>
+    <string name="payment_feature_2">支持開發者</string>
+    <string name="payment_feature_2_summary">支持後續功能的開發。</string>
+    <string name="payment_feature_3_summary"><![CDATA[瞭解內建儲存中的檔案由什麼程式建立。（需要「%1$s」）]]></string>
+    <string name="payment_feature_4">無限裝置</string>
+    <string name="payment_feature_4_summary">只要登入 Google 賬號即可在任意裝置使用。（限 Google Play 渠道）</string>
+    <string name="delete">刪除</string>
+    <string name="action_contact">聯絡開發者</string>
+    <string name="comma">，</string>
+    <string name="semicolon">；</string>
+    <string name="settings_theme">主題</string>
+    <string name="action_changelog">變更日誌</string>
+    <string name="action_sort">排序</string>
+    <string name="action_sort_by_app_name">根據程式名稱</string>
+    <string name="action_sort_by_updated_time">根據更新時間</string>
+    <string name="action_sort_by_install_time">根據安裝時間</string>
+    <string name="action_enabled_first">已啟用優先</string>
+    <string name="action_view_options"><![CDATA[檢視選項]]></string>
+    <string name="action_filter_show_system">顯示系統程式</string>
+    <string name="action_search">搜尋</string>
+    <string name="action_options">選項</string>
+    <string name="settings_online_rules">線上規則</string>
+    <string name="settings_enable_online_rules">使用線上規則</string>
+    <string name="settings_enable_online_rules_summary">獲取其他使用者的規則建議</string>
+    <string name="settings_custom_repo">自訂規則源</string>
+    <string name="settings_enable_custom_repo">使用自訂規則源</string>
+    <string name="settings_enable_custom_repo_summary">使用自訂倉庫作爲規則源\n除非你是開發者，否則 不 要 開啟</string>
+    <string name="settings_custom_repo_title">自訂儲存庫位置（GitHub）</string>
+    <string name="settings_custom_repo_dialog_title">設定自訂儲存庫</string>
+    <string name="settings_custom_repo_dialog_edit_repo_owner_hint">儲存庫所有者（例如：%s）</string>
+    <string name="settings_custom_repo_dialog_edit_repo_name_hint">儲存庫名稱（例如：%s）</string>
+    <string name="settings_custom_branch_title">儲存庫分支</string>
+    <string name="settings_custom_branch_dialog_title">設定自訂分支</string>
+    <string name="settings_custom_branch_dialog_edit_hint">預設：master</string>
+    <string name="action_refresh">重新整理</string>
+    <string name="list_loading">載入中…</string>
+    <string name="bold">粗體</string>
+    <string name="italic">斜體</string>
+    <string name="notification_service_ready_to_start">服務準備啟動</string>
+    <plurals name="notification_service_start_countdown">
+        <item quantity="other">%d 秒後啟動</item>
+    </plurals>
+    <string name="dialog_confirm_rules_request_title">確認你的提交</string>
+    <string name="dialog_confirm_rules_request_message"><![CDATA[請檢查你的規則請求表單是否<b>正確</b>。<br>提交之後，需要等候一段時間後才會被採納。]]></string>
+    <string name="dialog_confirm_rules_request_checkbox_title">好的，我瞭解我在做什麼。</string>
+    <string name="file_browser_title">檔案瀏覽</string>
+    <string name="file_browser_empty_hint">沒有項目</string>
+    <string name="file_browser_empty_hint_no_storage">隔離儲存空間尚未被建立</string>
+    <string name="file_browser_root_path">隔離儲存空間</string>
+    <string name="action_sort_by_name">根據檔案名</string>
+    <string name="action_sort_by_modified_time">根據修改時間</string>
+    <string name="toast_no_external_apps_to_open">沒有對應的應用程式來打開這個檔案</string>
+    <string name="toast_failed_to_open_file_with_external_app">使用目前的外部應用程式打開失敗</string>
+    <string name="dialog_open_file_chooser_title">選擇程式以打開</string>
+    <string name="action_share">傳送</string>
+    <string name="dialog_share_file_chooser_title">傳送至…</string>
+    <string name="action_filter_hide_verified">隱藏已認證程式</string>
+    <string name="verified_message_title">這個程式被標記為已認證。</string>
+    <string name="verified_message_summary">已認證的應用程式沒有濫用共享儲存空間的行為。</string>
+    <string name="button_continue_anyway">仍要繼續</string>
+    <string name="action_stop">停止</string>
+    <string name="action_copy">複製</string>
+    <string name="toast_copied_to_clipboard">已複製至剪貼簿。</string>
+    <string name="notification_channel_logcat_service">Logcat 狀況</string>
+    <string name="notification_logcat_service_running_title">Logcat 運作中…</string>
+    <string name="notification_logcat_service_running_info">輕觸返回。</string>
+    <string name="logcat_history_subtitle">歷史記錄</string>
+    <string name="action_view">檢視</string>
+    <string name="action_send">傳送</string>
+    <string name="action_delete">刪除</string>
+    <string name="action_clear_logs">刪除全部日誌</string>
+    <string name="dialog_delete_logs_title">刪除全部日誌？</string>
+    <string name="dialog_delete_logs_message">這項操作無法被還原。</string>
+    <string name="logcat_start_at_boot">開機啟動</string>
+    <string name="action_log_level_filter">日誌等級</string>
+    <string name="notification_logcat_history_deleting_title">正在刪除歷史日誌…</string>
+    <string name="toggle_on">開啟</string>
+    <string name="toggle_off">停止</string>
+    <string name="share_helper_label">從被隔離的程式重新分享</string>
+    <string name="verified_app">已認證程式</string>
+    <string name="detail_help_view_detail_help">檢視詳細幫助</string>
+    <string name="toast_cannot_load_help">無法找到請求的幫助。\n或許是幫助列表尚未重新整理。</string>
+    <string name="link_dialog_message_call_media_scan"><![CDATA[新增到媒體儲存]]></string>
+    <string name="link_dialog_message_show_notification"><![CDATA[顯示通知]]></string>
+    <string name="link_dialog_message_allow_child"><![CDATA[包含子資料夾]]></string>
+    <string name="link_dialog_message_allow_temp"><![CDATA[包含以「.tmp」或「.temp」結尾的檔案]]></string>
+    <string name="settings_features">特性</string>
+    <string name="settings_feature_share_helper">「分享助手」</string>
+    <string name="settings_allow_other_apps_share_via_sr">啟用</string>
+    <string name="settings_allow_other_apps_share_via_sr_summary">開啟後「儲存空間隔離」將可以接收分享。\n一些舊式程式會分享檔案位置給其他程式，開啟隔離後，對其他程式來說，位置是錯誤的。\n「分享助手」會幫助你轉換錯誤的位置以保證分享被正確地接收。（少數不標準的程式作為接收方時可能仍不工作）</string>
+    <string name="channel_download">下載檔案</string>
+    <string name="notification_downloaded">已下載 %s</string>
+    <string name="notification_tap_to_open">輕觸以開啟檔案。</string>
+    <string name="view_stacktrace">查看堆疊跟蹤</string>
+    <string name="something_wrong">出現了錯誤</string>
+    <string name="bug_report_dialog_message">您可以將錯誤資訊傳送給我們，以幫助我們解決問題。</string>
+    <string name="bug_report_mail_message">如果可以的話，請描述發生錯誤時的情況。</string>
+    <string name="enhance_module_activated">已啟用 %s</string>
+    <string name="enhance_module_activated_upgrade_required">已啟用 %1$s，最新 %2$s</string>
+    <string name="enhance_module_version_unknown">（過期版本）</string>
+    <string name="enhance_module_inactivated">未安裝</string>
+    <string name="settings_enhance_module_early_start">提前啟動</string>
+    <string name="settings_enhance_module_early_start_summary">在開機時讓核心服務搶先普通應用程式先啟動\n此功能不可被禁用</string>
+    <string name="settings_enhance_module_stop">保證搶先生效</string>
+    <string name="settings_enhance_module_stop_summary">保證應用程式邏輯晚於隔離生效，換句話說，應用程式自身不可能讀取或寫入設定上不可訪問的檔案\n此功能不可被禁用</string>
+    <string name="settings_enhance_module_file_monitor">檔案監視</string>
+    <string name="settings_enhance_module_file_monitor_summary">監視應用程式訪問（讀取，寫入等）共享儲存空間中的檔案</string>
+    <string name="settings_enhance_module_install">安裝或更新</string>
+    <string name="settings_enhance_module_install_summary">輕觸以檢視如何安裝或更新模組</string>
+    <string name="action_restart">重新啟動核心服務</string>
+    <string name="file_monitor">檔案監視</string>
+    <string name="dialog_file_monitor_not_available_title">檔案監視不可用</string>
+    <string name="dialog_file_monitor_not_available_message"><![CDATA[你需要<b>安裝增強模組</b>且已<b>解鎖完整版<b>才可以使用該功能。]]></string>
+    <string name="dialog_file_monitor_not_available_option_disabled_message"><![CDATA[請在「增強模組設定」中啟用「檔案監視」選項。]]></string>
+    <string name="enhance_module">增強模組</string>
+    <string name="enhance_module_settings">增強模組設定</string>
+    <string name="action_clear_history">清除資料</string>
+    <string name="toast_history_cleared">歷史已清除。</string>
+    <string name="dialog_cannot_connect_service_message"><![CDATA[核心服務正在執行但「儲存空間隔離」無法連線至服務。<br>目前確認支援的 su：%4$s<br>確認不支援的 su：%5$s。<br><a href="storage-redirect-client://help/compatibility">閱讀最新相容性報告</a><br><br>我們正在嘗試支援其他的 su。如果你想幫助我們，請開啟程式內「%1$s」功能後點擊「%2$s」，當再次出現本提示後即可關閉「%3$s」並將產生的日誌傳送給我們。]]></string>
+    <string name="empty_filter_hint">顯示篩選選項</string>
+    <string name="action_help_directory">幫助目錄</string>
+    <string name="dont_show_again">不再顯示</string>
+    <string name="file_monitor_help_title">幫助</string>
+    <string name="file_monitor_help_content"><![CDATA[
+    <li gap="8dp">以應用程式的視角進行記錄，<b>啟用隔離後記錄不會發生變化</b></li>
+    <li gap="8dp">不只是寫入，<b>讀取等其他操作都會被記錄</b></li>
+    <li gap="8dp">即使是失敗的操作也會被記錄</li>
+    <li gap="8dp">由原生庫和原生可執行程式進行的操作無法被記錄</li>
+]]></string>
+    <string name="theme_default">預設</string>
+    <string name="settings_theme_accent_color">強調色</string>
+    <string name="downloads_provider_title">儲存的檔案</string>
+    <string name="downloads_provider_summary">來自被隔離的應用程式</string>
+    <string name="action_filter_show_disabled">顯示已停用的程式</string>
+    <string name="close">關閉</string>
+    <string name="my_purchase">我的購買</string>
+    <string name="file_monitor_search_name_contains">檔案路徑需要包括指定字元</string>
+    <string name="file_monitor_search_name_hint">如 1.txt</string>
+    <string name="file_monitor_search_from_app">來自指定程式</string>
+    <string name="read_help_tip"><![CDATA[如果有任何問題，請先閱讀<b>「%1$s」</b>中的文章，這通常可以解決絕大部問題。]]></string>
+    <string name="action_sort_by_last_access_time">根據上次存取時間</string>
+    <string name="read_help_tip_button">我知道了，有問題就去「%1$s」</string>
+    <string name="unable_to_load_help_title">無法載入幫助</string>
+    <string name="unable_to_load_help_message">請檢查您的網路連線。</string>
+    <string name="button_take_me_there">帶我去看看</string>
+    <string name="action_reset_tips">重設提示</string>
+    <string name="action_view_properties">檢視屬性</string>
+    <string name="dialog_file_stat_message_file_format"><![CDATA[<font face="sans-serif-medium"><size value="14sp">檔案地址</size></font><br>%s<size value="4sp"><br><br></size>]]></string>
+    <string name="dialog_file_stat_message_format"><![CDATA[<font face="sans-serif-medium"><size value="14sp">上次存取時間</size></font><br>%1$s<size value="4sp"><br><br></size><font face="sans-serif-medium"><size value="14sp">修改時間</size></font><br> %2$s<size value="4sp"><br><br></size><font face="sans-serif-medium"><size value="14sp">變動時間</size></font><br> %3$s<size value="4sp"><br><br></size><font face="sans-serif-medium"><size value="14sp">檔案大小</size></font><br> %4$s<size value="4sp"><br><br></size><font face="sans-serif-medium"><size value="14sp">模式</size></font><br> 0%5$o<size value="4sp"><br><br></size><font face="sans-serif-medium"><size value="14sp">使用者 ID</size></font><br> %6$d<size value="4sp"><br><br></size><font face="sans-serif-medium"><size value="14sp">組別 ID</size></font><br> %7$d]]></string>
+    <string name="show_app_info_in">顯示程式資訊…</string>
+    <string name="system_info">系統資訊</string>
+    <string name="system_info_format"><![CDATA[<font face="sans-serif-medium"><size value="14sp">裝置</size></font><br>%1$s<font face="sans-serif-medium"><size value="4sp"><br><br></size><size value="14sp">系統版本</size></font><br>%2$s<size value="8sp"><br><br></size><font face="sans-serif-medium"><size value="14sp">系統 ABI</size></font><br>%3$s<size value="8sp"><br><br></size><font face="sans-serif-medium"><size value="14sp">程式版本</size></font><br>%4$s]]></string>
+    <string name="channel_package_added">新程式安裝</string>
+    <string name="notification_app_installed">您已安裝 %1$s</string>
+    <string name="notification_tap_for_detail">輕觸以開啟設定。</string>
+    <string name="settings_package_added_notification">新程式安裝通知</string>
+    <string name="settings_package_added_notification_summary">當安裝新的申請了儲存權限的應用程式時顯示一條通知</string>
+    <string name="settings_enable_direct_share">啟用「分享助手」的直接分享特性</string>
+    <string name="settings_enable_direct_share_summary_disabled">需要啟用「分享助手」</string>
+    <string name="settings_enable_direct_share_summary_enabled">透過直接分享特性選擇程式，你可以在選擇器上直接指定透過分享助手轉發到的目標</string>
+    <string name="settings_direct_share_preferences">直接分享偏好</string>
+    <string name="settings_direct_share_preferences_summary">選擇並排序要顯示的接收程式</string>
+    <string name="settings_direct_share_preferences_description">這是一個「分享助手」的特性。在自訂你的直接分享前，你需要知道「分享助手」可以為你做什麼。\n\n選擇要顯示在直接分享上的接收程式，最大啟用數量為 4。你可以透過拖曳它們重新排序。</string>
+    <string name="item_summary">%1$s（%2$s）</string>
+    <string name="settings_redirect_target">預設隔離儲存空間位置</string>
+    <string name="settings_redirect_target_summary">選擇預設情況下開啟了儲存空間隔離的程式的儲存空間位置</string>
+    <string name="redirect_target_default_title">跟隨預設</string>
+    <string name="redirect_target_default_title_format">跟隨預設（%1$s）</string>
+    <string name="redirect_target_data_title">資料資料夾</string>
+    <string name="redirect_target_cache_title">快取資料夾</string>
+    <string name="redirect_target_sandbox_title">Android Q 沙盒資料夾</string>
+    <string name="redirect_target_help">我該如何選擇？</string>
+    <string name="redirect_target_select_summary"><![CDATA[以上任何一種選項所對應的資料夾都受到 Android 系統管理，會被計入涉及的應用程式的儲存空間佔用。]]></string>
+    <string name="toast_unable_connect_server">無法連線至服務。</string>
+    <string name="toast_file_move_exists">存在一個仍在進行的檔案移動任務，請等待…</string>
+    <string name="progress">%1$d/%2$d</string>
+    <string name="dialog_hide">隱藏</string>
+    <string name="dialog_invalid_license_title">購買記錄可能出錯（%1$d）</string>
+    <string name="dialog_invalid_license_message"><![CDATA[請嘗試<b>恢復購買</b>並且<b>重啟服務來更新付費狀態</b>。如有必要，嘗試清除應用程式資料。
+    <p>如果你是從非官方渠道下載，請從 <b><a href="%3$s">Google Play</a></b> 或 <b><a href="%4$s">我們的網站</a></b> 下載並重新安裝。
+    <p>如果仍有問題，請通過「%2$s」來聯絡我們以取得幫助。]]></string>
+    <string name="dialog_mount_dirs_select_directories">新增資料夾…</string>
+    <string name="notification_channel_work_service">運作狀況</string>
+    <string name="work_service_notification_title">正在運作中…</string>
+    <string name="disable_delay_start_tip"><![CDATA[核心服務似乎在正常工作，你可以關閉<font face="sans-serif-medium">「%1$s」</font>來使其更早啟動。]]></string>
+    <string name="detail_redirect_target_title">隔離儲存空間位置</string>
+    <string name="dialog_set_global_mount_dirs_description"><![CDATA[除<b>%3$s</b>以外，其他選項均為<b>模板</b>。<br>你可以藉助模板讓多個類似的應用程式使用同一設定，如設定聊天程式可以使用圖片資料夾。<br>如果預設模板不符合你的需求，請前往<b>%1$s</b>-<b>%2$s</b>修改或建立新的。對於非普遍情況請直接使用<b>%3$s</b>。]]></string>
+    <string name="dialog_set_global_redirect_target_description"><![CDATA[若要修改預設設定，請前往 <b>%1$s</b> - <b>%2$s</b>。]]></string>
+    <string name="backup_restore">備份與還原</string>
+    <string name="backup_title">備份</string>
+    <string name="restore_title">還原</string>
+    <string name="create_new_backup_file_title">建立新的備份檔案</string>
+    <string name="create_new_backup_file_summary">備份目前的設定至檔案中（內建儲存、Google Drive 等）</string>
+    <string name="restore_from_file_title">從備份檔案中還原</string>
+    <string name="restore_from_file_summary">還原設定</string>
+    <string name="notification_channel_backup_restore">備份和還原</string>
+    <string name="notification_backup_process_title">寫入備份中…</string>
+    <string name="notification_backup_failed_title">備份失敗。</string>
+    <string name="notification_backup_finished_title">備份完畢</string>
+    <string name="notification_backup_finished_summary">備份已儲存至 %s。</string>
+    <string name="dialog_cannot_backup_title">無法備份</string>
+    <string name="restore_wizard_title">還原助手</string>
+    <string name="restore_wizard_description">選定你想還原至目前使用者的設定：</string>
+    <string name="restore_button">還原</string>
+    <string name="restore_type_apps_config_format">來自使用者 %d 的應用程式配置</string>
+    <string name="restore_type_apps_config_no_selected">不還原應用程式配置</string>
+    <string name="restore_type_common_config">通用設定</string>
+    <string name="restore_type_apps_config_summary_format">%1$d 個應用程式</string>
+    <string name="restore_type_common_config_summary">輕觸這裡查看詳情</string>
+    <string name="detail_mount_dirs_title">共享資料夾</string>
+    <string name="detail_mount_dirs_choice_follow_default">跟隨預設</string>
+    <string name="detail_mount_dirs_choice_follow_default_with_amount">%1$s（跟隨預設）</string>
+    <plurals name="detail_mount_dirs_choice_template_with_amount">
+        <item quantity="other">%1$s（來自 %2$d 個模板）</item>
+    </plurals>
+    <plurals name="detail_mount_dirs_choice_template_and_custom_with_amount">
+        <item quantity="other">%1$s（來自 %2$d 個模板和自訂）</item>
+    </plurals>
+    <string name="detail_mount_dirs_choice_custom_with_amount">%1$s（自訂）</string>
+    <plurals name="folder_amount_text_format">
+        <item quantity="other">%d 個資料夾</item>
+    </plurals>
+    <plurals name="app_amount_text_format">
+        <item quantity="other">%d 個應用程式</item>
+    </plurals>
+    <string name="restore_failed_format">無法還原：%s</string>
+    <string name="restore_process">還原中…</string>
+    <string name="restore_process_format">%1$d/%2$d</string>
+    <plurals name="select_mode_format">
+        <item quantity="other">選定了 %d 個</item>
+    </plurals>
+    <string name="select_mode_select_all">全選</string>
+    <string name="select_mode_clear">清除</string>
+    <string name="view_list_button">查看清單</string>
+    <string name="detail_mount_dirs_view_list_message_empty">沒有選擇資料夾。</string>
+    <string name="recommended_values_from_rules">來自規則的推薦值</string>
+    <string name="dialog_restore_common_settings_kv_format"><![CDATA[<font face="sans-serif-medium"><size value="12sp">%1$s</size></font><br>%2$s<size value="4sp"></size>]]></string>
+    <string name="dialog_restore_apps_settings_msg_head"><![CDATA[將還原的程式配置：<br>]]></string>
+    <string name="restore_category_apps_config">應用程式配置</string>
+    <string name="restore_category_other_config">其它</string>
+    <string name="restore_unsupported_file_title">不支援的備份檔案</string>
+    <string name="restore_unsupported_file_message">選定的檔案（%s）不是一個合法的儲存空間隔離備份檔案。</string>
+    <string name="detail_edit_add_link">新增「同步資料夾」…</string>
+    <string name="online_rules_preview_mount_dirs_empty"><![CDATA[推薦<b>所有資料夾</b>都被重新導向。]]></string>
+    <string name="online_rules_preview_mount_dirs_format_less_than_4"><![CDATA[推薦在 <b>%1$s</b> 內的檔案不被重新導向。]]></string>
+    <string name="online_rules_preview_mount_dirs_format_much"><![CDATA[推薦在 <b>%1$s</b>內的檔案不被重新導向。]]></string>
+    <string name="observer_info_edit_dialog_add_title">新增「同步資料夾」規則</string>
+    <string name="observer_info_edit_dialog_edit_title">編輯「同步資料夾」規則</string>
+    <string name="observer_info_edit_dialog_view_online_title">檢視線上「同步資料夾」規則</string>
+    <string name="observer_info_edit_dialog_source_path">來源路徑</string>
+    <string name="observer_info_edit_dialog_source_path_hint">從重新導向目標的一個資料夾</string>
+    <string name="observer_info_edit_dialog_target_path">目的路徑</string>
+    <string name="observer_info_edit_dialog_target_path_hint">到公共儲存的一個資料夾</string>
+    <string name="observer_info_edit_dialog_mask">過濾（可選）</string>
+    <string name="observer_info_edit_dialog_mask_hint">過濾應被匯出的檔案</string>
+    <string name="observer_info_edit_dialog_description">描述</string>
+    <string name="action_save">儲存</string>
+    <string name="observer_info_edit_show_notification_summary"><![CDATA[當檔案被建立時發出通知以便開啟檔案。
+    <br>用於解決無法從設計不佳的程式內開啟檔案的問題。]]></string>
+    <string name="observer_info_edit_call_media_scan_summary">通知「媒體儲存」掃描檔案。\n如果你希望此資料夾中的多媒體檔案在相簿程式等中顯示，需要開啟此選項。</string>
+    <string name="observer_info_edit_allow_child_summary">包含此資料夾的子資料夾中的全部檔案。</string>
+    <string name="observer_info_edit_confirm_exit">要離開編輯器並放棄儲存該「同步資料夾」規則嗎？在這個頁面的改動會遺失且不可還原。</string>
+    <string name="edit">編輯</string>
+    <string name="toast_source_path_is_empty">來源路徑不可以為空。</string>
+    <string name="toast_target_path_is_empty">目的路徑不可以為空。</string>
+    <string name="dialog_choose_target_current_path"><![CDATA[<font face="sans-serif-condensed">&lt;內建儲存&gt;</font>]]></string>
+    <string name="online_rules_preview_mask_description"><![CDATA[
+    <b>匹配正則表達式的檔案</b>將會被匯出。如果你想匯出所有檔案，設定一個空值。<br>
+    如果你尚未瞭解正則表達式，你可以嘗試根據你的需求選取一個模板來套用。
+    ]]></string>
+    <string name="dialog_path_edit_pick_existing_button">從已存在的選擇</string>
+    <string name="detail_behavior_details_button">查看行為詳情</string>
+    <string name="detail_redirect_overview_summary"><![CDATA[除了 <b>%1$s</b> 中的檔案，其他檔案將被匯出至 <b>%2$s</b>]]></string>
+    <string name="action_exit">停止核心服務</string>
+    <string name="dialog_exit_title">是否停止核心服務？</string>
+    <string name="dialog_exit_and_clear_title">重設配置？</string>
+    <string name="dialog_exit_and_clear_message">你的配置會被重設且無法被還原。\n「%s」服務也會被停止。</string>
+    <string name="dialog_path_edit_input_manually">手動輸入</string>
+    <string name="app_name_with_user">%1$s - 使用者 %2$d</string>
+    <string name="dialog_installed_in_other_user_title">管理工作資料夾（多使用者）中的程式</string>
+    <string name="dialog_installed_in_other_user_message">您只需在「設定」-「行為」中開啟「多使用者支援」選項即可在主要使用者中管理所有的應用程式。</string>
+    <string name="settings_multi_user_title">多使用者支援</string>
+    <string name="settings_multi_user_summary">在程式列表顯示非主使用者的程式</string>
+    <string name="dialog_mount_dirs_message"><![CDATA[不允許嵌套的資料夾，即 <font face="sans-serif-condensed-medium">a</font> 和 <font face="sans-serif-condensed-medium">a/b</font> 不可同時存在。<br>為了避免問題，<font face="sans-serif-condensed-medium">Android</font> 和 <font face="sans-serif-condensed-medium">Android/data</font> 不可選擇。]]></string>
+    <string name="toast_bad_mask">非法的正規表示式</string>
+    <string name="share_configuration_read_from_clipboard">從剪貼板載入</string>
+    <string name="share_configuration_via_other_apps">透過其他程式…</string>
+    <string name="share_configuration_via_nfc">透過 NFC</string>
+    <string name="channel_received_from_other_devices">從其他裝置接收的配置</string>
+    <string name="share_configuration_notification_received_title">收到 %s 的配置</string>
+    <string name="share_configuration_notification_received_text">輕觸以套用配置</string>
+    <string name="toast_apply_configuration_success">已成功套用配置</string>
+    <string name="toast_apply_configuration_failed">套用配置失敗。</string>
+    <string name="share_configuration_nfc_dialog_title">正在分享配置…</string>
+    <string name="share_configuration_nfc_dialog_summary"><![CDATA[1. 啟用你的裝置的 NFC 和 Android Beam.<br><br>2. 將此裝置帶到另一臺裝置的 NFC 感測器附近。如果已安裝 %1$s，你將會收到一條通知。<br><br><a href="https://support.google.com/nexus/answer/2781895">瞭解更多關於 Android Beam 的資訊</a>]]></string>
+    <string name="create_folder_dialog_title">建立資料夾</string>
+    <string name="dialog_observer_target_picker_message"><![CDATA[為了避免出現問題，根目錄，第一級目錄不可用。<br>推薦使用如 <font face="sans-serif-condensed">Pictures/&lt;程式名稱&gt;</font> 作為儲存的圖片作為目標資料夾，其他情況以此類推。]]></string>
+    <string name="manage_space_label">管理空間</string>
+    <string name="manage_space_client_data_title">介面偏好等</string>
+    <string name="manage_space_client_data_summary">該部分配置包含介面偏好，部分工具的啟用狀態等。\n重設該部分配置不會影響配置。</string>
+    <string name="manage_space_client_data_reset_button">重設配置</string>
+    <string name="manage_space_server_data_title">配置和相關檔案</string>
+    <string name="manage_space_server_data_summary">該部分包含配置和會被核心服務使用的檔案。\n清除該部分資料會同時停止「%1$s」服務。</string>
+    <string name="manage_space_server_data_reset_config_only">僅重設配置</string>
+    <string name="manage_space_server_data_delete_all">刪除所有檔案</string>
+    <string name="manage_space_client_data_reset_dialog_title">是否重設配置？</string>
+    <string name="manage_space_client_data_reset_dialog_message">介面偏好，部分工具的啟用狀態等將會被重設。</string>
+    <string name="manage_space_server_delete_all_data_dialog_title">刪除所有檔案？</string>
+    <string name="manage_space_server_delete_all_data_dialog_message">配置和會被核心服務使用的檔案將會被永久刪除。\n同時「%s」服務會被停止。</string>
+    <string name="detail_help_view_help">檢視幫助</string>
+    <string name="settings_media_path_title">真實內建儲存路徑</string>
+    <string name="settings_media_path_summary">決定「同步資料夾」功能工作與否，只有在少數非正常裝置上才需要手動設定</string>
+    <string name="dialog_media_path_auto">自動獲取</string>
+    <string name="dialog_media_path_manual">手動指定</string>
+    <string name="dialog_media_path_message"><![CDATA[<b>注意，除非您的裝置非常特殊，否則切勿修改此選項。</b>
+    <br><br>在大多數裝置上是 <font face="sans-serif-condensed">/data/media</font>，但在部分特殊裝置上（通常是釋出時間早於 2016 年的或者使用可合併儲存裝置的）可能不是。
+    <br><br>若自動獲取位置錯誤（即「同步資料夾」功能不工作），則需要 <font face="sans-serif-condensed">/data</font> 中尋找並指定與 <font face="sans-serif-condensed">/storage/emulated</font> 有相同結構的資料夾。
+    <br><br>* 一定不在 <font face="sans-serif-condensed">/storage</font> 中
+    <br>* 如果使用可合併儲存裝置，通常是 <font face="sans-serif-condensed">/mnt/expand/(很長的文字)/media</font>]]></string>
+    <string name="dialog_media_path_invalid_path">無效的路徑</string>
+    <string name="data_verifier_conflict_detected_title">檢測到衝突</string>
+    <string name="data_verifier_conflict_detected_source"><![CDATA[
+    來源目錄 <font face="sans-serif-condensed-medium">%1$s</font> 已被使用。
+    <p>若一個資料夾被使用，則該資料夾本身及其父資料夾和子資料夾均不可被其他規則使用。這是為了避免誤操作帶來混亂（因為「同步」是雙向的）。
+    <p>衝突的規則資訊：
+    <br>應用程式名稱：%2$s
+    <br>來源目錄：<font face="sans-serif-condensed">%3$s</font>
+    <br>目標目錄：<font face="sans-serif-condensed">%4$s</font>]]></string>
+    <string name="data_verifier_conflict_detected_target"><![CDATA[
+    目標目錄 <font face="sans-serif-condensed-medium">%1$s</font> 已被使用。
+    <p>若一個資料夾被使用，則該資料夾本身及其父資料夾和子資料夾均不可被其他規則使用。這是為了避免誤操作帶來混亂（因為「同步」是雙向的）。
+    <p>衝突的規則資訊：
+    <br>應用程式名稱：%2$s
+    <br>來源目錄：<font face="sans-serif-condensed">%3$s</font>
+    <br>目標目錄：<font face="sans-serif-condensed">%4$s</font>]]></string>
+    <string name="data_verifier_conflict_detected_source_and_target"><![CDATA[
+    來源目錄 <font face="sans-serif-condensed-medium">%1$s</font> 和目標目錄 <font face="sans-serif-condensed-medium">%2$s</font> 已被使用。
+    <p>若一個資料夾被使用，則該資料夾本身及其父資料夾和子資料夾均不可被其他規則使用。這是為了避免誤操作帶來混亂（因為「同步」是雙向的）。
+    <p>衝突的規則資訊：
+    <br>應用程式名稱：%3$s
+    <br>來源目錄：<font face="sans-serif-condensed">%4$s</font>
+    <br>目標目錄：<font face="sans-serif-condensed">%5$s</font>]]></string>
+    <string name="rule_from_online"><![CDATA[<font color="#%1$06X">* <font face="sans-serif-medium">匯入自線上規則</font></font>]]></string>
+    <string name="link_conflict"><![CDATA[<font color="#%1$06X">* <font face="sans-serif-medium">規則不會生效（規則需要作用於被隔離的資料夾，而 %3$s 已在「%2$s」中被選擇，是不被隔離的）</font></font>]]></string>
+    <string name="data_verifier_conflict_detected_source_is_mount_dir"><![CDATA[
+    這個規則不會生效，因為來源資料夾 <font face=\"sans-serif-condensed-medium\">%1$s</font> 已包含在「%2$s」中。這意味著該應用程式可以直接寫入檔案到該資料夾中，而非寫入到「%3$s」並受到此規則管理。
+    <br>若你希望使用這個規則，從「%2$s」中移除該資料夾。但請注意，一旦移除，此應用程式就不能訪問 <font face=\"sans-serif-condensed-medium\">%1$s</font> 中的檔案。]]></string>
+    <string name="settings_theme_light">主題（當深色主題關閉）</string>
+    <string name="settings_accent_color_light">強調色（當深色主題關閉）</string>
+    <string name="action_upgrade">升級</string>
+    <string name="action_start_service">啟動核心服務（需要 root）</string>
+    <string name="dialog_unsupported_continue">永久忽略此問題（我已知曉風險）</string>
+    <string name="dialog_unsupported_continue_once">暫時忽略此問題</string>
+    <string name="dialog_invalid_license_pay">恢復購買</string>
+    <string name="dialog_invalid_license_restart">我正在使用官方版本並已付費，重啓服務</string>
+    <string name="action_log_type_subtitle">日誌類型</string>
+    <string name="action_log_type_server_logs">核心服務日誌</string>
+    <string name="action_log_type_file_observer">「同步資料夾」功能日誌</string>
+    <string name="action_log_type_se">安全權限日誌</string>
+    <string name="action_log_type_whole_device">整個裝置</string>
+    <string name="dialog_log_type_title">選擇日誌類型</string>
+    <string name="logcat_status_off">Logcat 未執行</string>
+    <string name="logcat_status_on">Logcat 執行中…</string>
+    <string name="logcat_status_summary_off">輕觸啟動 logcat。</string>
+    <string name="logcat_status_summary_on">輕觸以檢視 logcat。</string>
+    <string name="logcat_no_history">沒有歷史記錄</string>
+    <string name="settings_mount_dirs_template_title">可訪問資料夾模板</string>
+    <string name="settings_mount_dirs_template_summary">建立或編輯供「可訪問的資料夾」使用的模板</string>
+    <string name="custom_mount_dirs_formula_description"><![CDATA[建立模板供「%s」功能使用。比如，建立一個包含圖片資料夾的模板供需要訪問圖片的應用程式使用。<p><b>請注意，每個應用程式使用哪些模板需要單獨設定。</b>]]></string>
+    <string name="custom_mount_dirs_formula_add">建立模板…</string>
+    <string name="title">標題</string>
+    <string name="omissible_text_format">%2$s 等 %1$s</string>
+    <string name="dialog_invalid_license_reset_config">恢復試用狀態</string>
+    <string name="iohistory_warning_verified_text">檢測到認證應用程式（來自線上規則）的不規範行為</string>
+    <string name="action_report_nonstandard_behavior">回報不規範行為</string>
+    <string name="action_open_redirect_details">打開詳情</string>
+    <string name="report_nonstandard_behavior_dialog_message">將回報的程式包名：%1$s\n將回報的路徑：%2$s\n\n你想要回報認證規則不準確的問題嗎？</string>
+    <string name="action_view_iohistory">檢視檔案履歷</string>
+    <string name="list_summary_suffix_nonstandard_behavior">存在不規範的行為（可能誤判預期行為）</string>
+    <string name="view_details">檢視詳情</string>
+    <string name="mount_dirs_custom_unset">未設定</string>
+    <string name="toast_mount_dirs_no_apps_need_to_update">沒有程式需要更新可訪問資料夾。</string>
+    <string name="apply_to_sth">套用至…</string>
+    <string name="dialog_apply_template_to_title">套用模板至應用程式</string>
+    <string name="apply">套用</string>
+    <string name="backup_restore_document_help">備份和恢復需要用到檔案程式（DocumentUI），如果你從未使用過檔案程式，強烈建議你先閱讀幫助（輕觸這裡）。</string>
+    <string name="file_browser_current_path"><![CDATA[
+    <font face="sans-serif-medium">真實：</font>%1$s
+    <br><font face="sans-serif-medium">此程式用認為：</font>%2$s]]></string>
+    <string name="detail_view_redirect_storage_title">檢視隔離儲存空間</string>
+    <string name="detail_view_redirect_storage_summary">檢視此應用程式的隔離儲存空間（僅限被隔離的檔案）</string>
+    <string name="dialog_mount_dirs_help"><![CDATA[
+    選擇你允許應用程式可以使用（讀取和寫入）的資料夾。比如，你希望應用程式可以訪問 Pictures/1.jpg，則需要選擇 Pictures。
+    <br>選擇的資料夾將在開啟應用程式時自動建立。]]></string>
+    <string name="detail_must_read_help_title">必讀幫助</string>
+    <string name="detail_must_read_help_summary">瞭解如何正確設定，應用程式功能異常如何解決</string>
+    <string name="detail_synced_folders_description"><![CDATA[
+    開啟儲存空間隔離後，如果程式寫入檔案到「可訪問的資料夾」以外的資料夾，您將不能從其他程式中找到這些檔案（因為它們被隔離）。
+    <p>為此我們推出了「同步資料夾」功能作為解決方案。
+    你可以將一個公共資料夾設為與一個被隔離的資料夾同步，這樣你就可以在公共資料夾中找到檔案。
+    <p>注意，兩個資料夾中的相同檔案<b>只會佔用一份儲存空間</b>。您還可以<b><a href="%1$s">瞭解技術細節</a></b>。
+    ]]></string>
+    <string name="detail_simple_mount_description"><![CDATA[
+    你可以建立<b>「共享資料夾」</b>規則使應用程式可以訪問屬於其他應用程式的檔案。
+    ]]></string>
+    <string name="detail_simple_mount_title_from"><![CDATA[屬於 <b>%s</b> 的資料夾]]></string>
+    <string name="detail_simple_mount_title_to"><![CDATA[讓 <b>%s</b> 能訪問]]></string>
+    <string name="file_monitor_package_filter_title">篩選應用程式</string>
+    <string name="file_monitor_package_filter_mode">篩選模式</string>
+    <string name="file_monitor_package_filter_as_whitelist">白名單</string>
+    <string name="file_monitor_package_filter_as_blacklist">黑名單</string>
+    <string name="file_monitor_package_filter_package_list">應用程式清單</string>
+    <string name="file_monitor_package_filter_summary_show_one_app_only">只顯示 %s</string>
+    <string name="file_monitor_package_filter_summary_exclude_one_app">除 %s 以外的程式</string>
+    <string name="file_monitor_package_filter_summary_include_some_apps">包括 %d 個程式</string>
+    <string name="file_monitor_package_filter_summary_exclude_some_apps">排除 %d 個程式</string>
+    <string name="file_monitor_package_filter_summary_unset">未設定</string>
+    <string name="change_configuration_text_short">更改</string>
+    <string name="file_monitor_package_filter_search_hint">搜尋應用程式標題/包名…</string>
+    <string name="file_monitor_package_filter_status_text_format">選擇了 %d 個應用程式</string>
+    <string name="toast_load_configuration_finished">成功從剪貼板載入配置。</string>
+    <string name="toast_clipboard_empty">剪貼板是空的。</string>
+    <string name="toast_illegal_share_configuration">無法從剪貼板中解析出配置。</string>
+    <string name="toast_share_configuration_not_the_same_package">這個配置不是為目前程式設定的。</string>
+    <string name="settings_enhance_module_fix_rename">修復 rename 函式</string>
+    <string name="settings_enhance_module_fix_rename_summary">修復應用程式無法在特定的資料夾間移動檔案的問題\n相當多的問題需要通過開啟此選項來解決</string>
+    <string name="toast_enhance_module_version_too_low">這個功能需要增強模組 %1$s 或更高版本。</string>
+    <string name="simple_mount_not_installed"><![CDATA[* 無需啟用（未安裝相關應用程式）]]></string>
+    <string name="detail_no_write_permission_app"><![CDATA[這個應用程式<b>沒有請求寫入存儲空間權限</b>.]]></string>
+    <string name="observer_mask_apply_template_button">模板…</string>
+    <string name="observer_mask_template_select_dialog_title">過濾 - 選取模板</string>
+    <string name="observer_mask_template_apply_dialog_title">過濾 - 套用模板</string>
+    <string name="observer_mask_include_suffix_template">包含指定格式後綴</string>
+    <string name="observer_mask_exclude_suffix_template">排除指定格式後綴</string>
+    <string name="observer_mask_include_media_template">僅包含常見圖象格式後綴</string>
+    <string name="observer_mask_add_format_suffix">新增格式後綴…</string>
+    <string name="observer_mask_add_format_suffix_dialog">新增格式後綴</string>
+    <string name="observer_mask_add_format_suffix_description"><![CDATA[
+    輸入格式副檔名，如「jpg」、「png」和「mp3」。
+    ]]></string>
+    <string name="observer_mask_format_suffix_item_format">以「%s」後綴結尾的檔案</string>
+    <string name="file_monitor_package_filter_set">已設定過濾條件</string>
+    <string name="detail_recommendation_retry_button">重試</string>
+    <string name="dialog_bad_storage_title">檢測到不相容的儲存結構</string>
+    <string name="dialog_bad_storage_summary"><![CDATA[你的裝置上當前使用者的儲存空間目錄為 <font face="sans-serif-condensed">%1$s</font> 而不是 <font face="sans-serif-condensed">%2$s</font>。這應該只出現在釋出日期過早（出廠版本在 Android 6.0 以下）的裝置上。
+    <br><br>你可以嘗試使用（如果你的裝置做了魔法相容處理），但如果你發現出現異常行為請停止使用。]]></string>
+    <string name="settings_kill_media_storage_on_start">啟動時停止「媒體儲存」</string>
+    <string name="settings_kill_media_storage_on_start_summary">一些裝置上有開機後「媒體儲存」佔用全部 CPU 的魔法問題，簡單地 kill 掉可以解決問題（不影響後續其他應用程式使用）。\n\n如果你不受到這個問題折磨，可以禁用這個選項。</string>
+    <string name="dialog_no_log_title">一段時間內沒有檢測到 log</string>
+    <string name="dialog_no_log_summary"><![CDATA[你正在使用的「%1$s」依賴於 Android 的 log 機制，但在部分系統上 log 可能會被關閉。
+    <br>如果這個檢測無誤，你會遇到<b>隔離不工作，隔離數量永遠是 0 </b>的問題。
+    <br><br>要解決這個問題，<b>我們非常推薦你直接切換到「%2$s」</b>。「%2$s」不依賴 log 機制。此外，同時部分影響應用程式正常使用的問題也必須通過「%2$s」才能解決。
+    <br><br>如果你堅持想要繼續使用「%1$s」，你需要檢查「開發者設定」中的「日誌緩衝區」大小是否沒有被設定為「關閉」。
+    對於高度定製的系統（如 Huawei EMUI），開啟 log 的方法可能不同，請自行搜尋。
+    <br><br>當然這個檢測有所偏差比如你長時間內沒有開啟任何被隔離的程式，大可忽略錯誤。]]></string>
+    <string name="action_copy_path">複製路徑</string>
+    <string name="toast_copied">%s 已被複製到剪貼板。</string>
+    <string name="github_api_error_banner_text"><![CDATA[
+    目前網路下無法連到 GitHub 伺服器。
+    那會導致你<b>無法存取</b>儲存空間隔離的線上規則、應用程式認證清單與幫助文檔。<br><br>
+    為了更好的體驗，請檢查你的網路連接。
+    ]]></string>
+    <string name="ignore_this_time_only">僅這次忽略</string>
+    <string name="settings_enhance_module_fix_interaction">修復程式間互動問題</string>
+    <string name="settings_enhance_module_fix_interaction_summary">修復部分應用程式使用「媒體儲存裝置」和「下載管理器」時的問題\n如果特定程式遇到問題，建議只為特定程式停用而非全域性停用</string>
+    <string name="settings_enhance_module_fix_interaction_show_toast">修復時顯示提示文字</string>
+    <string name="settings_enhance_module_fix_interaction_show_toast_summary">當「修復程式間互動問題」功能正在工作時顯示提示文字（以 Toast 形式）\n如果你從未見過此提示，則表明此功能沒有正常工作</string>
+    <string name="settings_documents_provider">整合</string>
+    <string name="settings_show_files_from_redirected_storage_in_saf">系統檔案程式</string>
+    <string name="settings_show_files_from_redirected_storage_in_saf_summary">在系統檔案程式 （Document UI）中管理「匯出被隔離的檔案」所對應的檔案</string>
+    <string name="black_night_theme">黑色主題</string>
+    <string name="black_night_theme_summary">當深色主題啟用時使用純黑色主題</string>
+    <string name="detail_accessible_folders">可訪問的資料夾</string>
+    <string name="detail_accessible_folders_description"><![CDATA[
+    以下選項規定應用程式可以讀取或寫入哪些自身隔離儲存空間之外的資料夾。當你無法在應用程式中找到想要的檔案時，請檢查檔案位置和以下選項。]]></string>
+    <string name="btn_expand_help">展開幫助</string>
+    <string name="btn_collapse_help">收起幫助</string>
+    <string name="btn_expand">展開</string>
+    <string name="btn_collapse">收起</string>
+    <string name="detail_category_synced_folders_title">同步資料夾</string>
+    <string name="detail_observers_title">匯出被隔離的檔案</string>
+    <string name="detail_simple_mounts_title">屬於其他程式的資料夾</string>
+    <string name="detail_rule_count">%1$s（%2$s）</string>
+    <plurals name="detail_rule_count_enabled">
+        <item quantity="other">已啟用 %1$d 條規則</item>
+    </plurals>
+    <plurals name="detail_rule_count_online">
+        <item quantity="other">%1$d 條線上規則可用</item>
+    </plurals>
+    <string name="detail_category_basic_title">基礎選項</string>
+    <string name="detail_category_basic_summary"><![CDATA[
+    啟用儲存空間隔離後，此程式將只能使用使用我們規定的<b>%2$s</b>。通過指定<b>%3$s</b>，此程式能使用的私人檔案（照片，文件等）範圍將完全由你掌控。<b><a href="%1$s">瞭解技術細節</a></b>]]></string>
+    <string name="detail_category_advanced_title">高階選項</string>
+    <string name="detail_local_rules_title">本地規則</string>
+    <string name="detail_online_rules_title">從線上規則匯入</string>
+    <string name="apps_management">應用程式管理</string>
+    <string name="home_redirected_apps_count">已為 %d 個應用程式開啟儲存空間隔離</string>
+    <string name="menu_more">更多選項</string>
+    <plurals name="home_redirected_actions_count">
+        <item quantity="other">已處理 %1$d 次</item>
+    </plurals>
+    <string name="home_using_basic_mode"><![CDATA[如果次數不增長，請嘗試「增強模式」。]]></string>
+    <string name="home_status_running">執行中</string>
+    <string name="home_status_loading">正在獲取工作狀態…</string>
+    <string name="home_working_mode">工作模式</string>
+    <string name="working_mode_basic_mode">受限制模式</string>
+    <string name="working_mode_basic_mode_long"><![CDATA[正在使用受限制模式<br><br><b>請使用增強模式來取得最佳體驗</b>]]></string>
+    <string name="working_mode_enhance_mode">增強模式</string>
+    <string name="working_mode_enhance_mode_long">正在使用增強模式</string>
+    <string name="working_mode_enhance_mode_format">%1$s %2$s</string>
+    <string name="working_mode_enhance_mode_upgrade_format">%1$s %2$s\n最新版本是 %3$s</string>
+    <string name="settings_enhanced_mode_features">增強模式設定</string>
+    <string name="settings_enhanced_mode_status"><![CDATA[Riru：%1$s<br>增強模組：%2$s]]></string>
+    <string name="settings_enhanced_mode_status_upgrade"><![CDATA[Riru：%1$s<br>增强模块：%2$s（请升级到 %3$s）]]></string>
+    <string name="settings_enhanced_mode_status_summary">要使用增強模式，你需要安裝 Riru 核心及增強模組。\n增強模組是一個 Riru 模組，所以其需要 Riru 核心。</string>
+    <string name="settings_enhanced_mode_why">為何增強模式是必要的？</string>
+    <string name="app_settings">應用程式設定</string>
+    <string name="home_unlock_summary">解開「三個應用程式限制」和其他功能</string>
+    <string name="dialog_trial_title">達到三個應用程式限制</string>
+    <string name="dialog_trial_message">很抱歉，試用狀態只允許為最多三個應用程式啟用隔離。\n如果我們的應用程式對您有用，請考慮購買完整版。</string>
+    <string name="dialog_trial_button_buy">前往購買頁面</string>
+    <string name="home_important_notice">重要提示</string>
+    <string name="home_using_enhanced_mode_count_zero"><![CDATA[
+    隔離次數為 0，如果開啟被隔離的應用程式後仍然為 0，說明出現了問題，請前往模組安裝頁面檢視可能的解決方案。]]></string>
+    <string name="home_using_enhanced_mode_outdated"><![CDATA[正在使用過時的「增強模組」，請升級到最新版。]]></string>
+    <string name="dialog_module_not_installed_correctly_title">「增強模組」沒有正常工作（%d）</string>
+    <string name="dialog_module_not_in_memory"><![CDATA[
+    無法檢測模組是否被使用。已回退到「受限制模式」。
+    <p>首次安裝可能需要重新啟動裝置兩次。
+    <p>如果仍有問題，請聯絡開發者尋找解決方案。]]></string>
+    <string name="dialog_module_no_64_bit"><![CDATA[
+    您的裝置是 64 位，但只檢測到 32 位模組。
+    <p>這可能是由於 build.prop 的換行是 CRLF 而非 LF。請手動修改 build.prop 的換行為 LF 後重新安裝模組。]]></string>
+    <string name="dialog_exceeded_trial_title">超出試用限制</string>
+    <string name="dialog_exceeded_trial_message"><![CDATA[
+    你已為超過 3 個應用程式開啟隔離（試用限制）。
+    <br>這可能是由於 bug 導致你可以啟用 3 個以上應用程式。但很不幸，你需要為一些應用程式關閉隔離以適應限制，否則所有功能都將被停止。比如，你可能無法開啟被隔離的應用程式。]]></string>
+    <string name="redirect_target">隔離儲存空間</string>
+    <string name="settings_delayed_boot_summary_module">核心服務將由增強模組自動啟動，此選項無意義</string>
+    <string name="dialog_module_version_too_low_button_upgrade">檢視如何升級模組</string>
+    <string name="settings_enhance_module_status">模組安裝狀態</string>
+    <string name="multi_picker_item_description_selected_subfolder">已選擇其中的 %d 個資料夾</string>
+    <string name="multi_picker_item_description_selected_subfiles">已選擇其中的 %d 個檔案</string>
+    <string name="multi_picker_item_description_selected_subfolder_and_subfiles">已選擇其中的 %1$d 個資料夾和 %2$d 個檔案</string>
+    <string name="multi_picker_item_description_selected_all">已選擇</string>
+    <string name="multi_picker_count_status_format">已選擇 %s</string>
+    <string name="label_gallery_preview">相簿預覽</string>
+    <string name="action_view_gallery_as_this_app">作為此應用程式檢視相簿</string>
+    <string name="gallery_folder_item_info_dialog_title">資料夾資訊</string>
+    <string name="gallery_folder_item_info_dialog_location_from_app_perspective"><![CDATA[
+    位置（作為 <b>%s</b>）
+    ]]></string>
+    <string name="gallery_folder_item_info_dialog_location">位置</string>
+    <string name="gallery_folder_item_info_dialog_photos_count">照片數量</string>
+    <string name="detail_edit_add_mount_info">新增共享資料夾規則…</string>
+    <string name="mount_info_edit_dialog_title_for_edit">編輯規則</string>
+    <string name="mount_info_edit_dialog_title_for_create">新建規則</string>
+    <string name="mount_info_edit_dialog_title_for_view_online">檢視線上「共享資料夾」規則</string>
+    <string name="mount_info_edit_dialog_information"><![CDATA[
+    請儘可能選擇內層的資料夾（例如，如果目標應用程式需要使用資料夾 A/B 中的檔案，則選擇 A/B 要比選擇整個 A 更好）。
+    <br>你可以將這個功能理解為將屬於目標應用程式的資料夾轉移給來源應用程式。
+    因此如果隨意選擇過多的資料夾，則可能本應屬於目標應用程式的檔案會保存於來源應用程式的資料夾，而造成問題。
+    ]]></string>
+    <string name="mount_info_edit_dialog_source_package_title">來源（誰建立了檔案）</string>
+    <string name="mount_info_edit_dialog_target_package_title">目標（誰使用檔案）</string>
+    <string name="mount_info_edit_dialog_package_hint">選擇一個應用程式…</string>
+    <string name="mount_info_edit_dialog_paths_title">共享資料夾</string>
+    <string name="mount_dirs_template_edit_list_button">編輯列表…</string>
+    <string name="mount_dirs_template_android_data_disabled_reason">此資料夾屬於當前應用程式，必須選擇</string>
+    <string name="mount_dirs_template_android_disabled_reason">標準應用程式檔案資料夾\n為避免問題無法直接選擇</string>
+    <string name="mount_dirs_android_sandbox_disabled_reason">Android Q 儲存空間沙盒\n為避免無法使用來自其他應用程式的檔案，暫時強制全選</string>
+    <string name="multi_picker_view_list_button">檢視列表</string>
+    <string name="mount_info_edit_dirs_empty_text">尚未選擇資料夾</string>
+    <string name="toast_mount_info_check_source_package">沒有選擇來源程式。</string>
+    <string name="toast_mount_info_check_target_package">沒有選擇目標程式。</string>
+    <string name="toast_mount_info_check_paths">沒有選擇需要共享的資料夾。</string>
+    <plurals name="packages_selector_dialog_status_format_for_multi">
+        <item quantity="other">已選擇 %d 個應用程式</item>
+    </plurals>
+    <plurals name="packages_selector_dialog_toast_min_selected_count_limit">
+        <item quantity="other">請選擇至少 %d 個應用程式。</item>
+    </plurals>
+    <string name="toast_mount_info_edit_dialog_choose_source_first">請先選擇來源應用程式。</string>
+    <string name="file_picker_up">移動到上層資料夾</string>
+    <string name="mount_info_edit_dialog_root_path">屬於 %s 的檔案</string>
+    <string name="std_folder_dcim">相機</string>
+    <string name="std_folder_documents">檔案</string>
+    <string name="std_folder_downloads">下載</string>
+    <string name="std_folder_pictures">圖片</string>
+    <string name="std_folder_movies">視訊</string>
+    <string name="std_folder_ringtones">鈴聲</string>
+    <string name="std_folder_alarms">鬧鈴</string>
+    <string name="std_folder_music">音樂</string>
+    <string name="std_folder_notifications">通知音</string>
+    <string name="std_folder_podcasts">播客</string>
+    <string name="toast_mount_dirs_custom_list_is_empty">你勾選了「自訂」，但還沒有選擇資料夾。</string>
+    <string name="toast_mount_dirs_template_list_is_empty">你勾選了「模板」，但還沒有選擇模板。</string>
+    <string name="mount_dirs_custom_dialog_root_path">共享儲存空間</string>
+    <string name="dir_summary_android">標準程式資料夾</string>
+    <string name="dir_summary_android_data">標準程式資料資料夾</string>
+    <string name="dir_summary_android_media">標準程式媒體資料夾</string>
+    <string name="dir_summary_android_obb">程式擴充套件資料夾</string>
+    <string name="dir_summary_android_data_package">「%s」的資料夾</string>
+    <string name="dir_summary_android_media_package">「%s」的媒體資料夾</string>
+    <string name="dir_summary_android_obb_package">「%s」的擴充套件資料夾</string>
+    <string name="redirect_target_data_summary"><![CDATA[• 計入儲存空間使用計數<br>• 清除資料或解除安裝時被刪除]]></string>
+    <string name="redirect_target_cache_summary"><![CDATA[除了資料資料夾的特性還有：<br>• 清除快取時被刪除<br>• 可能被系統或第三方清理程式清理]]></string>
+    <string name="gallery_not_in_mount_dirs"><![CDATA[此應用程式無法訪問這些圖片，輕觸瞭解原因及解決方案。]]></string>
+    <string name="dialog_gallery_not_in_mount_dirs_message"><![CDATA[
+    此資料夾（%s）沒有被設為一個「可訪問資料夾」。
+    <p>如果你希望此應用程式訪問這些檔案，將此資料夾加入「可訪問資料夾」或是移動這些檔案到一個「可訪問資料夾」。
+    <br>另外，為了讓你的儲存空間清潔，如果此資料夾不在標準資料夾中（比如圖片「Pictures」），我們更推薦你先移動這些檔案。]]></string>
+    <string name="detail_gallery_preview_title">檢視相簿</string>
+    <string name="detail_gallery_preview_summary">作為此應用程式檢視相簿，瞭解此應用程式可以訪問哪些照片</string>
+    <string name="view_gallery_mode_folders">資料夾模式</string>
+    <string name="view_gallery_mode_timeline">時間流模式</string>
+    <string name="detail_view_file_history">檢視檔案記錄</string>
+    <string name="detail_view_file_history_summary">檢視此應用程式嘗試進行的檔案操作（讀取，寫入等）</string>
+    <string name="detail_share_configuration">分享配置</string>
+    <string name="detail_share_configuration_summary">和妳的朋友透過 NFC 或其它應用程式分享配置項</string>
+    <string name="action_debug_info">除錯資訊</string>
+    <string name="folders_analysis_title">資料夾分析</string>
+    <string name="folders_analysis_summary">瞭解此應用程式的隔離儲存空間中的資料夾大小</string>
+    <string name="action_filter">過濾</string>
+    <string name="edit_template">編輯模板</string>
+    <string name="dialog_cannot_open_browser_title">無法啟動瀏覽器</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> 已被複制到剪貼簿。]]></string>
+    <string name="toast_copied_to_clipboard_failed">無法使用剪貼板。</string>
+    <string name="home_my_purchase_non_google_summary">儲存代碼以便恢復購買</string>
+    <string name="dialog_button_view_download">檢視下載頁面</string>
+    <string name="dialog_button_view_document">閱讀文檔</string>
+    <string name="settings_more">更多</string>
+    <string name="dialog_start_foreground_denied_title">「執行前臺服務」被 appops 拒絕</string>
+    <string name="dialog_start_foreground_denied_message"><![CDATA[「前臺服務」<b>不是</b>靜默執行在後臺的服務，而是執行時<b>顯示你可以看到的通知</b>的服務。
+    <br><br>拒絕只會傷害（產生問題）跟隨標準的程式。
+    <br><br>請在你的 appops 工具中將「執行前臺服務」改為「允許」。]]></string>
+    <string name="toast_start_foreground_denied">運行前臺服務被 appops 拒絕，請在你的 appops 工具中將其改爲允許。\n\n儲存空間隔離遵循標準，它沒有消耗電池的任何惡意行爲，限制了它只能破壞其正常功能。</string>
+    <string name="toast_start_foreground_error">運行前臺服務系統阻止，請將儲存空間隔離加入白名單。\n\n儲存空間隔離遵循標準，它沒有消耗電池的任何惡意行爲，限制了它只能破壞其正常功能。</string>
+    <string name="exit_app">退出程式</string>
+    <string name="detail_mount_dirs_choice_custom">自訂（用於特殊情況）</string>
+    <string name="detail_mount_dirs_choice_custom_title">自訂</string>
+    <string name="detail_mount_dirs_choice_templates">從模板中選擇（用於普遍情況）</string>
+    <plurals name="selected_template_count">
+        <item quantity="other">已選擇 %1$d 個模板</item>
+    </plurals>
+    <string name="apply_to_custom">套用至自訂</string>
+    <string name="storage_permission_only_tip"><![CDATA[只有請求了讀取<b>和</b>寫入儲存權限的應用程式會被顯示（換句話說，只請求讀取儲存權限或沒有請求儲存權限的應用程式不會顯示)。
+    <p>此外，涉及 root，adb 或 Xposed 的應用程式可以在不請求權限的情況下訪問儲存，詳情請<b><a href="storage-redirect-client://help/cant_find_app">閱讀幫助</a></b>。]]></string>
+    <string name="detail_mount_current_choices">當前選擇</string>
+    <string name="mount_dirs_template_app_format">被 %s使用</string>
+    <string name="mount_dirs_template_folder_format">包含 %s</string>
+    <string name="media_store_tip"><![CDATA[此處的照片讀取自「媒體儲存」。換句話說，如果你無法在此處找到你的照片（或是無法展示預覽），則說明「媒體儲存」可能出現問題。
+    <p>如果事實如此（如所有使用「媒體儲存」的應用程式都不正常），我們無法幫助你解決這個問題，請自行搜尋解決。]]></string>
+    <string name="dialog_first_redirect_title">給新手的提示</string>
+    <string name="dialog_first_redirect_message"><![CDATA[如果此應用程式需要訪問或儲存圖片、文件，不要忘記檢查下面的選項<b>（預設下應用程式無法訪問其他檔案）</b>。]]></string>
+    <string name="detail_enhanced_mode">增強模式選項</string>
+    <string name="dialog_fix_interaction_disabled">「%1$s」在「%2$s」中被禁用。</string>
+    <string name="dialog_fix_interaction_module_version_too_low_message">為每個應用程式開關「%1$s」需要「%2$s %3$s」或以上。\n你需要先安裝或升級「%4$s」。</string>
+    <string name="detail_enhanced_mode_fix_interaction_summary">修復部分應用程式使用「媒體儲存裝置」和「下載管理器」時的問題</string>
+    <string name="dialog_fix_interaction_message"><![CDATA[此功能目前可以解決以下的問題：
+    <li gap="8sp">應用程式仍可通過「媒體儲存裝置」訪問不在「可訪問資料夾」中的媒體檔案。</li>
+    <li gap="8sp">應用程式仍可通過「下載管理員」來「在任意位置建立文件」。</li>
+    <br><br>但此功能可能讓使用誇張的「保護技術」的應用程式崩潰，常見於中國大陸地區的劣質應用程式（此類技術在中國大陸地區被稱作「加固」）。如果你發現使用此功能後無法開啟應用程式，請嘗試關閉。]]></string>
+    <string name="translucent_system_bars">半透明系統欄</string>
+    <string name="translucent_system_bars_summary">使用半透明狀態列及導航欄\n對 Android 8.1 及更高版本有更好的效果</string>
+    <string name="mount_info_edit_dialog_disabled_reason_android">為避免衝突只可選擇內層資料夾</string>
+    <string name="dialog_mount_info_mount_dir_selected"><![CDATA[
+    您已在「可訪問的資料夾」-「共享資料夾」中選擇了 %3$s，這是真實儲存空間中的 %3$s。
+    <br><br>而在此處選擇的 %3$s 是「%2$s」的隔離儲存空間中的 %3$s。
+    <br><br>它們是兩個不同的資料夾。]]></string>
+    <string name="dialog_mount_info_observer_selected"><![CDATA[
+    您已在「%2$s」的一個「同步資料夾」規則中使用 %4$s。
+    <br><br>如果你在此處選擇 %3$s，「%2$s」的 %3$s 將屬於「%1$s」。
+    <br>這會造成「同步資料夾」功能出錯，因為「同步資料夾」需要監視屬於「%2$s」的 %4$s。
+    <br><br>如果你不知道你在做什麼，請更耐心地閱讀說明。]]></string>
+    <string name="delete_confirm_dialog_title">您確定要刪除嗎？</string>
+    <string name="delete_confirm_dialog_message">此操作無法恢復。</string>
+    <string name="exit_confirm_dialog_title">離開此頁面？</string>
+    <string name="exit_confirm_dialog_message">所有您做出的改變將不會被儲存。您真的想離開嗎？</string>
+    <string name="exit_confirm_dialog_button_save">儲存並離開</string>
+    <string name="redirect_enabled">已啟用儲存空間隔離</string>
+    <string name="dialog_accessible_folders_shared">共享資料夾</string>
+    <string name="dialog_accessible_folders_shared_template_header">從模板中選擇（用於普遍情況）</string>
+    <string name="dialog_accessible_folders_shared_template">模板：%1$s</string>
+    <string name="dialog_accessible_folders_shared_template_edit_help">若要編輯或建立模板，請前往「設定」-「行為」。</string>
+    <string name="dialog_accessible_folders_shared_custom_header">自訂（用於特殊情況）</string>
+    <string name="dialog_accessible_folders_shared_custom">自訂（只作用於此程式）</string>
+    <string name="dialog_accessible_folders_shared_add">建立新的模板…</string>
+    <string name="dialog_accessible_folders_shared_help"><![CDATA[
+    共享資料夾是包含您的私人檔案的資料夾（例如 <font face="sans-serif-condensed">Pictures</font> 用於圖片，<font face="sans-serif-condensed">DCIM</font> 用於照片)。]]></string>
+    <string name="dialog_accessible_folders_other_apps">其他程式的資料夾</string>
+    <string name="dialog_accessible_folders_other_apps_help"><![CDATA[
+    其他程式的資料夾包含標準資料夾（例如 <font face="sans-serif-condensed">Android/data/[package]</font>）和隔離儲存空間所使用的資料夾。
+    <br>一些設計不良的程式通過傳遞檔案路徑來共享檔案，這在啟用儲存空間隔離後不可用。
+    ]]></string>
+    <string name="dialog_accessible_folders_other_apps_help_fuse"><![CDATA[
+    在不再使用 sdcardfs 的裝置上（釋出時搭載 Android 11+ 的裝置，例如 Google Pixel 5），共享儲存空間中的檔案開始有「所有者」。允許其他應用訪問其資料檔案（包括被隔離的檔案）是不可能的。
+    <p>如果您發現您需要此功能，請要求相關應用程式的開發人員進行更改。因為在此類裝置上，即使不進行隔離，它們的功能也已損壞。
+    ]]></string>
+    <string name="dialog_accessible_folders_other_apps_add">建立新的規則…</string>
+    <string name="dialog_redirect_target_edit_default_help">若要改變預設值，請前往「設定」-「行為」。</string>
+    <string name="detail_accessible_folders_summary_other_app_format">來自 %2$s 的 %1$s</string>
+    <plurals name="file_monitor_omit">
+        <item quantity="other">另有 %d 次對此路徑的操作被省略</item>
+    </plurals>
+    <string name="detail_header_app_version">版本 %1$s</string>
+    <string name="omission_text_format">%1$s 等其他 %2$s</string>
+    <string name="toast_no_storage_permissions">%1$s 沒有請求儲存權限。\n因此它不能訪問共享儲存中的檔案，隔離沒有意義。</string>
+    <string name="settings_enhance_block_remount">阻止系統重新掛載</string>
+    <string name="settings_enhance_block_remount_summary">解決系統觸發的重新掛載導致隔離失效的問題\n需要 Android 9+\n此功能不可被禁用</string>
+    <string name="toast_change_option_require_reboot">更改此選項需要重新啟動才能生效。</string>
+    <string name="toast_change_option_require_force_stop_app">更改此選項需要強制停止被隔離的應用程式才能生效。</string>
+    <string name="detail_shared_user_id_summary"><![CDATA[「%1$s」屬於程式組「%2$s」。<p><b>由於<a href=\"%3$s\">這些原因</a>，如果您為此應用程式啟用隔離，其他該組中的應用程式也會被隔離。</b>]]></string>
+    <string name="shared_user_id">程式組 </string>
+    <string name="shared_user_id_name">程式組 %s</string>
+    <string name="toast_enhance_module_android_version_too_low">這個功能需要 Android %1$s 或更高。</string>
+    <string name="view_log">檢視 log</string>
+    <string name="logcat_search_hint">搜尋 tag，message，pid 或 tid…</string>
+    <string name="settings_send_data_subtitle">傳送匿名資料</string>
+    <string name="settings_send_data_summary">我們使用 Visual Studio App Center（來自 Microsoft）來實現上述功能。\n根據 App Center 程式碼（App Center SDK 是開源的），只有應用程式版本、系統版本、裝置型號、螢幕尺寸、語言、時區、運營商資訊會被收集和傳送。一個隨機生成的安裝 ID 被用於區分不同的裝置。</string>
+    <string name="settings_analytics_title">傳送使用資料</string>
+    <string name="settings_crash_report_title">傳送錯誤報告</string>
+    <string name="settings_crash_report_summary">這將幫助我們更快地發現問題</string>
+    <string name="dialog_file_monitor_clear_title">清除所有記錄？</string>
+    <string name="folders_analysis_empty">隔離儲存空間中沒有非空資料夾。</string>
+    <string name="list_summary_verified_system">於線上規則中被標記為已認證，但對 AOSP 程式，其行為因製造商而異</string>
+    <string name="button_learn_technical_details">瞭解技術細節</string>
+    <string name="dialog_shared_user_id_message"><![CDATA[%1$s 使用相同的設定。
+    <p>在 Android 系統中存在一個機制可以使多個應用程式享有相同的權限，相互訪問檔案甚至執行在相同的行程。這是一些沒有請求儲存權限的程式仍可使用儲存空間的原因。當然，這需要相關應用程式具有相同的簽名。
+    <p>為了降低理解難度，我們稱該機制為程式組。作為普通使用者，你只需要知道我們必須讓所有屬於該組的應用程式使用相同的設定及相同的隔離儲存空間。]]></string>
+    <string name="button_continue">繼續</string>
+    <string name="dialog_not_regular_app_basic_title">無法隔離關鍵系統程式</string>
+    <string name="dialog_not_regular_app_basic_message"><![CDATA[關鍵系統程式通常是關鍵的系統元件，這類程式通常早於一般程式啟動。
+    <p>當前的工作模式是受限制模式。在此模式下，我們無法干預這類程式。您可以在主介面的工作模式中瞭解如何使用增強模式。]]></string>
+    <string name="dialog_not_regular_app_title">是否隔離關鍵系統程式？</string>
+    <string name="dialog_not_regular_app_message"><![CDATA[關鍵系統程式通常是關鍵的系統元件。如無必要，請不要繼續。
+    <p>隔離將在重新啟動後生效。
+    <p><b>雖然幾乎不可能，但以防萬一，您需要了解在系統無法啟動的情況下<b><a href=\"%1$s\">如何停用增強模式</a></b>。</b>]]></string>
+    <string name="dialog_module_settings_not_installed_message">您需要先正確安裝增強模組才可以使用這些功能。</string>
+    <string name="setting_reduce_help">減少幫助</string>
+    <string name="setting_reduce_help_summary">減少對新手很有用的幫助元素\n除非您非常熟悉，否則不要開啟</string>
+    <string name="dialog_app_group_title">是否隔離程式組？</string>
+    <string name="dialog_app_group_message"><![CDATA[這個應用程式屬於一個程式組。<p><b>由於<a href=\"%1$s\">這些原因</a>，如果您為此應用程式啟用隔離，其他該組中的應用程式也會被隔離。</b><p>我們建議，首先<b>檢視所有屬於該程式組的應用程式</b>。若其中包含重要的系統程式，以防萬一，<b>您需要了解在系統無法啟動的情況下<a href=\"%2$s\">如何停用增強模式</a></b>。<br>然後您需要正確地設定「可訪問資料夾」以保證其可以滿足所有該組所有應用程式的需求。]]></string>
+    <string name="settings_disable_export_notification">禁用「匯出被隔離的檔案」規則的通知</string>
+    <string name="settings_disable_export_notification_summary">被隔離舊式應用程式可能傳遞錯誤的檔案路徑給其他應用程式，因此「匯出被隔離的檔案」規則提供「已下載檔案」通知供使用者開啟檔案</string>
+    <string name="logcat_help">您需要在 logcat 啟動後重現問題才能抓取有意義的 log。\n\n對於開機 log，請在重新啟動前在系統的「開發者設定」中將「日誌緩衝區大小」選項改為最大。此外，您還需要儘快啟動 logcat。</string>
+    <string name="report_problems">回報問題</string>
+    <string name="review_all_apps_in_app_group">檢視所有該程式組中的應用程式</string>
+    <string name="button_iam_sure">我確定</string>
+    <string name="custom">自訂</string>
+    <string name="regular_expression">正規表達式</string>
+    <string name="export_folder_help_fuse"><![CDATA[
+從 Android 11 開始，匯出的檔案可以在檔案管理器中找到，但是不會出現在相簿或是音樂播放器中。這個限制不可能被無副作用地繞過。
+<p>如果你發現你需要這個功能，請要求「%1$s」的開發人員進行改變。
+    ]]></string>
+    <string name="dialog_purchase_verification_title">購買尚未被驗證</string>
+    <string name="dialog_purchase_verification_message"><![CDATA[
+請嘗試關閉所有會劫持網路的軟體（例如，廣告攔截器）並重新啟動核心服務。
+<p>此驗證只需進行一次。
+]]></string>
+    <string name="user_format_default">使用者 %d</string>
+    <string name="detail_user_storage_unavailable"><![CDATA[因為 %1$s 尚未被解鎖或未在執行，大部分的選項都不可用。<p>從 Android 11 開始，只有當使用者執行中且已解鎖時，使用者的儲存才可以使用。]]></string>
+</resources>

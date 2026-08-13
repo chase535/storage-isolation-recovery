@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:animateLayoutChanges="true"
+    android:background="?android:selectableItemBackground"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/list_item_padding"
+    android:paddingTop="16dp"
+    android:paddingEnd="@dimen/list_item_padding"
+    android:paddingBottom="8dp">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="0dp" />
+
+    <RelativeLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="16dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@android:id/text1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:lineSpacingExtra="1sp"
+            android:textAppearance="?textAppearanceSubtitle2"
+            android:textColor="?android:textColorSecondary"
+            android:textSize="14sp"
+            tools:text="summary" />
+
+        <!--<View
+            android:id="@+id/divider"
+            android:layout_width="wrap_content"
+            android:layout_height="2dp"
+            android:layout_below="@android:id/text1"
+            android:layout_alignStart="@android:id/text1"
+            android:layout_alignEnd="@android:id/text1"
+            android:layout_marginTop="4dp"
+            android:background="?android:listDivider"
+            android:backgroundTint="?android:textColorSecondary"
+            android:backgroundTintMode="src_in"/>-->
+
+    </RelativeLayout>
+
+</LinearLayout>

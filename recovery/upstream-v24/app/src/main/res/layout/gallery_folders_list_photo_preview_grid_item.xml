@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?android:selectableItemBackground"
+    tools:layout_width="70dp">
+
+    <ImageView
+        android:id="@+id/image_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:adjustViewBounds="true"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        tools:layout_height="70dp"
+        tools:src="@drawable/ic_launcher"/>
+
+    <FrameLayout
+        android:id="@+id/indicator_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?colorControlForegroundDisabled"
+        tools:visibility="visible">
+
+        <ImageView
+            android:id="@+id/invisible_indicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_visibility_off_24dp"
+            android:tint="?android:textColorSecondary"
+            android:tintMode="src_in"/>
+
+        <TextView
+            android:id="@+id/more_indicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:textSize="20sp"
+            android:textColor="?android:colorAccent"
+            android:fontFamily="sans-serif-medium"
+            tools:text="+5"/>
+
+    </FrameLayout>
+
+</FrameLayout>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:animateLayoutChanges="true"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/list_item_padding"
+    android:paddingTop="16dp"
+    android:paddingEnd="@dimen/list_item_padding"
+    android:paddingBottom="16dp">
+
+    <ImageView
+        android:id="@android:id/icon"
+        android:layout_width="40dp"
+        android:layout_height="32dp"
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="5dp"
+        android:adjustViewBounds="true"
+        android:importantForAccessibility="no"
+        android:maxWidth="40dp"
+        android:maxHeight="40dp"
+        android:paddingStart="0dp"
+        android:paddingEnd="16dp"
+        android:scaleType="centerInside"
+        android:tint="?android:textColorTertiary"
+        android:tintMode="src_in"
+        tools:src="@drawable/ic_info_24dp" />
+
+    <moe.shizuku.redirectstorage.widget.EditButton
+        android:id="@android:id/edit"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        tools:hint="@string/observer_info_edit_dialog_source_path_hint"
+        tools:title="@string/observer_info_edit_dialog_source_path" />
+
+</LinearLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_starter">Starter</string>
+    <string name="channel_service_status">Service start status</string>
+    <string name="notification_service_start">Service is starting</string>
+    <string name="notification_service_start_open_root_shell">Opening root shell…</string>
+    <string name="notification_service_start_starter">Running service starter…</string>
+    <string name="notification_service_start_waiting">Waiting for service start up…</string>
+    <string name="notification_service_start_failed">Start service failed</string>
+    <string name="notification_service_start_failed_open_root_shell">Failed to open root shell.</string>
+    <string name="notification_service_start_failed_copy_files">Failed to copy files.</string>
+    <string name="notification_service_start_failed_timeout">Core service failed to start or successful but can\'t be connected by this app.</string>
+    <string name="notification_service_start_failed_starter">Something wrong in starter.\nExit code: %1$d</string>
+    <string name="starter_dialog_starting">Trying to start…</string>
+    <string name="starter_dialog_stater_is_running">Starter service is already running, please wait.</string>
+    <string name="starter_dialog_unable_open_root_shell">Unable to open root shell.\nPlease make sure your device is rooted and check your root manager app.</string>
+    <string name="starter_dialog_starter_exit">Starter successfully executed.\nIf everything is OK, you can go back and start using.</string>
+    <string name="starter_dialog_starter_exit_with_code">Starter exited with code %d.\nPlease contact developer with the log above.</string>
+    <string name="starter_dialog_patch_policy_failed"><![CDATA[If you are using Huawei device, this is a problem of Huawei\'s kernel.<br>Please <b><a href="%1$s">read the document</a></b> for solution.]]></string>
+    <string name="starter_dialog_exec_perm"><![CDATA[If you are using Samsung device, it\'s a problem of Samsung\'s kernel.<br>Please download arm version from <b><a href="%1$s">official website</a></b>.]]></string>
+    <string name="starter_dialog_view_document" translatable="false">@string/dialog_button_view_document</string>
+</resources>

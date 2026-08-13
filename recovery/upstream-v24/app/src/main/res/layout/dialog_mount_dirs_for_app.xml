@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="vertical"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@android:id/list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:layout_height="200dp"
+        tools:listitem="@layout/check_for_mount_dirs_template" />
+
+    <LinearLayout
+        android:id="@+id/recommend_values_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/list_item_padding"
+            android:paddingTop="16dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="16dp">
+
+            <Space
+                android:layout_width="32dp"
+                android:layout_height="wrap_content" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_vertical"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@android:id/title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/recommended_values_from_rules"
+                    android:textColor="?android:textColorPrimary"
+                    android:textSize="16sp" />
+
+                <rikka.html.widget.HtmlCompatTextView
+                    android:id="@android:id/summary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1sp"
+                    android:textColor="?android:textColorSecondary"
+                    android:textSize="14sp"
+                    tools:htmlText="16 folders" />
+
+                <Button
+                    android:id="@android:id/button1"
+                    style="?borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="?materialButtonHorizontalMarginAmend"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginEnd="?materialButtonHorizontalMarginAmend"
+                    android:layout_marginBottom="-12dp"
+                    android:minWidth="0dp"
+                    android:text="@string/apply_to_custom" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <View
+            android:id="@+id/divider"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
+            android:background="?android:listDivider" />
+
+        <ImageView
+            android:id="@android:id/button2"
+            style="@style/TwoButtonSecondaryButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="center_vertical"
+            android:background="?android:selectableItemBackground"
+            android:contentDescription="@string/view_details"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_view_detail_24dp"
+            android:tint="?android:textColorSecondary"
+            android:tintMode="src_in"
+            android:tooltipText="@string/view_details" />
+
+    </LinearLayout>
+
+</LinearLayout>

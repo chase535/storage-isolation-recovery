@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Base.Light.Dialog.FullScreen.V27" parent="Base.Light.Dialog.FullScreen">
+        <item name="android:navigationBarColor">@color/navigation_bar_light</item>
+        <item name="navigationBarDividerColor">#1f000000</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Theme.Light.Dialog.FullScreen" parent="Base.Light.Dialog.FullScreen.V27"/>
+
+    <style name="Base.Dialog.FullScreen.V27" parent="Base.Dialog.FullScreen">
+        <item name="android:navigationBarColor">?android:colorBackground</item>
+        <item name="navigationBarDividerColor">#1fffffff</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Theme.Dialog.FullScreen" parent="Base.Dialog.FullScreen.V27" />
+
+</resources>

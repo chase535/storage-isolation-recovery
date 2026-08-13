@@ -1,0 +1,26 @@
+*.iml
+.gradle
+/local.properties
+/.idea/workspace.xml
+/.idea/libraries
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+/android-23
+/android-24
+/android-26
+/out
+signing.properties
+/.idea
+/*.png
+secret.properties
+/screenshots
+
+# VS Code
+.project
+.settings
+.classpath
+.project
+*/bin

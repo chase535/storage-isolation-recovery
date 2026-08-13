@@ -1,0 +1,7 @@
+/build
+/src/main/assets/server-23.dex
+/src/main/assets/server-24.dex
+/src/main/assets/server-26.dex
+/release/mapping-*.txt
+/release/*.apk
+fabric.properties

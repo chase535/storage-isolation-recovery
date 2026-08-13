@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colored_actionbar_light">@color/material_grey_200</color>
+    <color name="colored_actionbar_dark">@color/material_grey_850</color>
+
+    <color name="home_primary_outline_ambient_shadow_color">@color/material_grey_500</color>
+    <color name="home_primary_outline_spot_shadow_color">@color/material_grey_300</color>
+
+    <color name="theme_pink_toolbar">#F5A9B8</color>
+    <color name="theme_pink_primary">#BD6678</color>
+    <color name="theme_pink_primary_variant">#AE5D6D</color>
+    <color name="theme_pink_secondary">#AE5D6D</color>
+    <color name="theme_pink_secondary_variant">#AE5D6D</color>
+</resources>

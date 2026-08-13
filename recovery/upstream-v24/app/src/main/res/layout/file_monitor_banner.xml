@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/banner"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+
+    android:clipToPadding="false"
+    android:clipChildren="false">
+
+    <rikka.html.widget.HtmlCompatTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/list_item_padding"
+        android:layout_marginEnd="@dimen/list_item_padding"
+        android:layout_marginTop="24dp"
+        android:textSize="14sp"
+        android:drawableStart="@drawable/ic_help_outline_24dp"
+        android:drawableTintMode="src_in"
+        android:drawableTint="?android:textColorSecondary"
+        android:drawablePadding="32dp"
+        android:textColor="?android:textColorSecondary"
+        app:htmlText="@string/file_monitor_help_content"
+        app:htmlTagHandler="moe.shizuku.redirectstorage.utils.SizeTagHandler"
+        app:htmlFlags="trim_whitespace"/>
+
+    <Button
+        android:id="@android:id/button1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="4dp"
+        android:layout_marginEnd="4dp"
+        android:text="@string/dont_show_again"
+        style="?borderlessButtonStyle"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?android:listDivider"/>
+
+</LinearLayout>

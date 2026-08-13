@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp">
+
+    <!-- The max length of EditTexts follows Github's regulation. -->
+
+    <EditText
+        android:id="@+id/repo_owner_edit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:maxLines="1"
+        android:maxLength="39"
+        tools:hint="@string/settings_custom_repo_dialog_edit_repo_owner_hint"/>
+
+    <EditText
+        android:id="@+id/repo_name_edit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:maxLength="100"
+        tools:hint="@string/settings_custom_repo_dialog_edit_repo_name_hint"/>
+
+</LinearLayout>

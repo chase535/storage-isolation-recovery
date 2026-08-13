@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_samsung_title">Incompatible version installed</string>
+    <string name="dialog_samsung_message"><![CDATA[According to user report, arm64 version will not work on many Samsung devices.<br><br>If you have problem starting service please <b>download arm version from <a href="%1$s">our website</a></b> and <b>disable Play store\'s auto update</b>.]]></string>
+    <string name="dialog_samsung_ignore">Ignore</string>
+
+    <string name="dialog_huawei_title">You are using Huawei device</string>
+    <string name="dialog_huawei_message"><![CDATA[Some required mechanism is not supported on newer Huawei devices. But this problem can be solved by Magisk, please view the document for more information.<br><br>Note: If you can try to start the service first to check if this is required.]]></string>
+
+    <string name="dialog_meizu_title">You are using Meizu device</string>
+    <string name="dialog_meizu_message"><![CDATA[Meizu users have some important things to pay attention to.<br>Please be sure to read the document first, or incorrect operation can cause critical problems.]]></string>
+
+    <string name="dialog_miui_title">You are using MIUI</string>
+    <string name="dialog_miui_message"><![CDATA[It\'s well known that MIUI is heavily modified and breaks many standard APIs. Also, MIUI also has some ridiculous limitations enabled by default. It\'s always good apps be hurt.<p>Please <b><a href="%1$s">follow the instruction</a></b> to disable these limitations or some functions will not work.]]></string>
+
+</resources>

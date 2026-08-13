@@ -1,0 +1,230 @@
+[
+    {
+        "order": 0,
+        "id": "compatibility",
+        "hide_from_list": true,
+        "title": {
+            "zh-CN": "兼容性报告",
+            "zh-TW": "相容性報告",
+            "en": "Compatibility report"
+        },
+        "summary": {
+            "zh-CN": "必读，了解在你的设备上是否会有问题",
+            "zh-TW": "必讀，瞭解在你的裝置上是否會有問題",
+            "en": "Must read, find out if there are problems with your device"
+        },
+        "content": {
+            "zh-CN": "https://sr.rikka.app/zh-hans/guide/compatibility/",
+            "zh-TW": "https://sr.rikka.app/zh-hant/guide/compatibility/",
+            "en": "https://sr.rikka.app/guide/compatibility/"
+        }
+    },
+    {
+        "order": 1,
+        "id": "must_read",
+        "title": {
+            "zh-CN": "教程",
+            "zh-TW": "教程",
+            "en": "Tutorial"
+        },
+        "content": {
+            "zh-CN": "https://sr.rikka.app/zh-hans/guide/tutorial.html",
+            "zh-TW": "https://sr.rikka.app/zh-hant/guide/tutorial.html",
+            "en": "https://sr.rikka.app/guide/tutorial.html"
+        }
+    },
+    {
+        "order": 6,
+        "id": "what_is_share_helper",
+        "hide_from_list": true,
+        "title": {
+            "zh-CN": "什么是“分享助手”",
+            "zh-TW": "什麼是「分享助手」",
+            "en": "What's \"Share Helper\"?"
+        },
+        "summary": {
+            "zh-CN": "协助被重定向应用向外分享",
+            "zh-TW": "協助被重新導向的程式向外分享",
+            "en": "Solve the problem that redirected apps cannot share files to other apps"
+        },
+        "content": {
+            "zh-CN": "https://sr.rikka.app/zh-hans/guide/faq/share_helper.html",
+            "zh-TW": "https://sr.rikka.app/zh-hant/guide/faq/share_helper.html",
+            "en": "https://sr.rikka.app/guide/faq/share_helper.html"
+        }
+    },
+    {
+        "order": 7,
+        "id": "how_to_report_problems",
+        "title": {
+            "zh-CN": "如何回报问题",
+            "zh-TW": "如何回報問題",
+            "en": "How to report problems"
+        },
+        "content": {
+            "zh-CN": "https://sr.rikka.app/zh-hans/guide/faq/how_to_report_problems.html",
+            "zh-TW": "https://sr.rikka.app/zh-hant/guide/faq/how_to_report_problems.html",
+            "en": "https://sr.rikka.app/guide/faq/how_to_report_problems.html"
+        }
+    },
+    {
+        "order": 8,
+        "id": "payment",
+        "hide_from_list": true,
+        "title": {
+            "zh-CN": "购买问题",
+            "zh-TW": "購買問題",
+            "en": "Payment problems"
+        },
+        "content": {
+            "zh-CN": "https://rikka.app/zh-hans/knowledge/google_play_purchase.html",
+            "zh-TW": "https://rikka.app/zh-hant/knowledge/google_play_purchase.html",
+            "en": "https://rikka.app/knowledge/google_play_purchase.html"
+        }
+    },
+    {
+        "order": 9,
+        "id": "how_to_document",
+        "hide_from_list": true,
+        "title": {
+            "zh-CN": "如何使用文档应用",
+            "zh-TW": "如何使用檔案程式",
+            "en": "How to use Document app"
+        },
+        "summary": {
+            "zh-CN": "如何使用文档应用及找不到文档应用要怎么办",
+            "zh-TW": "如何使用檔案程式及找不到檔案程式要怎麼辦",
+            "en": "How to use Document app and how to do if can't find it"
+        },
+        "content": {
+            "zh-CN": "https://sr.rikka.app/zh-hans/guide/faq/how_to_document.html",
+            "zh-TW": "https://sr.rikka.app/zh-hant/guide/faq/how_to_document.html",
+            "en": "https://sr.rikka.app/guide/faq/how_to_document.html"
+        }
+    },
+    {
+        "order": 10,
+        "id": "cant_find_app",
+        "hide_from_list": true,
+        "title": {
+            "zh-CN": "无法找到一些应用？",
+            "zh-TW": "無法找到一些應用程式？",
+            "en": "Can't find some apps?"
+        },
+        "content": {
+            "zh-CN": "https://sr.rikka.app/zh-hans/guide/faq/cant_find_app.html",
+            "zh-TW": "https://sr.rikka.app/zh-hant/guide/faq/cant_find_app.html",
+            "en": "https://sr.rikka.app/guide/faq/cant_find_app.html"
+        }
+    },
+    {
+        "order": 103,
+        "id": "enhanced_mode_why",
+        "hide_from_list": true,
+        "content": {
+            "zh-CN": "https://sr.rikka.app/zh-hans/guide/enhanced_mode/",
+            "zh-TW": "https://sr.rikka.app/zh-hant/guide/enhanced_mode/",
+            "en": "https://sr.rikka.app/guide/enhanced_mode/"
+        }
+    },
+    {
+        "order": 104,
+        "id": "enhanced_mode_install",
+        "hide_from_list": true,
+        "content": {
+            "zh-CN": "https://sr.rikka.app/zh-hans/guide/enhanced_mode/install.html",
+            "zh-TW": "https://sr.rikka.app/zh-hant/guide/enhanced_mode/install.html",
+            "en": "https://sr.rikka.app/guide/enhanced_mode/install.html"
+        }
+    },
+    {
+        "order": 106,
+        "id": "changelog",
+        "hide_from_list": true,
+        "content": {
+            "zh-CN": "https://sr.rikka.app/zh-hans/changelog.html",
+            "zh-TW": "https://sr.rikka.app/zh-hant/changelog.html",
+            "en": "https://sr.rikka.app/changelog.html"
+        }
+    },
+    {
+        "order": 107,
+        "id": "download",
+        "hide_from_list": true,
+        "content": {
+            "zh-CN": "https://sr.rikka.app/zh-hans/download.html",
+            "zh-TW": "https://sr.rikka.app/zh-hant/download.html",
+            "en": "https://sr.rikka.app/download.html"
+        }
+    },
+    {
+        "order": 105,
+        "id": "compatibility_samsung",
+        "hide_from_list": true,
+        "content": {
+            "zh-CN": "https://sr.rikka.app/zh-hans/guide/compatibility/samsung.html",
+            "zh-TW": "https://sr.rikka.app/zh-hant/guide/compatibility/samsung.html",
+            "en": "https://sr.rikka.app/guide/compatibility/samsung.html"
+        }
+    },
+    {
+        "order": 106,
+        "id": "shared_user_id",
+        "hide_from_list": true,
+        "content": {
+            "zh-CN": "https://sr.rikka.app/zh-hans/guide/advanced/shared_user_id.html",
+            "zh-TW": "https://sr.rikka.app/zh-hant/guide/advanced/shared_user_id.html",
+            "en": "https://sr.rikka.app/guide/advanced/shared_user_id.html"
+        }
+    },
+    {
+        "order": 107,
+        "id": "technical_details_export_isolated_files",
+        "hide_from_list": true,
+        "content": {
+            "zh-CN": "https://sr.rikka.app/zh-hans/guide/advanced/technical_details_export_isolated_files.html",
+            "zh-TW": "https://sr.rikka.app/zh-hant/guide/advanced/technical_details_export_isolated_files.html",
+            "en": "https://sr.rikka.app/guide/advanced/technical_details_export_isolated_files.html"
+        }
+    },
+    {
+        "order": 108,
+        "id": "enhanced_troubleshooting",
+        "hide_from_list": true,
+        "content": {
+            "zh-CN": "https://sr.rikka.app/zh-hans/guide/enhanced_mode/install.html#故障排除",
+            "zh-TW": "https://sr.rikka.app/zh-hant/guide/enhanced_mode/install.html#故障排除",
+            "en": "https://sr.rikka.app/guide/enhanced_mode/install.html#troubleshooting"
+        }
+    },
+    {
+        "order": 109,
+        "id": "compatibility_meizu",
+        "hide_from_list": true,
+        "content": {
+            "zh-CN": "https://sr.rikka.app/zh-hans/guide/compatibility/meizu.html",
+            "zh-TW": "https://sr.rikka.app/zh-hant/guide/compatibility/meizu.html",
+            "en": "https://sr.rikka.app/guide/compatibility/meizu.html"
+        }
+    },
+    {
+        "order": 110,
+        "id": "compatibility_miui",
+        "hide_from_list": true,
+        "content": {
+            "zh-CN": "https://sr.rikka.app/zh-hans/guide/compatibility/miui.html",
+            "zh-TW": "https://sr.rikka.app/zh-hant/guide/compatibility/miui.html",
+            "en": "https://sr.rikka.app/guide/compatibility/miui.html"
+        }
+    },
+    {
+        "order": 110,
+        "id": "rule_contribute",
+        "hide_from_list": true,
+        "content": {
+            "zh-CN": "https://sr.rikka.app/zh-hans/guide/contribute.html",
+            "zh-TW": "https://sr.rikka.app/zh-hant/guide/contribute.html",
+            "en": "https://sr.rikka.app/guide/contribute.html"
+        }
+    }
+]

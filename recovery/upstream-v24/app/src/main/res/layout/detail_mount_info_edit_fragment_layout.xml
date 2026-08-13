@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:animateLayoutChanges="true"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/list_item_padding"
+        android:paddingTop="16dp"
+        android:paddingEnd="@dimen/list_item_padding"
+        android:paddingBottom="16dp">
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="32dp"
+            android:layout_marginBottom="5dp"
+            android:adjustViewBounds="true"
+            android:importantForAccessibility="no"
+            android:maxWidth="40dp"
+            android:maxHeight="40dp"
+            android:paddingStart="0dp"
+            android:paddingEnd="16dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_info_outline_24dp"
+            android:tint="?android:textColorTertiary"
+            android:tintMode="src_in" />
+
+        <rikka.html.widget.HtmlCompatTextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_weight="1"
+            android:lineSpacingExtra="2sp"
+            android:textColor="?android:textColorSecondary"
+            android:textAppearance="?textAppearanceBody2"
+            app:htmlFlags="separator_line_break_list_item|trim_whitespace"
+            app:htmlText="@string/mount_info_edit_dialog_information" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?android:listDivider" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:animateLayoutChanges="true"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/list_item_padding"
+        android:paddingTop="16dp"
+        android:paddingEnd="@dimen/list_item_padding"
+        android:paddingBottom="16dp">
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="32dp"
+            android:layout_gravity="bottom"
+            android:layout_marginBottom="5dp"
+            android:adjustViewBounds="true"
+            android:importantForAccessibility="no"
+            android:maxWidth="40dp"
+            android:maxHeight="40dp"
+            android:paddingStart="0dp"
+            android:paddingEnd="16dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_mount_info_source_24dp"
+            android:tint="?android:textColorTertiary"
+            android:tintMode="src_in" />
+
+        <moe.shizuku.redirectstorage.widget.EditButton
+            android:id="@+id/source_package_edit"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:hint="@string/mount_info_edit_dialog_package_hint"
+            app:title="@string/mount_info_edit_dialog_source_package_title" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:animateLayoutChanges="true"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/list_item_padding"
+        android:paddingTop="16dp"
+        android:paddingEnd="@dimen/list_item_padding"
+        android:paddingBottom="16dp">
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="32dp"
+            android:layout_gravity="bottom"
+            android:layout_marginBottom="5dp"
+            android:adjustViewBounds="true"
+            android:importantForAccessibility="no"
+            android:maxWidth="40dp"
+            android:maxHeight="40dp"
+            android:paddingStart="0dp"
+            android:paddingEnd="16dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_mount_info_target_24dp"
+            android:tint="?android:textColorTertiary"
+            android:tintMode="src_in" />
+
+        <moe.shizuku.redirectstorage.widget.EditButton
+            android:id="@+id/target_package_edit"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:hint="@string/mount_info_edit_dialog_package_hint"
+            app:title="@string/mount_info_edit_dialog_target_package_title" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:animateLayoutChanges="true"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/list_item_padding"
+        android:paddingTop="16dp"
+        android:paddingEnd="@dimen/list_item_padding"
+        android:paddingBottom="16dp">
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="32dp"
+            android:layout_gravity="top"
+            android:layout_marginBottom="5dp"
+            android:adjustViewBounds="true"
+            android:importantForAccessibility="no"
+            android:maxWidth="40dp"
+            android:maxHeight="40dp"
+            android:paddingStart="0dp"
+            android:paddingEnd="16dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_folder_share_24dp"
+            android:tint="?android:textColorTertiary"
+            android:tintMode="src_in" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:lines="1"
+                android:paddingStart="@dimen/padding_8dp"
+                android:paddingEnd="@dimen/padding_8dp"
+                android:text="@string/mount_info_edit_dialog_paths_title"
+                android:textAppearance="@android:style/TextAppearance.Material.Small"
+                android:textColor="?android:colorAccent"
+                android:textSize="12sp" />
+
+            <moe.shizuku.redirectstorage.widget.BackgroundClippedRecyclerView
+                android:id="@+id/paths_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/formula_editor_inner_list_background"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="3"
+                tools:listitem="@layout/mount_info_edit_dirs_path_item" />
+
+            <LinearLayout
+                android:id="@+id/paths_status_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                tools:ignore="UseCompoundDrawables">
+
+                <TextView
+                    android:id="@+id/paths_status"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:layout_weight="1"
+                    android:lines="1"
+                    android:textColor="?android:textColorPrimary"
+                    tools:text="@string/multi_picker_count_status_format" />
+
+                <Button
+                    android:id="@+id/paths_add_button"
+                    style="?borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_add_24dp"
+                    android:text="@string/dialog_mount_dirs_select_directories" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

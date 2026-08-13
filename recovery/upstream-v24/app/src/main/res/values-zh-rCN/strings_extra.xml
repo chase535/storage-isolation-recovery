@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="UnusedResources">
+    <string name="author_developer">Rikka（开发者）</string>
+
+    <string name="reason_pure_file_manager">这是一个没有非标准行为的文件管理应用。</string>
+    <string name="reason_custom_path">该应用提供自定义存储文件夹功能。</string>
+
+    <string name="mount_dirs_template_default_title">默认（已弃用）</string>
+    <string name="mount_dirs_template_none_title">无</string>
+    <string name="mount_dirs_template_built_in_photos_title">照片和图片（标准文件夹）</string>
+    <string name="mount_dirs_template_built_in_music_title">音乐（标准文件夹）</string>
+    <string name="mount_dirs_template_built_in_video_title">视频（标准文件夹）</string>
+    <string name="mount_dirs_template_built_in_downloads_title">下载和文档（标准文件夹）</string>
+
+    <string name="rule_loading"><![CDATA[正在获取在线规则…]]></string>
+    <string name="rule_network_issue_title"><![CDATA[无法显示在线规则]]></string>
+    <string name="rule_network_issue_summary"><![CDATA[这可能是由网络问题引起的。]]></string>
+    <string name="rule_network_issue_custom_enabled_summary"><![CDATA[自定义规则源已启用，你可能需要检查它是否正确。]]></string>
+    <string name="rule_network_issue"><![CDATA[无法显示在线规则，这可能是由网络问题引起的。]]></string>
+
+    <string name="rule_contributors">由 %s 贡献</string>
+
+    <string name="rule_last_update">%s更新</string>
+    <string name="rule_last_update_unknown">最后更新时间未知</string>
+
+    <string name="rule_warning_text">规则仅供参考，请根据自己情况设定。</string>
+    <string name="rule_report_text"><![CDATA[
+    规则有误？轻触右上角的“上传图标”了解如何上传自己的设置。
+    ]]></string>
+
+    <string name="rule_not_found_title">没有找到此应用的建议</string>
+    <string name="rule_not_fount_text"><![CDATA[如果您想与其他用户分享设置，请轻触右上角的“上传图标”。]]></string>
+    <string name="rule_not_found_custom_enabled_title"><![CDATA[无法从自定义规则源找到此应用的建议]]></string>
+    <string name="rule_not_found_custom_enabled_text"><![CDATA[如果你不知道自定义规则源是什么，请前往设置关闭。]]></string>
+
+    <string name="rule_system_app">这是一个 AOSP 应用。来自 MIUI 等重度修改系统的 AOSP 应用也可能滥用存储。</string>
+
+    <string name="rule_upload">上传至在线规则</string>
+    <string name="rule_upload_dialog_message"><![CDATA[目前（2020 年 4 月），上传规则需求人工在 GitHub 建立 issue。请<b><a href=\"%1$s\">跟随帮助</a></b>。]]></string>
+    <string name="rule_upload_dialog_copy">复制当前设置到剪贴板</string>
+
+    <string name="rule_empty_for_type_title"><![CDATA[未提供此类规则。]]></string>
+    <string name="rule_upload_subrule_message"><![CDATA[如果有必要，你可以通过外面的“上传按钮”提交自己的规则。]]></string>
+
+</resources>

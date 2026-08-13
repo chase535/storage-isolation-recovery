@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_rules_request_github_issue_title_format" translatable="false">[New rules request][AUTO] %s</string>
+    <string name="app_rules_request_github_issue_body_format" translatable="false"><![CDATA[
+## Application information
+- Package name: `{packageName}`
+- Display name: {displayName}
+- Version: {versionName} ({versionCode})
+## User rules
+- `recommended`: {recommended}
+- `verified`: {verified}
+- Reason: {default_reason}
+### ObserverInfo
+{observers}
+## More information
+- Android version: {androidVersion} (API {sdkVersion})
+- User language: {locale}
+- Storage Isolation app version: {rsAppVersionName} ({rsAppVersionCode})
+## JSON Output
+```
+{jsonOutput}
+```
+]]></string>
+    <string name="app_rules_request_github_issue_observer_format" translatable="false"><![CDATA[
+#### Directory: `{source_path}`
+- `description`: `{description}`
+]]></string>
+    <string name="app_rules_request_github_issue_observer_empty" translatable="false">No observers.</string>
+
+    <string name="invalid_verified_app_issue_title_format" translatable="false">[Invalid verified app][AUTO] %s</string>
+    <string name="invalid_verified_app_issue_body_format" translatable="false"><![CDATA[
+## Application information
+- Package name: `{packageName}`
+- Version: {versionName} ({versionCode})
+## Reason
+- Path: `{path}`
+]]></string>
+
+</resources>

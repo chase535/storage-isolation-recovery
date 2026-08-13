@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    app:consumeSystemWindowsInsets="start|end"
+    app:edgeToEdge="true"
+    app:fitSystemWindowsInsets="start|end">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <rikka.widget.borderview.BorderRecyclerView
+            android:id="@android:id/list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/rd_activity_horizontal_margin"
+            android:paddingTop="?actionBarSize"
+            android:paddingEnd="@dimen/rd_activity_horizontal_margin"
+            android:paddingBottom="8dp"
+            android:scrollbarStyle="insideOverlay"
+            android:scrollbars="vertical"
+            app:borderBottomVisibility="never"
+            app:borderTopDrawable="@null"
+            app:borderTopVisibility="whenTop"
+            app:fitSystemWindowsInsets="top"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/dialog_packages_selector_single_choice_item" />
+
+        <ProgressBar
+            android:id="@android:id/progress"
+            style="?android:progressBarStyleLarge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <rikka.material.widget.AppBarLayout
+            android:id="@+id/search_bar"
+            style="?appBarStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fitsSystemWindows="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="?actionBarSize"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/list_item_padding"
+                android:paddingEnd="@dimen/list_item_padding">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="24dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_action_search_24dp" />
+
+                <EditText
+                    android:id="@+id/search_edit"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="@string/file_monitor_package_filter_search_hint"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    tools:targetApi="o" />
+
+            </LinearLayout>
+
+        </rikka.material.widget.AppBarLayout>
+
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/button_bar"
+        style="@style/FullScrrenDialogButtonBarStyle"
+        android:gravity="center_vertical"
+        app:fitSystemWindowsInsets="bottom">
+
+        <TextView
+            android:id="@+id/selected_count_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:fontFamily="sans-serif"
+            android:gravity="center_vertical"
+            android:textAllCaps="false"
+            android:textColor="?android:textColorSecondary"
+            tools:text="Selected 10 items" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/select_all_button"
+            style="?borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:minWidth="72dp"
+            android:text="@android:string/selectAll"
+            app:icon="@drawable/ic_select_all_24dp"
+            app:iconPadding="8dp"
+            app:iconTint="?android:colorAccent"
+            app:iconTintMode="src_in" />
+
+        <Button
+            android:id="@+id/positive_button"
+            style="?borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="?materialButtonHorizontalMarginAmend"
+            android:minWidth="72dp"
+            android:text="@android:string/ok"
+            app:icon="@drawable/ic_check_24dp"
+            app:iconPadding="8dp"
+            app:iconTint="?android:colorAccent"
+            app:iconTintMode="src_in" />
+
+    </LinearLayout>
+
+</FrameLayout>

@@ -1,0 +1,27 @@
+/out/
+/.cache/
+/reconstruction/core/build/
+/recovery/storageredirect-v24-history.bundle
+*.recovered.zip
+*.patched.zip
+
+# Editors and host build products
+.idea/
+.vscode/
+*.iml
+.DS_Store
+**/.gradle/
+**/build/
+**/.cxx/
+**/cmake-build-*/
+
+# Local Android configuration and signing material
+**/local.properties
+**/secret.properties
+**/signing.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key

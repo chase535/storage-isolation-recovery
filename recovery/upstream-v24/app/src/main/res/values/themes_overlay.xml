@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="ThemeOverlay" />
+
+    <style name="ThemeOverlay.LightActionBar" >
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">?toolbarColor</item>
+    </style>
+
+    <style name="ThemeOverlay.ActionBar" parent="ThemeOverlay.MaterialComponents.ActionBar">
+        <item name="titleTextAppearance">@android:style/TextAppearance.Material.Widget.Toolbar.Title</item>
+        <item name="subtitleTextAppearance">@android:style/TextAppearance.Material.Widget.Toolbar.Subtitle</item>
+    </style>
+
+    <style name="ThemeOverlay.ActionBar.Dark" parent="ThemeOverlay.MaterialComponents.Dark.ActionBar">
+        <item name="titleTextAppearance">@android:style/TextAppearance.Material.Widget.Toolbar.Title</item>
+        <item name="subtitleTextAppearance">@android:style/TextAppearance.Material.Widget.Toolbar.Subtitle</item>
+    </style>
+
+    <style name="Widget.Material.Toolbar" parent="Widget.MaterialComponents.Toolbar">
+        <item name="android:elevation">4dp</item>
+        <item name="android:background">?toolbarColor</item>
+    </style>
+
+    <style name="ThemeOverlay.Solid" >
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="actionBarTheme">@style/ThemeOverlay.ActionBar</item>
+        <item name="toolbarStyle">@style/Widget.Material.Toolbar</item>
+        <item name="appBarStyle">@style/Widget.AppBar.Solid</item>
+    </style>
+
+    <style name="ThemeOverlay.Solid.Pixel">
+        <item name="colorPrimary">@color/theme_accent_pixel_blue</item>
+        <item name="colorPrimaryVariant">@color/theme_accent_pixel_blue</item>
+        <item name="colorSecondary">@color/theme_accent_pixel_blue</item>
+        <item name="colorSecondaryVariant">@color/theme_accent_pixel_blue</item>
+        <item name="colorOnSecondary">@android:color/white</item>
+        <item name="notificationColor">@color/theme_accent_pixel_blue</item>
+    </style>
+
+    <style name="ThemeOverlay.Solid.DarkBlue" parent="ThemeOverlay.Solid">
+        <item name="colorPrimary">@color/material_light_blue_900</item>
+        <item name="colorPrimaryVariant">@color/material_light_blue_900</item>
+        <item name="colorSecondary">@color/material_light_blue_900</item>
+        <item name="colorSecondaryVariant">@color/material_light_blue_900</item>
+        <item name="colorOnSecondary">@android:color/white</item>
+        <item name="notificationColor">@color/material_light_blue_900</item>
+    </style>
+
+    <style name="ThemeOverlay.Solid.Black" parent="ThemeOverlay.Solid">
+        <item name="toolbarColor">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorBackground">@android:color/black</item>
+        <item name="colorSurface">@android:color/black</item>
+        <item name="colorPrimary">@color/material_light_blue_100</item>
+        <item name="colorPrimaryVariant">@color/material_light_blue_100</item>
+        <item name="colorSecondary">@color/material_light_blue_100</item>
+        <item name="colorSecondaryVariant">@color/material_light_blue_100</item>
+
+        <item name="android:popupTheme">@android:style/ThemeOverlay.Material.Dark.ActionBar</item>
+        <item name="popupTheme">@style/ThemeOverlay.MaterialComponents.Dark.ActionBar</item>
+    </style>
+
+    <style name="ThemeOverlay.Colored">
+        <item name="android:statusBarColor">?toolbarColor</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="actionBarTheme">@style/ThemeOverlay.ActionBar</item>
+        <item name="toolbarStyle">@style/Widget.Material.Toolbar</item>
+        <item name="popupTheme">@style/ThemeOverlay.AppCompat.Light</item>
+        <item name="appBarStyle">@style/Widget.AppBar</item>
+    </style>
+
+    <style name="ThemeOverlay.Colored.Amber">
+        <item name="toolbarColor">@color/material_amber_600</item>
+        <item name="colorPrimary">@color/material_amber_700</item>
+        <item name="colorPrimaryVariant">@color/material_amber_700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/material_indigo_800</item>
+        <item name="colorSecondaryVariant">@color/material_indigo_800</item>
+        <item name="colorOnSecondary">@android:color/white</item>
+        <item name="notificationColor">@color/material_indigo_800</item>
+    </style>
+
+    <style name="ThemeOverlay.Colored.LightBlue" parent="ThemeOverlay.Colored">
+        <item name="toolbarColor">@color/material_light_blue_300</item>
+        <item name="colorPrimary">@color/material_light_blue_700</item>
+        <item name="colorPrimaryVariant">@color/material_light_blue_700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/material_light_blue_700</item>
+        <item name="colorSecondaryVariant">@color/material_light_blue_700</item>
+        <item name="notificationColor">@color/material_light_blue_700</item>
+    </style>
+
+    <style name="ThemeOverlay.Colored.Pink" parent="ThemeOverlay.Colored">
+        <item name="toolbarColor">@color/theme_pink_toolbar</item>
+        <item name="colorPrimary">@color/theme_pink_primary</item>
+        <item name="colorPrimaryVariant">@color/theme_pink_primary_variant</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/theme_pink_secondary</item>
+        <item name="colorSecondaryVariant">@color/theme_pink_secondary_variant</item>
+        <item name="colorOnSecondary">@android:color/white</item>
+        <item name="notificationColor">@color/theme_pink_secondary</item>
+    </style>
+
+    <style name="ThemeOverlay.Colored.DarkActionBar">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="actionBarTheme">@style/ThemeOverlay.ActionBar.Dark</item>
+    </style>
+
+    <style name="ThemeOverlay.Colored.DarkActionBar.DarkBlue" parent="ThemeOverlay.Colored.DarkActionBar">
+        <item name="toolbarColor">@color/material_light_blue_900</item>
+        <item name="colorPrimary">@color/material_light_blue_900</item>
+        <item name="colorPrimaryVariant">@color/material_light_blue_900</item>
+        <item name="colorSecondary">@color/material_light_blue_900</item>
+        <item name="colorSecondaryVariant">@color/material_light_blue_900</item>
+    </style>
+
+    <style name="ThemeOverlay.TealAccent">
+        <item name="android:colorAccent">@color/theme_accent_teal</item>
+    </style>
+
+    <style name="ThemeOverlay.PinkAccent">
+        <item name="android:colorAccent">@color/theme_accent_pink</item>
+    </style>
+
+    <style name="ThemeOverlay.DeepPurpleAccent">
+        <item name="android:colorAccent">@color/theme_accent_deep_purple</item>
+    </style>
+
+    <style name="ThemeOverlay.CyanAccent">
+        <item name="android:colorAccent">@color/theme_accent_cyan</item>
+    </style>
+
+    <style name="ThemeOverlay.GreenAccent">
+        <item name="android:colorAccent">@color/theme_accent_green</item>
+    </style>
+
+    <style name="ThemeOverlay.OrangeAccent">
+        <item name="android:colorAccent">@color/theme_accent_orange</item>
+    </style>
+
+    <style name="ThemeOverlay.BrownAccent">
+        <item name="android:colorAccent">@color/theme_accent_brown</item>
+    </style>
+
+    <style name="ThemeOverlay.BlueGreyAccent">
+        <item name="android:colorAccent">@color/theme_accent_blue_grey</item>
+    </style>
+
+    <style name="ThemeOverlay.PixelBlueAccent">
+        <item name="android:colorAccent">@color/theme_accent_pixel_blue</item>
+    </style>
+</resources>

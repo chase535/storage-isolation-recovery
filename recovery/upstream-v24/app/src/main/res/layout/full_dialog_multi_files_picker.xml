@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:consumeSystemWindowsInsets="start|end"
+    app:edgeToEdge="true"
+    app:fitSystemWindowsInsets="start|end">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <FrameLayout
+            android:id="@+id/list_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <rikka.widget.borderview.BorderRecyclerView
+                android:id="@android:id/list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingStart="@dimen/rd_activity_horizontal_margin"
+                android:paddingTop="?actionBarSize"
+                android:paddingEnd="@dimen/rd_activity_horizontal_margin"
+                android:paddingBottom="8dp"
+                android:scrollbarStyle="insideOverlay"
+                android:scrollbars="vertical"
+                app:borderBottomVisibility="never"
+                app:borderTopDrawable="@null"
+                app:borderTopVisibility="whenTop"
+                app:fitSystemWindowsInsets="top"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/multi_picker_file_item" />
+
+            <include layout="@layout/full_dialog_picker_empty" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/progress_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="64dp"
+            android:background="#7FFFFFFF"
+            android:visibility="gone">
+
+            <ProgressBar
+                android:id="@android:id/progress"
+                style="?android:progressBarStyleLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center" />
+
+        </FrameLayout>
+
+        <include layout="@layout/full_dialog_picker_location_bar" />
+
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/button_bar"
+        style="@style/FullScrrenDialogButtonBarStyle"
+        android:gravity="center_vertical|end"
+        app:fitSystemWindowsInsets="bottom">
+
+        <TextView
+            android:id="@+id/selected_count_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:fontFamily="sans-serif"
+            android:gravity="center_vertical"
+            android:textAllCaps="false"
+            android:textColor="?android:textColorSecondary"
+            tools:text="Selected 10 items" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/negative_button"
+            style="?borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="72dp"
+            android:text="@android:string/cancel"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/positive_button"
+            style="?borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="?materialButtonHorizontalMarginAmend"
+            android:minWidth="72dp"
+            android:text="@android:string/ok"
+            app:icon="@drawable/ic_check_24dp"
+            app:iconPadding="8dp"
+            app:iconTint="?colorAccent"
+            app:iconTintMode="src_in" />
+
+    </LinearLayout>
+
+</FrameLayout>

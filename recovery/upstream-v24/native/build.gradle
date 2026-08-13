@@ -1,0 +1,209 @@
+import java.nio.file.Paths
+
+apply plugin: 'com.android.library'
+
+android {
+    compileSdkVersion rootProject.ext.targetSdkVersion
+    ndkVersion rootProject.ext.ndkVersion
+    buildFeatures {
+        prefab true
+    }
+    defaultConfig {
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        externalNativeBuild {
+            ndkBuild {
+                arguments "-j${Runtime.getRuntime().availableProcessors()}", "IDE=1"
+            }
+        }
+    }
+    externalNativeBuild {
+        ndkBuild {
+            path 'jni/Android.mk'
+        }
+    }
+}
+
+repositories {
+    mavenLocal()
+    maven { url 'https://dl.bintray.com/rikkaw/Libraries' }
+}
+
+dependencies {
+    implementation 'rikka.ndk.thirdparty:boringssl:20200911'
+    implementation 'rikka.ndk.thirdparty:curl:7.73.0-boringssl'
+    implementation 'dev.rikka.ndk.thirdparty:nativehelper:1.0.1'
+    implementation 'rikka.ndk.thirdparty:flatbuffers:1.12.0'
+}
+
+def ncpus = Runtime.getRuntime().availableProcessors()
+def ndkOutDebug = "build/ndkBuild/debug/obj"
+def ndkOutRelease = "build/ndkBuild/release/obj"
+
+def ndkLibsOutDebug
+if (org.gradle.internal.os.OperatingSystem.current().isWindows()) {
+    ndkLibsOutDebug = "..\\app\\src\\debug\\assets"
+} else {
+    ndkLibsOutDebug = "../app/src/debug/assets"
+}
+
+def ndkLibsOutRelease = 'build/ndkBuild/release/assets'
+
+def ndkBuild
+if (org.gradle.internal.os.OperatingSystem.current().isWindows()) {
+    ndkBuild = Paths.get(project.android.sdkDirectory.path, 'ndk', rootProject.ext.ndkVersion, 'ndk-build.cmd')
+} else {
+    ndkBuild = Paths.get(project.android.sdkDirectory.path, 'ndk', rootProject.ext.ndkVersion, 'ndk-build')
+}
+
+// ----------------------------------------------------
+
+task buildArmDebug(type: Exec) {
+    if (org.gradle.internal.os.OperatingSystem.current().isWindows())
+        commandLine ndkBuild,
+                "-j$ncpus",
+                'NDK_DEBUG=1',
+                "NDK_LIBS_OUT=$ndkLibsOutDebug",
+                "NDK_OUT=$ndkOutDebug",
+                'APP_ABI=armeabi-v7a',
+                'CMD_BUILD=1'
+    else
+        commandLine ndkBuild,
+                "-j$ncpus",
+                'NDK_DEBUG=1',
+                "NDK_LIBS_OUT=$ndkLibsOutDebug",
+                "NDK_OUT=$ndkOutDebug",
+                'APP_ABI=armeabi-v7a',
+                'CMD_BUILD=1'
+}
+
+task buildArm64Debug(type: Exec) {
+    if (org.gradle.internal.os.OperatingSystem.current().isWindows())
+        commandLine ndkBuild,
+                "-j$ncpus",
+                'NDK_DEBUG=1',
+                "NDK_LIBS_OUT=$ndkLibsOutDebug",
+                "NDK_OUT=$ndkOutDebug",
+                'APP_ABI=arm64-v8a',
+                'CMD_BUILD=1'
+    else
+        commandLine ndkBuild,
+                "-j$ncpus",
+                'NDK_DEBUG=1',
+                "NDK_LIBS_OUT=$ndkLibsOutDebug",
+                "NDK_OUT=$ndkOutDebug",
+                'APP_ABI=arm64-v8a',
+                'CMD_BUILD=1'
+}
+
+task buildX86Debug(type: Exec) {
+    if (org.gradle.internal.os.OperatingSystem.current().isWindows())
+        commandLine ndkBuild,
+                "-j$ncpus",
+                'NDK_DEBUG=1',
+                "NDK_LIBS_OUT=$ndkLibsOutDebug",
+                "NDK_OUT=$ndkOutDebug",
+                'APP_ABI=x86',
+                'CMD_BUILD=1'
+    else
+        commandLine ndkBuild,
+                "-j$ncpus",
+                'NDK_DEBUG=1',
+                "NDK_LIBS_OUT=$ndkLibsOutDebug",
+                "NDK_OUT=$ndkOutDebug",
+                'APP_ABI=x86',
+                'CMD_BUILD=1'
+}
+
+task buildX64Debug(type: Exec) {
+    if (org.gradle.internal.os.OperatingSystem.current().isWindows())
+        commandLine ndkBuild,
+                "-j$ncpus",
+                'NDK_DEBUG=1',
+                "NDK_LIBS_OUT=$ndkLibsOutDebug",
+                "NDK_OUT=$ndkOutDebug",
+                'APP_ABI=x86_64',
+                'CMD_BUILD=1'
+    else
+        commandLine ndkBuild,
+                "-j$ncpus",
+                'NDK_DEBUG=1',
+                "NDK_LIBS_OUT=$ndkLibsOutDebug",
+                "NDK_OUT=$ndkOutDebug",
+                'APP_ABI=x86_64',
+                'CMD_BUILD=1'
+}
+
+// ----------------------------------------------------
+
+task buildArmRelease(type: Exec) {
+    if (org.gradle.internal.os.OperatingSystem.current().isWindows())
+        commandLine ndkBuild,
+                "-j$ncpus",
+                "NDK_LIBS_OUT=$ndkLibsOutRelease",
+                "NDK_OUT=$ndkOutRelease",
+                'APP_ABI=armeabi-v7a',
+                'CMD_BUILD=1'
+    else
+        commandLine ndkBuild,
+                "-j$ncpus",
+                "NDK_LIBS_OUT=$ndkLibsOutRelease",
+                "NDK_OUT=$ndkOutRelease",
+                'APP_ABI=armeabi-v7a',
+                'CMD_BUILD=1',
+                'TOOLCHAIN_LLVM_HIKARI=1'
+}
+
+task buildArm64Release(type: Exec) {
+    if (org.gradle.internal.os.OperatingSystem.current().isWindows())
+        commandLine ndkBuild,
+                "-j$ncpus",
+                "NDK_LIBS_OUT=$ndkLibsOutRelease",
+                "NDK_OUT=$ndkOutRelease",
+                'APP_ABI=arm64-v8a',
+                'CMD_BUILD=1'
+    else
+        commandLine ndkBuild,
+                "-j$ncpus",
+                "NDK_LIBS_OUT=$ndkLibsOutRelease",
+                "NDK_OUT=$ndkOutRelease",
+                'APP_ABI=arm64-v8a',
+                'CMD_BUILD=1',
+                'TOOLCHAIN_LLVM_HIKARI=1'
+}
+
+task buildX86Release(type: Exec) {
+    if (org.gradle.internal.os.OperatingSystem.current().isWindows())
+        commandLine ndkBuild,
+                "-j$ncpus",
+                "NDK_LIBS_OUT=$ndkLibsOutRelease",
+                "NDK_OUT=$ndkOutRelease",
+                'APP_ABI=x86',
+                'CMD_BUILD=1'
+    else
+        commandLine ndkBuild,
+                "-j$ncpus",
+                "NDK_LIBS_OUT=$ndkLibsOutRelease",
+                "NDK_OUT=$ndkOutRelease",
+                'APP_ABI=x86',
+                'CMD_BUILD=1',
+                'TOOLCHAIN_LLVM_HIKARI=1'
+}
+
+task buildX64Release(type: Exec) {
+    if (org.gradle.internal.os.OperatingSystem.current().isWindows())
+        commandLine ndkBuild,
+                "-j$ncpus",
+                "NDK_LIBS_OUT=$ndkLibsOutRelease",
+                "NDK_OUT=$ndkOutRelease",
+                'APP_ABI=x86_64',
+                'CMD_BUILD=1'
+    else
+        commandLine ndkBuild,
+                "-j$ncpus",
+                "NDK_LIBS_OUT=$ndkLibsOutRelease",
+                "NDK_OUT=$ndkOutRelease",
+                'APP_ABI=x86_64',
+                'CMD_BUILD=1',
+                'TOOLCHAIN_LLVM_HIKARI=1'
+}

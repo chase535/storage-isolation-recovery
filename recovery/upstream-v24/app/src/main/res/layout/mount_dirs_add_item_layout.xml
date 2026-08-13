@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="-4dp"
+    android:minHeight="?android:attr/listPreferredItemHeightSmall"
+    android:paddingStart="?android:attr/dialogPreferredPadding"
+    android:paddingEnd="?android:attr/dialogPreferredPadding"
+    android:gravity="center_vertical"
+    android:clickable="true"
+    android:focusable="true"
+    android:background="?android:attr/selectableItemBackground">
+
+    <CheckBox
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:buttonTint="@android:color/transparent"
+        android:focusable="false"
+        android:clickable="false"
+        android:background="@drawable/mount_dirs_add_background"
+        android:backgroundTint="?android:textColorTertiary"
+        android:backgroundTintMode="src_in"
+        android:importantForAccessibility="no"/>
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:lines="1"
+        android:text="@string/mount_dirs_template_edit_list_button"
+        android:textAppearance="?android:textAppearanceListItem"/>
+
+</LinearLayout>

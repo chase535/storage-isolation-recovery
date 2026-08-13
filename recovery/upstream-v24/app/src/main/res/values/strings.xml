@@ -1,0 +1,894 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Storage Isolation</string>
+    <string name="app_subtitle">App Storage Isolation</string>
+    <string name="app_subtitle_trail">Trial, 3 apps max</string>
+    <string name="app_info">App Info</string>
+    <string name="detail_enable_redirect">Enable storage isolation</string>
+    <string name="list_summary_on">On</string>
+    <plurals name="list_summary_on">
+        <item quantity="zero">On, %d folder is isolated</item>
+        <item quantity="one">On, %d folder is isolated</item>
+        <item quantity="other">On, %d folders are isolated</item>
+    </plurals>
+    <string name="list_summary_off">Off</string>
+    <string name="list_summary_off_and_app_is_verified">Off, verified app</string>
+    <string name="detail_summary_system_app">System app</string>
+    <string name="detail_summary_system_app_non_regular">Critical system app, please BE CAUTIOUS</string>
+    <string name="detail_item_link_title"><![CDATA[Sync <b>%1$s</b>]]></string>
+    <string name="detail_item_link_summary"><![CDATA[From <font face="sans-serif-condensed">&lt;isolated storage&gt;/</font><font face="sans-serif-condensed-medium">%1$s</font><br>To <font face="sans-serif-condensed-medium">%2$s</font>]]></string>
+    <string name="toast_failed">Failed.\n%1$s</string>
+    <string name="settings">Settings</string>
+    <string name="settings_user_interface">User interface</string>
+    <string name="settings_language">Language</string>
+    <string name="follow_system">Follow system</string>
+    <string name="settings_start">Start up</string>
+    <string name="settings_delayed_boot">Delay boot</string>
+    <string name="settings_delayed_boot_summary_on">To avoid unrecoverable errors, service will be started 10 seconds after receiving boot completed broadcast, tap \"Cancel\" in notification to cancel\nRecommended to disable when your have no issues</string>
+    <string name="settings_delayed_boot_summary_off">Start service right after receiving boot completed broadcast</string>
+    <string name="dialog_introduction_title">Introduction</string>
+    <string name="dialog_introduction_message"><![CDATA[%1$s is to solve one of the biggest problems in the Android ecosystem — abusing storage permission.
+    <p>You can imagine, when you grant apps storage permission, they have full control over the storage.
+    <br>You have no control over which files can be used by apps.
+    <br>And even more, many \"bad apps\" use this to save the identity files used to track users. These files survive uninstalling and can be shared by multiple apps. If you see a lot of unknown files in the storage, this is most likely the case.
+    <p><b>What does %1$s do?</b>
+    <br>%1$s can provide an isolated storage space for the app you specify. They can never use the real storage while you can specify which files they can use.
+    <p><b>Note:</b>
+    <br>If your app is not working properly after isolation, read the help. Help is detailed and super easy to understand.]]></string>
+    <string name="dialog_restart_message">Restart core service?</string>
+    <string name="dialog_update_server_title">Core service needs upgrading</string>
+    <string name="dialog_update_server_message"><![CDATA[<br>Please restart the core service to update it to %1$s, current running %2$s.]]></string>
+    <string name="settings_behavior">Behavior</string>
+    <string name="settings_github">GitHub Account</string>
+    <string name="settings_github_clear_token">Clear access token</string>
+    <string name="app_rules_request_title">Submit rule</string>
+    <string name="app_rules_request_if_recommended"><![CDATA[Do you <b>recommend</b> enabling redirect for this app?]]></string>
+    <string name="app_rules_request_if_recommended_summary"><![CDATA[Recommended if enabling redirect will <b>not cause it not working</b>.]]></string>
+    <string name="app_rules_request_if_having_bad_behavior"><![CDATA[Does it have <b>bad behaviors</b> when accessing external storage?]]></string>
+    <string name="app_rules_request_if_having_bad_behavior_summary"><![CDATA[If this app creates <b>non-standard folders</b>, it should be marked as having bad behavior.]]></string>
+    <string name="app_rules_request_directories_link_rules">\"Synced folder\" rules</string>
+    <string name="app_rules_request_directories_link_rules_information"><![CDATA[Note that the goal of \"Synced folder\" feature is to restore app\'s original function.<br>For example, <i>save to the album</i> function will not work after enabling redirect, you need to restore the function through the \"Synced folder\").<br><b>DO NOT exceed the original behavior of this app</b>.]]></string>
+    <string name="app_rules_request_create_new_link_rules">Create a new \"Synced folder\" rule…</string>
+    <string name="dialog_create_new_link_choose_source_title">Choose source path</string>
+    <string name="dialog_create_new_link_choose_source_current_path"><![CDATA[<font face="sans-serif-condensed">&lt;Isolated storage&gt;</font>]]></string>
+    <string name="dialog_create_new_link_choose_source_no_directories">This app hasn\'t created any folder after the isolation is enabled.</string>
+    <string name="app_rules_request_submit_button">Submit</string>
+    <string name="dialog_github_need_login_message">Submitting rules needs a GitHub account. Please login before entering wizard.</string>
+    <string name="dialog_github_need_login_login">Login/Register</string>
+    <string name="toast_login_failed">Login failed.</string>
+    <string name="toast_submit_successfully">Submit successfully.</string>
+    <string name="dialog_submitting_title">Submitting… Please wait.</string>
+    <string name="toast_need_make_choices">Please answer all questions before submitting.</string>
+    <string name="app_rules_request_reason_edit_title">Special description (Optional)</string>
+    <string name="app_rules_request_reason_edit_summary">Fill in the text when if you want to add more specific description.</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="not_sure">I\'m not sure</string>
+    <string name="about_icon_credits"><![CDATA[Thanks <a href="https://twitter.com/xiaoya_er"><font face="sans-serif-medium">小雅</font></a> for illustrating app icon]]></string>
+    <string name="unlock_title">Unlock full version</string>
+    <string name="payment_summary">Unlock full version.</string>
+    <string name="payment_feature_1">Unlimited number of apps</string>
+    <string name="payment_feature_1_summary">Enable storage isolation for as many apps as you want.</string>
+    <string name="payment_feature_2">Support developer</string>
+    <string name="payment_feature_2_summary">Support the development of follow-up features.</string>
+    <string name="payment_feature_3" translatable="false">@string/file_monitor</string>
+    <string name="payment_feature_3_summary"><![CDATA[Know files in internal storage is created by what app. （Require \"%1$s\"）]]></string>
+    <string name="payment_feature_4">Unlimited devices</string>
+    <string name="payment_feature_4_summary">Using on any device by signing in to your Google Account. (Google Play channel only).</string>
+    <string name="delete">Delete</string>
+    <string name="action_contact">Contact developer</string>
+    <string name="comma">", "</string>
+    <string name="semicolon">"; "</string>
+    <string name="settings_translate" tools:ignore="UnusedResources">Translate</string>
+    <string name="settings_translate_summary" tools:ignore="UnusedResources">Help us translate Storage Isolation to your own language</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_unlock" translatable="false">@string/unlock_title</string>
+    <string name="action_changelog">Changelog</string>
+    <string name="action_sort">Sort</string>
+    <string name="action_sort_by_app_name">By app name</string>
+    <string name="action_sort_by_updated_time">By update time</string>
+    <string name="action_sort_by_install_time">By installation time</string>
+    <string name="action_enabled_first">Enabled first</string>
+    <string name="action_view_options"><![CDATA[View options]]></string>
+    <string name="action_filter_show_system">Show system apps</string>
+    <string name="action_search">Search</string>
+    <string name="action_options">Options</string>
+    <string name="settings_online_rules">Online rules</string>
+    <string name="settings_enable_online_rules">Use online rules</string>
+    <string name="settings_enable_online_rules_summary">Fetch the rule suggestions of other users</string>
+    <string name="settings_custom_repo">Custom rules source</string>
+    <string name="settings_enable_custom_repo">Use custom rules source</string>
+    <string name="settings_enable_custom_repo_summary">Use custom repository as rules source\DO NOT enable this unless you are a developer</string>
+    <string name="settings_custom_repo_title">Custom repository location (GitHub)</string>
+    <string name="settings_custom_repo_dialog_title">Set custom repository</string>
+    <string name="settings_custom_repo_dialog_edit_repo_owner_hint">Repo owner (e.g. %s)</string>
+    <string name="settings_custom_repo_dialog_edit_repo_name_hint">Repo name (e.g. %s)</string>
+    <string name="settings_custom_branch_title">Repository branch</string>
+    <string name="settings_custom_branch_dialog_title">Set custom branch</string>
+    <string name="settings_custom_branch_dialog_edit_hint">Default: master</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="list_loading">Loading…</string>
+    <string name="bold">Bold</string>
+    <string name="italic">Italic</string>
+    <string name="notification_service_ready_to_start">Service is ready to start</string>
+    <plurals name="notification_service_start_countdown">
+        <item quantity="zero">Start in %d second</item>
+        <item quantity="one">Start in %d second</item>
+        <item quantity="other">Start in %d seconds</item>
+    </plurals>
+    <string name="dialog_confirm_rules_request_title">Confirm your request</string>
+    <string name="dialog_confirm_rules_request_message"><![CDATA[Please check if the rules request form you filled in is <b>correct</b>.<br>After submitted, it will take some time before adopted.]]></string>
+    <string name="dialog_confirm_rules_request_checkbox_title">Okay, I know what I\'m doing.</string>
+    <string name="file_browser_title">File browser</string>
+    <string name="file_browser_empty_hint">No items</string>
+    <string name="file_browser_empty_hint_no_storage">Isolated storage has not been created yet</string>
+    <string name="file_browser_root_path">Isolated storage</string>
+    <string name="action_sort_by_name">By name</string>
+    <string name="action_sort_by_modified_time">By modified time</string>
+    <string name="action_sort_by_last_access_time">By last access time</string>
+    <string name="toast_no_external_apps_to_open">No external applications to open this file</string>
+    <string name="toast_failed_to_open_file_with_external_app">Failed to open with current external application.</string>
+    <string name="dialog_open_file_chooser_title">Choose app to open</string>
+    <string name="action_share">Share</string>
+    <string name="dialog_share_file_chooser_title">Share to…</string>
+    <string name="action_filter_hide_verified">Hide verified apps</string>
+    <string name="verified_message_title">This app is marked as verified.</string>
+    <string name="verified_message_summary">The verified app has no behavior of abusing shared storage.</string>
+    <string name="button_continue_anyway">Continue anyway</string>
+    <string name="logcat_title" translatable="false">Logcat</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_copy">Copy</string>
+    <string name="toast_copied_to_clipboard">Copied to clipboard.</string>
+    <string name="notification_channel_logcat_service">Logcat status</string>
+    <string name="notification_logcat_service_running_title">Logcat is running…</string>
+    <string name="notification_logcat_service_running_info">Tap to back.</string>
+    <string name="logcat_history_subtitle">History</string>
+    <string name="action_view">View</string>
+    <string name="action_send">Send</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_clear_logs">Clear all logs</string>
+    <string name="dialog_delete_logs_title">Delete all logs?</string>
+    <string name="dialog_delete_logs_message">This operation cannot be reverted.</string>
+    <string name="logcat_start_at_boot">Start at boot</string>
+    <string name="action_log_level_filter">Log level</string>
+    <string name="log_level_verbose" translatable="false">Verbose</string>
+    <string name="log_level_debug" translatable="false">Debug</string>
+    <string name="log_level_info" translatable="false">Info</string>
+    <string name="log_level_warn" translatable="false">Warn</string>
+    <string name="log_level_error" translatable="false">Error</string>
+    <string name="notification_logcat_history_deleting_title">Deleting logcat history…</string>
+    <string name="notification_logcat_history_deleting_info" translatable="false">%1$d/%2$d</string>
+    <string name="toggle_on">On</string>
+    <string name="toggle_off">Off</string>
+    <string name="share_helper_label">Re-share from isolated app</string>
+    <string name="verified_app">Verified app</string>
+    <string name="detail_help_view_detail_help">View detailed help</string>
+    <string name="toast_cannot_load_help">Can\'t find requested help.\nMaybe help list is not refreshed.</string>
+    <string name="link_dialog_message_call_media_scan"><![CDATA[Add to Media storage]]></string>
+    <string name="link_dialog_message_show_notification"><![CDATA[Show notification]]></string>
+    <string name="link_dialog_message_allow_child"><![CDATA[Include subfolder]]></string>
+    <string name="link_dialog_message_allow_temp"><![CDATA[Include files end with \".tmp\" and \".temp\"]]></string>
+    <string name="settings_features">Features</string>
+    <string name="settings_feature_share_helper">\"Share helper\"</string>
+    <string name="settings_allow_other_apps_share_via_sr">Enable</string>
+    <string name="settings_allow_other_apps_share_via_sr_summary">After enabling this feature, Storage Isolation will be able to receive sharing.\nSome outdated apps will share the file path to other apps. After the isolation is enabled, the location is not accessible for other apps.\nShare helper will help you convert wrong path in order to ensure that sharing is received correctly. (Few non-standard apps may still not work when they act as receivers)</string>
+    <string name="channel_download">File downloaded</string>
+    <string name="notification_downloaded">Downloaded %s</string>
+    <string name="notification_tap_to_open">Tap to open file.</string>
+    <string name="view_stacktrace">View stacktrace</string>
+    <string name="something_wrong">Something is wrong</string>
+    <string name="bug_report_dialog_message">You can send the error message to us to help us solve the problem.</string>
+    <string name="bug_report_mail_message">If possible, please describe the situation when the error occurred.</string>
+    <string name="enhance_module_activated">Activated %s</string>
+    <string name="enhance_module_activated_upgrade_required">Activated %1$s, latest %2$s</string>
+    <string name="enhance_module_inactivated">Not installed</string>
+    <string name="enhance_module_version_unknown">(outdated)</string>
+    <string name="settings_enhance_module_early_start">Early start</string>
+    <string name="settings_enhance_module_early_start_summary">Let Storage Isolation service starts before normal apps on boot\nThis feature cannot be disabled</string>
+    <string name="settings_enhance_module_stop">Guaranteed preemptive action</string>
+    <string name="settings_enhance_module_stop_summary">Guarantee app\'s logic runs later than the isolation, i.e., it is impossible for the app itself to read or write to files that is inaccessible on the settings\nThis feature cannot be disabled</string>
+    <string name="settings_enhance_module_file_monitor">File monitor</string>
+    <string name="settings_enhance_module_file_monitor_summary">Monitor file accessing (read, write, etc.) in shared storage by apps</string>
+    <string name="settings_enhance_module_install">Installation or upgrade</string>
+    <string name="settings_enhance_module_install_summary">Tap to see how to install or update module</string>
+    <string name="action_restart">Restart core service</string>
+    <string name="file_monitor">File monitor</string>
+    <string name="dialog_file_monitor_not_available_title">File monitor not available</string>
+    <string name="dialog_file_monitor_not_available_message"><![CDATA[This feature requires <b>Installing Enhance module</b> and <b>Unlocking full version</b>.]]></string>
+    <string name="dialog_file_monitor_not_available_option_disabled_message"><![CDATA[Please enable \"File Monitor" option in \"Enhance module settings\".]]></string>
+    <string name="enhance_module">Enhance module</string>
+    <string name="enhance_module_settings">Enhance module settings</string>
+    <string name="action_clear_history">Clear data</string>
+    <string name="toast_history_cleared">History cleared.</string>
+    <string name="dialog_cannot_connect_service_message"><![CDATA[Core service is running but the app is unable to access it.<br>Confirmed supported SUs: %4$s<br>Unsupported SUs: %5$s<br><a href="storage-redirect-client://help/compatibility">Read the latest compatibility report</a><br><br>We are trying to support more SUs. If you want to help us, please open the in-app \"%1$s\" function and click on \"%2$s\". When this prompt appears again, you can close \"%3$s\" and send the resulting log to us.]]></string>
+    <string name="empty_filter_hint">Show filter options</string>
+    <string name="action_help_directory">Help directory</string>
+    <string name="dont_show_again">Don\'t show again</string>
+    <string name="file_monitor_help_title">Help</string>
+    <string name="file_monitor_help_content"><![CDATA[
+    <li gap="8dp">Record from the perspective of apps, <b>the record will NOT change after enabling isolation</b></li>
+    <li gap="8dp">Not only write, <b>read and other operations will also be recorded</b></li>
+    <li gap="8dp">Even if the operation fails, it will be recorded</li>
+    <li gap="8dp">Operations that are performed by native libraries loaded by apps or native executables can\'t be recorded</li>
+]]></string>
+    <string name="theme_default">Default</string>
+    <string name="settings_theme_accent_color" tools:ignore="UnusedResources">Accent color</string>
+    <string name="downloads_provider_title">Saved files</string>
+    <string name="downloads_provider_summary">From isolated apps</string>
+    <string name="action_filter_show_disabled">Show disabled apps</string>
+    <string name="close">Close</string>
+    <string name="my_purchase">My purchase</string>
+    <string name="file_monitor_search_name_contains">File path needs to include specified characters</string>
+    <string name="file_monitor_search_name_hint">such as 1.txt</string>
+    <string name="file_monitor_search_from_app">From selected app</string>
+    <string name="read_help_tip"><![CDATA[If you have any questions, read the article in <b>\"%1$s\"</b> first.]]></string>
+    <string name="read_help_tip_button">I understand, go to \"%1$s\ if I have problems."</string>
+    <string name="unable_to_load_help_title">Unable to load help</string>
+    <string name="unable_to_load_help_message">Please check your network connection.</string>
+    <string name="button_take_me_there">Take me there</string>
+    <string name="action_reset_tips">Reset tips</string>
+    <string name="action_view_properties">View properties</string>
+    <string name="dialog_file_stat_message_file_format"><![CDATA[<font face="sans-serif-medium"><size value="14sp">File uri</size></font><br>%s<size value="4sp"><br><br></size>]]></string>
+    <string name="dialog_file_stat_message_format"><![CDATA[<font face="sans-serif-medium"><size value="14sp">Last access time</size></font><br>%1$s<size value="4sp"><br><br></size><font face="sans-serif-medium"><size value="14sp">Modified time</size></font><br> %2$s<size value="4sp"><br><br></size><font face="sans-serif-medium"><size value="14sp">Changed time</size></font><br> %3$s<size value="4sp"><br><br></size><font face="sans-serif-medium"><size value="14sp">File size</size></font><br> %4$s<size value="4sp"><br><br></size><font face="sans-serif-medium"><size value="14sp">Mode</size></font><br> 0%5$o<size value="4sp"><br><br></size><font face="sans-serif-medium"><size value="14sp">Uid</size></font><br> %6$d<size value="4sp"><br><br></size><font face="sans-serif-medium"><size value="14sp">Gid</size></font><br> %7$d]]></string>
+    <string name="show_app_info_in">Show app info in…</string>
+    <string name="system_info">System info</string>
+    <string name="system_info_format"><![CDATA[<font face="sans-serif-medium"><size value="14sp">Device</size></font><br>%1$s<size value="4sp"><br><br></size><font face="sans-serif-medium"><size value="14sp">System version</size></font><br>%2$s<size value="8sp"><br><br></size><font face="sans-serif-medium"><size value="14sp">System ABI</size></font><br>%3$s<size value="8sp"><br><br></size><font face="sans-serif-medium"><size value="14sp">App version</size></font><br>%4$s]]></string>
+    <string name="channel_package_added">New app installed</string>
+    <string name="notification_app_installed">You have installed %1$s</string>
+    <string name="notification_tap_for_detail">Tap to open settings.</string>
+    <string name="settings_package_added_notification">New app installed notification</string>
+    <string name="settings_package_added_notification_summary">Show a notification when an app requests storage permission is installed</string>
+    <string name="settings_enable_direct_share">Enable Direct Share for \"Share Helper\"</string>
+    <string name="settings_enable_direct_share_summary_disabled">Requires enabling \"Share Helper\"</string>
+    <string name="settings_enable_direct_share_summary_enabled">Choose target app by Direct Share.</string>
+    <string name="settings_direct_share_preferences">Direct Share Preferences</string>
+    <string name="settings_direct_share_preferences_summary">Choose what receiver apps to be displayed in Direct Share and order them</string>
+    <string name="settings_direct_share_preferences_description">This is a feature of \"Share Helper\". Before customizing your Direct Share, you need to know what \"Share Helper\" can do for you.\n\nChoose what receiver apps to be displayed in Direct Share. The maximum enabled apps count is 4. You can re-order items by dragging them.</string>
+    <string name="item_summary">%1$s (%2$s)</string>
+    <string name="settings_redirect_target">Default isolated storage space location</string>
+    <string name="settings_redirect_target_summary">Choose storage location of apps which storage isolation are enabled by default</string>
+    <string name="redirect_target_default_title">Follow default</string>
+    <string name="redirect_target_default_title_format">Follow default (%1$s)</string>
+    <string name="redirect_target_data_title">Data folder</string>
+    <string name="redirect_target_cache_title">Cache folder</string>
+    <string name="redirect_target_sandbox_title">Android Q sandbox folder</string>
+    <string name="redirect_target_data" translatable="false"><![CDATA[<font face="sans-serif-condensed">Android/data/&lt;package&gt;/sdcard</font>]]></string>
+    <string name="redirect_target_cache" translatable="false"><![CDATA[<font face="sans-serif-condensed">Android/data/&lt;package&gt;/cache/sdcard</font>]]></string>
+    <string name="redirect_target_sandbox" translatable="false"><![CDATA[<font face="sans-serif-condensed">Android/sanbox/&lt;package&gt;</font>]]></string>
+    <string name="redirect_target_help">How to choose?</string>
+    <string name="redirect_target_select_summary"><![CDATA[The folder corresponding to any of the above options is managed by the Android system and will be counted into the storage usage of related apps.]]></string>
+    <string name="toast_unable_connect_server">Unable to access service.</string>
+    <string name="toast_file_move_exists">A ongoing file moving task exists, please wait…</string>
+    <string name="progress">%1$d/%2$d</string>
+    <string name="dialog_hide">Hide</string>
+    <string name="dialog_invalid_license_title">Purchase record may be wrong (%1$d)</string>
+    <string name="dialog_invalid_license_message"><![CDATA[Please try <b>restoring the purchase</b> and <b>restarting the service to update the payment status</b>. If necessary, try cleaning app data.
+    <p>If you have downloaded from unofficial channels, please download from <b><a href="%3$s">Google Play</a></b> or <b><a href="%4$s">our website</a></b> and reinstall.
+    <p>If you still have problems, please contact us from \"%2$s\" for help.]]></string>
+    <string name="dialog_mount_dirs_select_directories">Select folders</string>
+    <string name="notification_channel_work_service">Work status</string>
+    <string name="work_service_notification_title">Working…</string>
+    <string name="backup_restore">Backup and restore</string>
+    <string name="backup_title">Backup</string>
+    <string name="restore_title">Restore</string>
+    <string name="create_new_backup_file_title">Create new backup file</string>
+    <string name="create_new_backup_file_summary">Backup current configurations into file (Internal storage, Google Drive, etc).</string>
+    <string name="restore_from_file_title">Restore from backup file</string>
+    <string name="restore_from_file_summary">Restore configurations.</string>
+    <string name="notification_channel_backup_restore">Backup and restore</string>
+    <string name="notification_backup_process_title">Writing backup…</string>
+    <string name="notification_backup_failed_title">Backup failed.</string>
+    <string name="notification_backup_finished_title">Backup finished</string>
+    <string name="notification_backup_finished_summary">Backup has been saved to %s.</string>
+    <string name="dialog_cannot_backup_title">Cannot backup</string>
+    <string name="restore_wizard_title">Restore wizard</string>
+    <string name="restore_wizard_description">Choose what settings you want to restore to current user:</string>
+    <string name="restore_button">Restore</string>
+    <string name="restore_type_apps_config_format">Apps configurations (User %d)</string>
+    <string name="restore_type_apps_config_no_selected">Don\'t restore apps configurations</string>
+    <string name="restore_type_common_config">Common configurations</string>
+    <string name="restore_type_apps_config_summary_format">%1$d apps</string>
+    <string name="restore_type_common_config_summary">Click here to see details</string>
+    <string name="disable_delay_start_tip"><![CDATA[It seems that the core service is working fine, you can disable <font face="sans-serif-medium">\"%1$s\"</font> to make it starts earlier.]]></string>
+    <string name="detail_redirect_target_title">Isolated storage location</string>
+    <string name="dialog_set_global_mount_dirs_description"><![CDATA[Except for <b>%3$s</b>, all other options are <b>Templates</b>.<br>You allow multiple similar apps to use the same settings with template, such as allow chat apps to use photo folders. <br>If the default template doesn\'t meet your needs, go to <b>%1$s</b>-<b>%2$s</b> to edit or create a new one. For non-universal situations, please use <b>%3$s</b> directly.]]></string>
+    <string name="dialog_set_global_redirect_target_description"><![CDATA[To modify the default setting, please go to <b>%1$s</b> - <b>%2$s</b>.]]></string>
+    <string name="detail_mount_dirs_title">Shared folders</string>
+    <string name="detail_mount_dirs_choice_follow_default">Follow default</string>
+    <string name="detail_mount_dirs_choice_follow_default_with_amount">%1$s (Follow default)</string>
+    <plurals name="detail_mount_dirs_choice_template_with_amount">
+        <item quantity="zero">%1$s (from %2$d template)</item>
+        <item quantity="one">%1$s (from %2$d template)</item>
+        <item quantity="other">%1$s (from %2$d templates)</item>
+    </plurals>
+    <plurals name="detail_mount_dirs_choice_template_and_custom_with_amount">
+        <item quantity="zero">%1$s (from %2$d template and custom)</item>
+        <item quantity="one">%1$s (from %2$d template and custom)</item>
+        <item quantity="other">%1$s (from %2$d templates and custom)</item>
+    </plurals>
+    <string name="detail_mount_dirs_choice_custom_with_amount">%1$s (Custom)</string>
+    <plurals name="folder_amount_text_format">
+        <item quantity="zero">%d folder</item>
+        <item quantity="one">%d folder</item>
+        <item quantity="other">%d folders</item>
+    </plurals>
+    <plurals name="app_amount_text_format">
+        <item quantity="zero">%d app</item>
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+    <string name="restore_failed_format">Failed to restore: %s</string>
+    <string name="restore_process">Restoring…</string>
+    <string name="restore_process_format">%1$d/%2$d</string>
+    <plurals name="select_mode_format">
+        <item quantity="zero">Selected %d item</item>
+        <item quantity="one">Selected %d item</item>
+        <item quantity="other">Selected %d items</item>
+    </plurals>
+    <string name="select_mode_select_all">Select all</string>
+    <string name="select_mode_clear">Clear</string>
+    <string name="view_list_button">View list</string>
+    <string name="detail_mount_dirs_view_list_message_empty">No folders selected.</string>
+    <string name="detail_mount_dirs_view_list_item_format" translatable="false"><![CDATA[<li gap="8sp">%s</li>]]></string>
+    <string name="recommended_values_from_rules">Recommended values from rules</string>
+    <string name="dialog_restore_common_settings_kv_format"><![CDATA[<font face="sans-serif-medium"><size value="14sp">%1$s</size></font><br>%2$s<size value="4sp"></size>]]></string>
+    <string name="dialog_restore_apps_settings_msg_head"><![CDATA[Apps configuration to restore:<br>]]></string>
+    <string name="dialog_restore_apps_settings_item_format" translatable="false"><![CDATA[<li gap="8sp">%s</li>]]></string>
+    <string name="restore_category_apps_config">Apps configuration</string>
+    <string name="restore_category_other_config">Other</string>
+    <string name="restore_unsupported_file_title">Unsupported backup file</string>
+    <string name="restore_unsupported_file_message">Selected file (%s) is not a valid Storage Isolation backup file.</string>
+    <string name="detail_edit_add_link">Add \"Synced folders\" rule…</string>
+    <string name="online_rules_preview_mount_dirs_empty"><![CDATA[Recommend <b>all folders</b> to be redirected.]]></string>
+    <string name="online_rules_preview_mount_dirs_format_less_than_4"><![CDATA[Recommend files in <b>%1$s</b> not to be redirected.]]></string>
+    <string name="online_rules_preview_mount_dirs_format_much"><![CDATA[Recommend files in <b>%1$s</b> not to be redirected.]]></string>
+    <string name="observer_info_edit_dialog_add_title">Add \"Synced folders\" rule</string>
+    <string name="observer_info_edit_dialog_edit_title">Edit \"Synced folders\" rule</string>
+    <string name="observer_info_edit_dialog_view_online_title">View online \"Synced folders\" rule</string>
+    <string name="observer_info_edit_dialog_source_path">Source path</string>
+    <string name="observer_info_edit_dialog_source_path_hint">From a folder in isolated storage</string>
+    <string name="observer_info_edit_dialog_target_path">Target path</string>
+    <string name="observer_info_edit_dialog_target_path_hint">To a folder in public storage</string>
+    <string name="observer_info_edit_dialog_mask">Filter (Optional)</string>
+    <string name="observer_info_edit_dialog_mask_hint">Filter files to be exported</string>
+    <string name="observer_info_edit_dialog_description">Description</string>
+    <string name="action_save">Save</string>
+    <string name="observer_info_edit_show_notification_summary"><![CDATA[Send notifications to open files when files are created.
+    <br>Used to solve the problem of not being able to open files from poorly designed apps.]]></string>
+    <string name="observer_info_edit_call_media_scan_summary">Notify \"Media Storage\" to scan files.\nEnable this option if you want the multimedia files in this folder to be displayed in the album app, etc.</string>
+    <string name="observer_info_edit_allow_child_summary">Include all files in subfolders in this folder.</string>
+    <string name="observer_info_edit_confirm_exit">Do you want to leave editor without saving the \"Synced folders\" rule? Changes in this page will be lost and unrecoverable.</string>
+    <string name="edit">Edit</string>
+    <string name="toast_source_path_is_empty">Source path cannot be empty.</string>
+    <string name="toast_target_path_is_empty">Target path cannot be empty.</string>
+    <string name="dialog_choose_target_current_path"><![CDATA[<font face="sans-serif-condensed">&lt;Internal Storage&gt;</font>]]></string>
+    <string name="online_rules_preview_mask_description"><![CDATA[
+    <b>Files matching the regular expression</b> will be exported. If you want to export all files, set a empty value.<br>
+    If you haven\'t learn regular expression, you can try to choose a template to apply according to your needs.
+    ]]></string>
+    <string name="dialog_path_edit_pick_existing_button">Pick from existing</string>
+    <string name="detail_behavior_details_button">View detailed behavior</string>
+    <string name="detail_redirect_overview_summary"><![CDATA[Except files in <b>%1$s</b>, all other files will be exported to <b>%2$s</b>]]></string>
+    <string name="action_exit">Stop core service</string>
+    <string name="dialog_exit_title">Stop core service?</string>
+    <string name="dialog_exit_and_clear_title">Reset configuration?</string>
+    <string name="dialog_exit_and_clear_message">Your configuration will be reset and not able to recovered.\n\"%s\" service will also be stopped.</string>
+    <string name="dialog_path_edit_input_manually">Input manually</string>
+    <string name="app_name_with_user">%1$s - User %2$d</string>
+    <string name="dialog_installed_in_other_user_title">Managing apps in work profile (multi-user)</string>
+    <string name="dialog_installed_in_other_user_message">You only need to enable "Multi-user support" option in "Settings" - "Behavior" so that you can manage all apps from main user.</string>
+    <string name="settings_multi_user_title">Multi-user support</string>
+    <string name="settings_multi_user_summary">Show apps installed in non-primary users in the app list</string>
+    <string name="dialog_mount_dirs_message"><![CDATA[Nested folders are not allowed, ie <font face="sans-serif-condensed-medium">a</font> and <font face="sans-serif-condensed-medium">a/b</font> cannot both exist at the same time.<br>To avoid problem, <font face="sans-serif-condensed-medium">Android</font> and <font face="sans-serif-condensed-medium">Android/data</font> are not selectable.]]></string>
+    <string name="toast_bad_mask">Invalid regular expression</string>
+    <string name="share_configuration_read_from_clipboard">Load from clipboard</string>
+    <string name="share_configuration_via_other_apps">via other apps…</string>
+    <string name="share_configuration_via_nfc">via NFC</string>
+    <string name="channel_received_from_other_devices">Received configuration from other devices</string>
+    <string name="share_configuration_notification_received_title">Received configuration for %s</string>
+    <string name="share_configuration_notification_received_text">Tap to apply configuration.</string>
+    <string name="toast_apply_configuration_success">Applied configuration successfully.</string>
+    <string name="toast_apply_configuration_failed">Failed to apply configuration.</string>
+    <string name="share_configuration_nfc_dialog_title">Sharing configuration…</string>
+    <string name="share_configuration_nfc_dialog_summary"><![CDATA[1. Turn on your devices\' NFC and Android Beam.<br><br>2. Bring devices together so that the	NFC detection areas touch. You will receive a notification asking if you have installed %1$s.<br><br><a href="https://support.google.com/nexus/answer/2781895">Learn more about Android Beam</a>]]></string>
+    <string name="create_folder_dialog_title">Create folder</string>
+    <string name="dialog_observer_target_picker_message"><![CDATA[In order to avoid problems, the root directory, the first level directory is unavailable.<br>It is recommended to use a name such as <font face="sans-serif-condensed">Pictures/&lt;App Name&gt;</font> for saved pictures, and so on.]]></string>
+    <string name="manage_space_label">Manage space</string>
+    <string name="manage_space_client_data_title">UI preferences, etc</string>
+    <string name="manage_space_client_data_summary">This part of the configuration contains UI preferences, enabled status of some tools, etc.\nResetting this part of the configuration does not affect the configuration.</string>
+    <string name="manage_space_client_data_reset_button">Reset configuration</string>
+    <string name="manage_space_server_data_title">Configuration &amp; related files</string>
+    <string name="manage_space_server_data_summary">This part contains the configuration and the files that will be used by the core service.\nClearing this part of the data will stop stopping the \"%1$s\" service at the same time.</string>
+    <string name="manage_space_server_data_reset_config_only">Reset configurations only</string>
+    <string name="manage_space_server_data_delete_all">Delete all files</string>
+    <string name="manage_space_client_data_reset_dialog_title">Reset configurations?</string>
+    <string name="manage_space_client_data_reset_dialog_message">UI preferences, enabled status of some tools, etc. will be reset.</string>
+    <string name="manage_space_server_reset_config_only_dialog_title" translatable="false">@string/dialog_exit_and_clear_title</string>
+    <string name="manage_space_server_reset_config_only_dialog_message" translatable="false">@string/dialog_exit_and_clear_message</string>
+    <string name="manage_space_server_delete_all_data_dialog_title">Delete all files?</string>
+    <string name="manage_space_server_delete_all_data_dialog_message">Configuration and related files will be permanently deleted.\n\"%s\" service will also be stopped.</string>
+    <string name="detail_help_view_help">View help</string>
+    <string name="settings_media_path_title">Real Internal Storage path</string>
+    <string name="settings_media_path_summary">Decide whether the \"Synced folders\" function works or not, manual setup is only required on a few abnormal devices</string>
+    <string name="dialog_media_path_auto">Obtain automatically</string>
+    <string name="dialog_media_path_manual">Assign manually</string>
+    <string name="dialog_media_path_message"><![CDATA[<b>Note, DO NOT modify this option unless your device is very special.</b>
+    <br><br>On most devices the media path is <font face="sans-serif-condensed">/data/media</font>, but on some special device (usually devices released earlier than 2016 or devices using Adoptable Storage) this path may change.
+    <br><br>If the path obtained automatically is wrong (\"Synced folders\" function not working), you need to find and set a folder in <font face="sans-serif-condensed">/data</font> which has same structure with <font face="sans-serif-condensed">/storage/emulated</font>.
+    <br><br>* Must not be in <font face="sans-serif-condensed">/storage</font>
+    <br>* In the case of using Adoptable Storage, the media path is usually <font face="sans-serif-condensed">/mnt/expand/(very long text)/media</font>]]></string>
+    <string name="dialog_media_path_invalid_path">Invalid path</string>
+    <string name="data_verifier_conflict_detected_title">Conflict detected</string>
+    <string name="data_verifier_conflict_detected_source"><![CDATA[
+    Source path <font face="sans-serif-condensed-medium">%1$s</font> has been used.
+    <p>If a folder is used, the folder itself and its parent or child folders are not available to other rules. This is to avoid chaos caused by misuses (since the \"sync\" is bilateral).
+    <p>Info of conflicting rule：
+    <br>App name: %2$s
+    <br>Source path: <font face="sans-serif-condensed">%3$s</font>
+    <br>Target path: <font face="sans-serif-condensed">%4$s</font>]]></string>
+    <string name="data_verifier_conflict_detected_target"><![CDATA[
+    Target path <font face="sans-serif-condensed-medium">%1$s</font> has been used.
+    <p>If a folder is used, the folder itself and its parent or child folders are not available to other rules. This is to avoid chaos caused by misuses (since the \"sync\" is bilateral).
+    <p>Info of conflicting rule：
+    <br>App name: %2$s
+    <br>Source path: <font face="sans-serif-condensed">%3$s</font>
+    <br>Target path: <font face="sans-serif-condensed">%4$s</font>]]></string>
+    <string name="data_verifier_conflict_detected_source_and_target"><![CDATA[
+    Source path <font face="sans-serif-condensed-medium">%1$s</font> and target path <font face="sans-serif-condensed-medium">%2$s</font> have been used.
+    <p>If a folder is used, the folder itself and its parent or child folders are not available to other rules. This is to avoid chaos caused by misuses (since the \"sync\" is bilateral).
+    <p>Info of conflicting rule：
+    <br>App name: %3$s
+    <br>Source path: <font face="sans-serif-condensed">%4$s</font>
+    <br>Target path: <font face="sans-serif-condensed">%5$s</font>]]></string>
+    <string name="rule_from_online"><![CDATA[<font color="#%1$06X">* <font face="sans-serif-medium">Imported from online rule</font></font>]]></string>
+    <string name="link_conflict"><![CDATA[<font color="#%1$06X">* <font face="sans-serif-medium">This rule will not take effect (rule needs to act on an isolated folder, but %3$s has been selected in \"%2$s\", it\'s not isolated)</font></font>]]></string>
+    <string name="data_verifier_conflict_detected_source_is_mount_dir"><![CDATA[
+    This rule will not take effect because source folder <font face="sans-serif-condensed-medium">%1$s</font> is included in \"%2$s\". This means the app can write files directly to this folder instead of writing files to \"%3$s\" and being managed by this rule.
+    <br>If you want to use this rule, remove this folder from \"%2$s\". But please note that once removed, this app will not able to access files in <font face="sans-serif-condensed-medium">%1$s</font>.]]></string>
+    <string name="settings_theme_light">Theme (when dark theme off)</string>
+    <string name="settings_accent_color_light">Accent color (when dark theme off)</string>
+    <string name="action_upgrade">Upgrade</string>
+    <string name="action_start_service">Start core service (requires root)</string>
+    <string name="link_custom_text_format" translatable="false"><![CDATA[<font color="#%1$06X">* <font face="sans-serif-medium">%2$s</font></font>]]></string>
+    <string name="dialog_unsupported_continue">Ignore this issue permanently (I know the risk)</string>
+    <string name="dialog_unsupported_continue_once">Ignore this issue for now</string>
+    <string name="dialog_invalid_license_pay">Restore purchase</string>
+    <string name="dialog_invalid_license_restart">I\'m using official version and I have already paid, restart service</string>
+    <string name="action_log_type_subtitle">Logs type</string>
+    <string name="action_log_type_whole_device">Whole device</string>
+    <string name="action_log_type_server_logs">Core service logs</string>
+    <string name="action_log_type_file_observer">\"Synced folders\" function logs</string>
+    <string name="action_log_type_se">avc logs</string>
+    <string name="dialog_log_type_title">Select log type</string>
+    <string name="logcat_status_off">Logcat is not running</string>
+    <string name="logcat_status_on">Logcat is running…</string>
+    <string name="logcat_status_summary_off">Tap to start logcat.</string>
+    <string name="logcat_status_summary_on">Tap to view logcat.</string>
+    <string name="logcat_no_history">No history</string>
+    <string name="file_transfer_label">File Transfer</string>
+    <string name="file_transfer_description"><![CDATA[Before using Storage Isolation to redirect apps\' files, many files were produced by those apps in non-standard directories. <b>File Transfer</b> can help you move files into apps\' individual space (redirect storage folder).<br><br>It benefits us when you want to clear useless files and pick out important files, but we still recommend to check if directories you want to delete contain important files for safety.]]></string>
+    <string name="file_transfer_toast_no_configs_warn_msg">File Transfer requires link configurations to ensure files\' location.</string>
+    <string name="file_transfer_loading_text">Scanning files which can be transferred…</string>
+    <string name="file_transfer_observer_item_summary">It contains %d files.</string>
+    <string name="action_start_transfer">Start transfer</string>
+    <string name="settings_mount_dirs_template_title">Accessible folders template</string>
+    <string name="settings_mount_dirs_template_summary">Create or edit templates for \"Accessible folders\"</string>
+    <string name="custom_mount_dirs_formula_description"><![CDATA[Create templates for use with \"%s\" feature. For example, create a template that contains picture folders for apps that need to access the image.<p><b>Please note which templates are used need to be set separately in each app.</b>]]></string>
+    <string name="custom_mount_dirs_formula_add">Create template…</string>
+    <string name="title">Title</string>
+    <string name="omissible_text_format">%1$s such as %2$s</string>
+    <string name="dialog_invalid_license_reset_config">Resume trial status</string>
+    <string name="iohistory_warning_verified_text">Non-standard behavior detected from this verified (from online rule) app</string>
+    <string name="action_report_nonstandard_behavior">Report non-standard behavior</string>
+    <string name="action_open_redirect_details">Open details</string>
+    <string name="report_nonstandard_behavior_dialog_message">Reporting package: %1$s\nReporting path: %2$s\n\nDo you want to report an issue regarding the invalid verified rules?</string>
+    <string name="action_view_iohistory">View file history</string>
+    <string name="list_summary_suffix_nonstandard_behavior">Non-standard behavior detected (may misjudge by expected behavior)</string>
+    <string name="view_details">View details</string>
+    <string name="mount_dirs_custom_unset">Unset</string>
+    <string name="toast_mount_dirs_no_apps_need_to_update">No apps need to update accessible folders.</string>
+    <string name="apply_to_sth">Apply to…</string>
+    <string name="dialog_apply_template_to_title">Apply template to apps</string>
+    <string name="apply">Apply</string>
+    <string name="backup_restore_document_help">Files app (DocumentUI) is required for Backup and restore. If you have never used Files app, we highly recommend you to read the help first (tap here).</string>
+    <string name="file_browser_current_path"><![CDATA[
+    <font face="sans-serif-medium">Actual: </font>%1$s
+    <br><font face="sans-serif-medium">This app perceived: </font>%2$s]]></string>
+    <string name="detail_view_redirect_storage_title">View isolated storage</string>
+    <string name="detail_view_redirect_storage_summary">View isolated storage used by this app (isolated files only)</string>
+    <string name="dialog_mount_dirs_help"><![CDATA[
+    Choose folders you allow your app to access (read and write). For example, if you want your app to be able to access Pictures/1.jpg, you will need to select Pictures.
+    <br>Selected folders will be created automatically when the app is started.]]></string>
+    <string name="detail_must_read_help_title">Must read help</string>
+    <string name="detail_must_read_help_summary">Learn how to set up correctly, how to solve the problem that app functional abnormalities</string>
+    <string name="detail_synced_folders_description"><![CDATA[
+    After storage isolation is enabled, if the app writes files to a folder instead of an \"Accessible folder\", you won\'t be able to find them from other apps (because they are isolated).
+    <p>For this we have provided the \"Synced folder\" feature as a solution.
+    You can choose a public folder to be synchronized with an isolated folder, so you can access files in the public folder.
+    <p>Note, the same file in both folders will <b>only take up one storage space</b>. You can also <b><a href="%1$s">learn technical details</a></b>.
+    ]]></string>
+    <string name="detail_simple_mount_description"><![CDATA[
+    You can create <b>\"Shared folder\"</b> rules to allow the app access files belonging to other apps.
+    ]]></string>
+    <string name="detail_simple_mount_title_from"><![CDATA[Folders belonging to <b>%s</b>]]></string>
+    <string name="detail_simple_mount_title_to"><![CDATA[Allow <b>%s</b> to access]]></string>
+    <string name="file_monitor_package_filter_title">Filter packages</string>
+    <string name="file_monitor_package_filter_mode">Filter mode</string>
+    <string name="file_monitor_package_filter_as_whitelist">As whitelist</string>
+    <string name="file_monitor_package_filter_as_blacklist">As blacklist</string>
+    <string name="file_monitor_package_filter_package_list">Packages list</string>
+    <string name="file_monitor_package_filter_summary_show_one_app_only">Show %s only</string>
+    <string name="file_monitor_package_filter_summary_exclude_one_app">All packages exclude %s</string>
+    <string name="file_monitor_package_filter_summary_include_some_apps">Include %d apps</string>
+    <string name="file_monitor_package_filter_summary_exclude_some_apps">Exclude %d apps</string>
+    <string name="file_monitor_package_filter_summary_unset">Unset</string>
+    <string name="change_configuration_text_short">Change</string>
+    <string name="file_monitor_package_filter_search_hint">Search app name/package name…</string>
+    <string name="file_monitor_package_filter_status_text_format">Selected %d apps</string>
+    <string name="toast_load_configuration_finished">Load configuration from clipboard finished.</string>
+    <string name="toast_clipboard_empty">Clipboard is empty.</string>
+    <string name="toast_illegal_share_configuration">Cannot resolve configuration from clipboard.</string>
+    <string name="toast_share_configuration_not_the_same_package">This configuration is not for current application.</string>
+    <string name="settings_enhance_module_fix_rename">Fix rename functions</string>
+    <string name="settings_enhance_module_fix_rename_summary">Fix the problem that apps can\'t move files between specific folders\nTurning this option on can also resolve various issues</string>
+    <string name="toast_enhance_module_version_too_low">This feature requires Enhancement module %1$s or higher.</string>
+    <string name="simple_mount_not_installed"><![CDATA[* Unnecessary (related app not installed)]]></string>
+    <string name="detail_no_write_permission_app"><![CDATA[This app <b>does not request write storage permission</b>.]]></string>
+    <string name="observer_mask_apply_template_button">Templates…</string>
+    <string name="observer_mask_template_select_dialog_title">Mask - Choose template</string>
+    <string name="observer_mask_template_apply_dialog_title">Mask - Apply template</string>
+    <string name="observer_mask_include_suffix_template">Include specified format suffix</string>
+    <string name="observer_mask_exclude_suffix_template">Exclude specified format suffix</string>
+    <string name="observer_mask_include_media_template">Include generic images format files only</string>
+    <string name="observer_mask_add_format_suffix">Add format suffix…</string>
+    <string name="observer_mask_add_format_suffix_dialog">Add format suffix</string>
+    <string name="observer_mask_add_format_suffix_description"><![CDATA[
+    Input format suffix such as \"jpg\", \"png\" and \"mp3\".
+    ]]></string>
+    <string name="observer_mask_format_suffix_item_format">Files whose names end in \"%s\"</string>
+    <string name="file_monitor_package_filter_set">Filter has been set</string>
+    <string name="detail_recommendation_retry_button">Retry</string>
+    <string name="dialog_bad_storage_title">Incompatible storage structure detected</string>
+    <string name="dialog_bad_storage_summary"><![CDATA[The storage directory of current user on your device is <font face="sans-serif-condensed">%1$s</font> instead of <font face="sans-serif-condensed">%2$s</font>. This should only appear on devices that release before Android 6.0.
+    <br><br>You can try using this app at your own risk, but please stop using it if you notice any abnormal behavior.]]></string>
+    <string name="settings_kill_media_storage_on_start">Kill \"Media Storage\" on start</string>
+    <string name="settings_kill_media_storage_on_start_summary">On some devices, there may be an rare situation that \"Media Storage\" uses all CPU resources on boot. Simply stopping it can solve this problem (does not affect usage afterward).\n\nYou can disable this function if you didn\'t encounter this problem.</string>
+    <string name="dialog_no_log_title">No log detected in a period of time</string>
+    <string name="dialog_no_log_summary"><![CDATA[\"%1$s\" you are using relies on Android\'s log mechanism, but it may be disabled on some devices.
+     <br>If this detection is correct, you will encounter the problem that <b>the isolation does not work, the isolated count will always be 0</b>.
+     <br><br>To solve this problem, <b>we highly recommend you to switch to \"%2$s\"</b>. \"%2$s\" does not rely on log mechanism. In addition, some issues that affect the normal use of apps must be resolved by \"%2$s\".
+     <br><br>First, you need to <b>check if the \"Log buffer size\" in \"Developer options\" is not set to \"Off\"</b>.
+     <br>For highly customized systems (such as EMUI), the method to enable log may be different, please refer to the manual provided by the manufacturer.
+     <br><br>In case of this detection is wrong, e.g. you haven\'t opened any isolated app for a very long time, you can ignore this message.]]></string>
+    <string name="action_copy_path">Copy path</string>
+    <string name="toast_copied">%s has been copied to clipboard.</string>
+    <string name="github_api_error_banner_text"><![CDATA[
+    Cannot access GitHub servers.
+    Storage Isolation\'s online rules, verified app list and help documentation are<b>not accessible.</b> <br><br>
+    For a better experience, please check your network connection.
+    ]]></string>
+    <string name="ignore_this_time_only">Ignore just once</string>
+    <string name="settings_enhance_module_fix_interaction">Fix app interaction issues</string>
+    <string name="settings_enhance_module_fix_interaction_summary">Fix some of the problems when apps using \"Media Store\" and \"Download Manager\"\nIf a specific app has a problem, it\'s recommended to disable it only for app, not globally</string>
+    <string name="settings_enhance_module_fix_interaction_show_toast">Show prompt text when fixed</string>
+    <string name="settings_enhance_module_fix_interaction_show_toast_summary">Show prompt text (in Toast form) when \"Fix app interaction issues\" feature is working\nIf you never seen this prompt, means this feature is not working correctly</string>
+    <string name="settings_documents_provider">Integration</string>
+    <string name="settings_show_files_from_redirected_storage_in_saf">System file app</string>
+    <string name="settings_show_files_from_redirected_storage_in_saf_summary">Manage files corresponding to \"Export isolated files\" in the system file app (Document UI)</string>
+    <string name="black_night_theme">Black theme</string>
+    <string name="black_night_theme_summary">Use the pure black theme if dark theme is enabled</string>
+    <string name="detail_accessible_folders">Accessible folders</string>
+    <string name="detail_accessible_folders_description"><![CDATA[
+    The following options specify which folders other than self isolated storage that the app can read or write. <b>If you can\'t find the file you want in the app, check the file location and following options.</b>]]></string>
+    <string name="btn_expand_help">Expand help</string>
+    <string name="btn_collapse_help">Collapse help</string>
+    <string name="btn_expand">Expand</string>
+    <string name="btn_collapse">Collapse</string>
+    <string name="detail_category_synced_folders_title">Synced folders</string>
+    <string name="detail_observers_title">Export isolated files</string>
+    <string name="detail_simple_mounts_title">Folders belonging to other apps</string>
+    <string name="detail_rule_count">%1$s (%2$s)</string>
+    <plurals name="detail_rule_count_enabled">
+        <item quantity="zero">%1$d enabled rule</item>
+        <item quantity="one">%1$d enabled rule</item>
+        <item quantity="other">%1$d enabled rules</item>
+    </plurals>
+    <plurals name="detail_rule_count_online">
+        <item quantity="zero">%1$d online rule available</item>
+        <item quantity="one">%1$d online rule available</item>
+        <item quantity="other">%1$d online rules available</item>
+    </plurals>
+    <plurals name="photo_amount_text_format">
+        <item quantity="zero">%1$d photo</item>
+        <item quantity="one">%1$d photo</item>
+        <item quantity="other">%1d photos</item>
+    </plurals>
+    <string name="detail_category_basic_title">Basic options</string>
+    <string name="detail_category_basic_summary"><![CDATA[
+    After enabling storage isolation, the app can only use our defined <b>%2$s</b>. By specifying <b>%3$s</b>, your private files (photos, documents, etc.) that this app can access are completely under your control. <b><a href="%1$s">Learn about technical details</a></b>]]></string>
+    <string name="detail_category_advanced_title">Advanced options</string>
+    <string name="detail_local_rules_title">Local rules</string>
+    <string name="detail_online_rules_title">Import from online rules</string>
+    <string name="apps_management">Apps management</string>
+    <string name="home_redirected_apps_count">Storage isolation has been enabled for %d apps</string>
+    <string name="menu_more">More options</string>
+    <plurals name="home_redirected_actions_count">
+        <item quantity="zero">Processed %1$d time</item>
+        <item quantity="one">Processed %1$d times</item>
+        <item quantity="other">Processed %1$d times</item>
+    </plurals>
+    <string name="home_using_basic_mode"><![CDATA[If the count does not increase, please try \"Enhanced mode\".]]></string>
+    <string name="home_status_running">Running</string>
+    <string name="home_status_loading">Getting working status…</string>
+    <string name="home_working_mode">Working mode</string>
+    <string name="working_mode_basic_mode">Limited mode</string>
+    <string name="working_mode_basic_mode_long"><![CDATA[Using Limited mode<br><br><b>For best experience, please use Enhanced mode</b>]]></string>
+    <string name="working_mode_enhance_mode">Enhanced mode</string>
+    <string name="working_mode_enhance_mode_long">Using Enhanced mode</string>
+    <string name="working_mode_enhance_mode_format">%1$s %2$s</string>
+    <string name="working_mode_enhance_mode_upgrade_format">%1$s %2$s\nThe latest version is %3$s</string>
+    <string name="settings_enhanced_mode_features">Enhanced mode settings</string>
+    <string name="settings_enhanced_mode_status"><![CDATA[Riru: %1$s<br>Enhancement module: %2$s]]></string>
+    <string name="settings_enhanced_mode_status_upgrade"><![CDATA[Riru: %1$s<br>Enhancement module: %2$s (Please upgrade to %3$s)]]></string>
+    <string name="settings_enhanced_mode_status_summary">To use Enhanced mode, you need to install Riru core and Enhancement module.\nEnhancement module is a Riru module, so it requires Riru core.</string>
+    <string name="settings_enhanced_mode_why">Why Enhanced mode is necessary?</string>
+    <string name="app_settings">App settings</string>
+    <string name="home_unlock_summary">Remove "3 apps limitation" and get other features</string>
+    <string name="dialog_trial_title">3 apps limitation reached</string>
+    <string name="dialog_trial_message">Sorry, the trial status only allows enabling isolation for up to three apps.\nIf our app is useful to you, please consider purchasing the full version..</string>
+    <string name="dialog_trial_button_buy">Go to the purchasing page</string>
+    <string name="home_important_notice">Important notice</string>
+    <string name="home_using_enhanced_mode_count_zero"><![CDATA[
+    Isolation count is 0. If the count is still 0 after opening any of the isolated apps, please go to the module installation page for possible solutions.]]></string>
+    <string name="home_using_enhanced_mode_outdated"><![CDATA[Using outdated \"Enhancement module\", please upgrade to the latest version.]]></string>
+    <string name="dialog_module_not_installed_correctly_title">\"Enhancement module\" is not working correctly (%d)</string>
+    <string name="dialog_module_not_in_memory"><![CDATA[
+    Unable to detect whether the module is used. Fallback to \"Limited mode\".
+    <p>The first installation may require restarting the device twice.
+     <p>If you still have problems, please contact the developer for assistance.]]></string>
+    <string name="dialog_module_no_64_bit"><![CDATA[
+    Your device is 64-bit, but 32-bit modules are detected.
+     <p>This may be because the line break of build.prop is CRLF instead of LF. Please manually modify the line break of build.prop to LF and reinstall the module.]]></string>
+    <string name="dialog_exceeded_trial_title">Exceeded trial limit</string>
+    <string name="dialog_exceeded_trial_message"><![CDATA[
+    You have enabled isolation for more than 3 apps (limit of trial).
+    <br>Because of some bugs you may be able to enabled more than 3 apps. But unfortunately, you will have to disable isolation for some apps to fit the limitation, or all functionality will be stopped. For example, you may have problem opening isolated apps.]]></string>
+    <string name="redirect_target">Isolated storage</string>
+    <string name="settings_delayed_boot_summary_module">Core service will be started by Enhancement module automatically, this option is meaningless</string>
+    <string name="dialog_module_version_too_low_button_upgrade">Find out how to upgrade the module</string>
+    <string name="settings_enhance_module_status">Module installation status</string>
+    <string name="multi_picker_item_description_selected_subfolder">%d folder(s) selected inside</string>
+    <string name="multi_picker_item_description_selected_subfiles">%d file(s) selected inside</string>
+    <string name="multi_picker_item_description_selected_subfolder_and_subfiles">%1$d folder(s) and %2$d file(s) selected inside</string>
+    <string name="multi_picker_item_description_selected_all">Selected</string>
+    <string name="multi_picker_count_status_format">Selected %s</string>
+    <string name="label_gallery_preview">Gallery preview</string>
+    <string name="action_view_gallery_as_this_app">View gallery in this app\'s perspective</string>
+    <string name="gallery_folder_item_info_dialog_title">Folder information</string>
+    <string name="gallery_folder_item_info_dialog_location_from_app_perspective"><![CDATA[
+    Location (as <b>%s</b>)
+    ]]></string>
+    <string name="gallery_folder_item_info_dialog_location">Location</string>
+    <string name="gallery_folder_item_info_dialog_photos_count">Photos count</string>
+    <string name="detail_edit_add_mount_info">Add \"Shared folder\" rule…</string>
+    <string name="mount_info_edit_dialog_title_for_edit">Edit rules</string>
+    <string name="mount_info_edit_dialog_title_for_create">New rule</string>
+    <string name="mount_info_edit_dialog_title_for_view_online">View online rule</string>
+    <string name="mount_info_edit_dialog_information"><![CDATA[
+    Please choose inner folders if possible (e.g., if target app wants to use files located in folder A/B, it\'s better to choose A/B than the whole folder A).
+    <br>You can understand this feature as transferring the folder belonging to the target app to the source app.
+    Therefore, if you arbitrarily select too many folders, some files that should belong to the target app will be saved in the folder of the source app, causing problems.]]></string>
+    <string name="mount_info_edit_dialog_source_package_title">Source (who creates the file)</string>
+    <string name="mount_info_edit_dialog_target_package_title">Target (who uses the file)</string>
+    <string name="mount_info_edit_dialog_package_hint">Select an app…</string>
+    <string name="mount_info_edit_dialog_paths_title">Share folders</string>
+    <string name="mount_dirs_template_edit_list_button">Edit list…</string>
+    <string name="mount_dirs_template_android_data_disabled_reason">This folder belongs to the current app, must be selected</string>
+    <string name="mount_dirs_template_android_disabled_reason">Standard app files folder\nTo avoid problems, you can\'t choose it directly.</string>
+    <string name="mount_dirs_android_sandbox_disabled_reason">Android Q storage sandbox\nTo avoid can\'t use files from other apps, temporary forced to select all</string>
+    <string name="multi_picker_view_list_button">View list</string>
+    <string name="mount_info_edit_dirs_empty_text">No folder selected yet</string>
+    <string name="toast_mount_info_check_source_package">Source app is not selected.</string>
+    <string name="toast_mount_info_check_target_package">Target app is not selected.</string>
+    <string name="toast_mount_info_check_paths">Folders to be shared are not selected.</string>
+    <plurals name="packages_selector_dialog_status_format_for_multi">
+        <item quantity="zero">Selected %d app</item>
+        <item quantity="one">Selected %d app</item>
+        <item quantity="other">Selected %d apps</item>
+    </plurals>
+    <plurals name="packages_selector_dialog_toast_min_selected_count_limit">
+        <item quantity="zero">Please select at least %d app.</item>
+        <item quantity="one">Please select at least %d app.</item>
+        <item quantity="other">Please select at least %d apps.</item>
+    </plurals>
+    <string name="toast_mount_info_edit_dialog_choose_source_first">Please choose source app first.</string>
+    <string name="file_picker_up">Move to upper folder</string>
+    <string name="mount_info_edit_dialog_root_path">Files belonging to %s</string>
+    <string name="std_folder_dcim">Camera</string>
+    <string name="std_folder_documents">Documents</string>
+    <string name="std_folder_downloads">Downloads</string>
+    <string name="std_folder_pictures">Pictures</string>
+    <string name="std_folder_movies">Movies</string>
+    <string name="std_folder_ringtones">Ringtones</string>
+    <string name="std_folder_alarms">Alarms</string>
+    <string name="std_folder_music">Music</string>
+    <string name="std_folder_notifications">Notifications</string>
+    <string name="std_folder_podcasts">Podcasts</string>
+    <string name="toast_mount_dirs_custom_list_is_empty">You checked \"Custom\" but haven\'t chosen any folder.</string>
+    <string name="toast_mount_dirs_template_list_is_empty">You checked \"Template\" but haven\'t chosen any template.</string>
+    <string name="mount_dirs_custom_dialog_root_path">Shared storage space</string>
+    <string name="dir_summary_android">Standard app files folder</string>
+    <string name="dir_summary_android_data">Standard app data folder</string>
+    <string name="dir_summary_android_media">Standard app media files folder</string>
+    <string name="dir_summary_android_obb">App expansion files folder</string>
+    <string name="dir_summary_android_data_package">Data folder of \"%s\"</string>
+    <string name="dir_summary_android_media_package">Media folder \"%s\"</string>
+    <string name="dir_summary_android_obb_package">Expansion files folder of \"%s\"</string>
+    <string name="redirect_target_data_summary"><![CDATA[• Counted into storage usage<br>• Deleted when clear data or uninstall]]></string>
+    <string name="redirect_target_cache_summary"><![CDATA[In addition to the features of Data folder:<br>• Deleted when clear cache<br>• May be cleaned by the system or third-party cleaning apps]]></string>
+    <string name="gallery_not_in_mount_dirs"><![CDATA[This app can\'t access these pictures, tap to learn the reason and the solution.]]></string>
+    <string name="dialog_gallery_not_in_mount_dirs_message"><![CDATA[
+    This folder (%s) is not set as a \"Accessible folder\".
+    <p>If you want to let this app to access these files, add this folder to \"Accessible folders\" or move these files to a \"Accessible folder\".
+    <br>Also, to make your storage clean, if this folder is not a standard folder (such as \"Pictures\" for images), we more recommend you to move these files first.]]></string>
+    <string name="detail_gallery_preview_title">View gallery</string>
+    <string name="detail_gallery_preview_summary">View gallery as this app, you can know which photo this app can access</string>
+    <string name="view_gallery_mode_folders">Folders mode</string>
+    <string name="view_gallery_mode_timeline">Timeline mode</string>
+    <string name="detail_view_file_history">View file history</string>
+    <string name="detail_view_file_history_summary">View file operations (reads, writes, etc.) the app attempted to do</string>
+    <string name="detail_share_configuration">Share configuration</string>
+    <string name="detail_share_configuration_summary">Share your configuration with friends through NFC / other apps</string>
+    <string name="action_debug_info">Debug info</string>
+    <string name="dialog_debug_info_message"><![CDATA[<b>Long press to select and copy.</b><p>
+    <p><b>Speculated internal storage location:</b><br>%1$s
+    <p><b>Config file loaded when start:</b><br>%2$s
+    <p><b>Last successful save configuration:</b><br>%3$s
+    <p><b>Exceptions:</b><br>%4$s]]></string>
+    <string name="folders_analysis_title">Analyse folders</string>
+    <string name="folders_analysis_summary">Learn the folder size in isolated storage of this app</string>
+    <string name="folders_analysis_entry_item_summary" translatable="false">%1$s (%2$s%%)</string>
+    <string name="action_filter">Filter</string>
+    <string name="edit_template">Edit template</string>
+    <string name="dialog_cannot_open_browser_title">Can\'t start browser</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> has been copied to clipboard.]]></string>
+    <string name="toast_copied_to_clipboard_failed">Unable to use the clipboard.</string>
+    <string name="home_my_purchase_non_google_summary">Save your code properly for restore purchase</string>
+    <string name="dialog_button_view_download">View download page</string>
+    <string name="dialog_button_view_document">View document</string>
+    <string name="settings_more">More</string>
+    <string name="dialog_start_foreground_denied_title">Start foreground service denied by appops</string>
+    <string name="dialog_start_foreground_denied_message"><![CDATA[\"Foreground service\" is <b>NOT</b> a service runs quietly in the background but a service runs <b>with notification YOU CAN SEE</b>.
+    <br><br>Denies this only hurts (causing problems) apps which follow the standard.
+    <br><br>Please change \"Start foreground service\" to \"Allowed\" in your appops tool.]]></string>
+    <string name="toast_start_foreground_denied">Run foreground service denied by appops, please change it to \"allowed\" in your appops tool.\n\nStorage Isolation follows the standard, it does not have any malicious behavior which consuming battery, limit it only break its normal features.</string>
+    <string name="toast_start_foreground_error">Run foreground service is blocked by your system, please add Storage Isolation to the whitelist.\n\nStorage Isolation follows the standard, it does not have any malicious behavior which consuming battery, limit it only break its normal features.</string>
+    <string name="exit_app">Exit app</string>
+    <string name="detail_mount_dirs_choice_custom">Custom (for special cases)</string>
+    <string name="detail_mount_dirs_choice_custom_title">Custom</string>
+    <string name="detail_mount_dirs_choice_templates">Select from templates (for general cases)</string>
+    <plurals name="selected_template_count">
+        <item quantity="zero">Selected %1$d template</item>
+        <item quantity="one">Selected %1$d template</item>
+        <item quantity="other">Selected %1$d templates</item>
+    </plurals>
+    <string name="apply_to_custom">Apply to Custom</string>
+    <string name="storage_permission_only_tip"><![CDATA[Only apps which request read <b>and</b> write storage permission will be shown (i.e., apps request only read storage permission or no storage permission will not be shown).
+    <p>In addition, apps involving root, adb, or Xposed can access the store without requesting permissions. <b><a href="storage-redirect-client://help/cant_find_app">Read the help</a></b> for details.]]></string>
+    <string name="detail_mount_current_choices">Current choices</string>
+    <string name="mount_dirs_template_app_format">Used by %s</string>
+    <string name="mount_dirs_template_folder_format">Contains %s</string>
+    <string name="media_store_tip"><![CDATA[The photos here are read from \"Media Store\". In other words, if you can\'t find your photo here (or preview not shown), there may be a problem with \"Media Store\".
+    <p>If this is the case (such as all apps that use \"Media Store\" are not working), we can\'t help you solve this problem, please search for it yourself.]]></string>
+    <string name="dialog_first_redirect_title">Tips for novices</string>
+    <string name="dialog_first_redirect_message"><![CDATA[If this app needs to access or save images, documents, don\'t forget to check the options below <b>(app cannot access other files by default)</b>.]]></string>
+    <string name="detail_enhanced_mode">Enhanced mode options</string>
+    <string name="dialog_fix_interaction_disabled">\"%1$s\" is disabled in \"%2$s\".</string>
+    <string name="dialog_fix_interaction_module_version_too_low_message">Toggle \"%1$s\" for each app requires \"%2$s %3$s\" or above.\nYou need to install or upgrade \"%4$s\" first.</string>
+    <string name="detail_enhanced_mode_fix_interaction_summary">Fix some of the problems when apps using \"Media Store\" and \"Download Manager\"</string>
+    <string name="dialog_fix_interaction_message"><![CDATA[This feature currently solves the problems below:
+    <li gap="8sp">Apps can still access media files that are not in the \"Accessible folders\" via \"Media Store\" .</li>
+    <li gap="8sp">Apps can still \"create files anywhere\" via \"Download Manager\".</li>
+    <br><br>But this feature may crash app that use exaggerated \"protecting technologies\", common to poor-designed apps from mainland China (these technologies are called \"加固\" in Chinese). If you find that you can\'t open the app after using this feature, try turning it off.]]></string>
+    <string name="translucent_system_bars">Translucent system bars</string>
+    <string name="translucent_system_bars_summary">Use translucent status bar &amp; navigation bar\nHave a better effect on Android 8.1 and above</string>
+    <string name="mount_info_edit_dialog_disabled_reason_android">To avoid conflict, only the inner folder is selectable</string>
+    <string name="dialog_mount_info_mount_dir_selected"><![CDATA[
+    You have selected %3$s in \"Accessible folders\" - \"Shared folders\". This is %3$s in the real storage.
+    <br><br>For %3$s selected here, it\'s a folder from the isolated storage of \"%2$s\".
+    <br><br>They are two different folders.]]></string>
+    <string name="dialog_mount_info_observer_selected"><![CDATA[
+    You have used %4$s in one of a \"Synced folder\" rule of \"%2$s\".
+    <br><br>If you select %3$s here, %3$s of \"%2$s\" will belong to \"%1$s\".
+    <br>This will cause an error in the \"Synced folder\" because it needs to monitor %4$s belonging to "%2$s".
+    <br><br>If you don\'t know what you are doing, read the instructions more patiently.]]></string>
+    <string name="delete_confirm_dialog_title">Are you sure to delete?</string>
+    <string name="delete_confirm_dialog_message">This operation is unrecoverable.</string>
+    <string name="exit_confirm_dialog_title">Leave this page?</string>
+    <string name="exit_confirm_dialog_message">All changes you make will not saved. Do you really want to leave?</string>
+    <string name="exit_confirm_dialog_button_save">Save and leave</string>
+    <string name="redirect_enabled">Storage isolation enabled</string>
+    <string name="dialog_accessible_folders_shared">Shared folders</string>
+    <string name="dialog_accessible_folders_shared_template_header">Select from templates (for general cases)</string>
+    <string name="dialog_accessible_folders_shared_template">Template: %1$s</string>
+    <string name="dialog_accessible_folders_shared_template_edit_help">To create or edit templates, please go to \"Settings\" - \"Behavior\".</string>
+    <string name="dialog_accessible_folders_shared_custom_header">Custom (for special cases)</string>
+    <string name="dialog_accessible_folders_shared_custom">Custom</string>
+    <string name="dialog_accessible_folders_shared_add">Create new template…</string>
+    <string name="dialog_accessible_folders_shared_help"><![CDATA[
+    Shared folders are folders that contain your private files (i.g., <font face="sans-serif-condensed">Pictures</font> for images, <font face="sans-serif-condensed">DCIM</font> for photos).]]></string>
+    <string name="dialog_accessible_folders_other_apps">Folders from other apps</string>
+    <string name="dialog_accessible_folders_other_apps_help"><![CDATA[
+    Folders from other apps includes standard folders (i.g., <font face="sans-serif-condensed">Android/data/[package]</font>) and the folder used by isolated storage.
+    Some poor-designed apps share files by transferring file path, this is not available after enabling storage isolation.
+    ]]></string>
+    <string name="dialog_accessible_folders_other_apps_help_fuse"><![CDATA[
+    On devices which has no longer use sdcardfs (devices with Android 11+ at launch, e.g. Google Pixel 5), files in shared storage starts to have \"owner\". It\'s impossible to allow other apps to access its data files (included isolated files).
+    <p>If you find you need this feature, please ask the developer of related apps to make changes. Because, even without isolation,  their functionality are already broken on these type of devices.
+    ]]></string>
+    <string name="dialog_accessible_folders_other_apps_add">Create new rule…</string>
+    <string name="dialog_redirect_target_edit_default_help">To change default value, please go to \"Settings\" - \"Behavior\".</string>
+    <string name="detail_accessible_folders_summary_other_app_format">%1$s from %2$s</string>
+    <plurals name="file_monitor_omit">
+        <item quantity="one">%d other operations to this path is omitted</item>
+        <item quantity="other">%d other operations to this path is omitted</item>
+    </plurals>
+    <string name="detail_header_app_version">version %1$s</string>
+    <string name="omission_text_format">%1$s and other %2$s</string>
+    <string name="toast_no_storage_permissions">%1$s does not request for storage permissions.\nTherefore it cannot access files in shared storage and the isolation is meaningless.</string>
+    <string name="settings_enhance_block_remount">Block system remount</string>
+    <string name="settings_enhance_block_remount_summary">Solve the problem of system triggered remount causing the isolation invalid\nRequires Android 9+\nThis feature cannot be disabled</string>
+    <string name="toast_change_option_require_reboot">A reboot is required to let the change of option take effect.</string>
+    <string name="toast_change_option_require_force_stop_app">Force stopping isolated apps is required to the change of option to take effect.</string>
+    <string name="detail_shared_user_id_summary"><![CDATA[\"%1$s\" is an app from App group \"%2$s\".<p><b>Due to <a href=\"%3$s\">these reasons</a>, if you enable isolation for this app, all apps in that group will also be isolated.</b>]]></string>
+    <string name="shared_user_id">App group</string>
+    <string name="shared_user_id_name">App group %s</string>
+    <string name="toast_enhance_module_android_version_too_low">This feature requires Android %1$s or higher.</string>
+    <string name="view_log">View log</string>
+    <string name="logcat_search_hint">Search tag, message, pid or tid…</string>
+    <string name="settings_send_data_subtitle">Send anonymous data</string>
+    <string name="settings_send_data_summary">We use Visual Studio App Center (from Microsoft) to implement the functions above.\n\nAccording to App Center source code (App Center SDK is open sourced), only app version, system version, device model, screen size, language, time zone, and carrier information will be collected and send.\n\nA randomly generated install ID is used to distinguish between different devices.</string>
+    <string name="settings_analytics_title">Send usage data</string>
+    <string name="settings_crash_report_title">Send bug report</string>
+    <string name="settings_crash_report_summary">This will help us find problems faster</string>
+    <string name="dialog_file_monitor_clear_title">Delete all records?</string>
+    <string name="folders_analysis_empty">No non-empty folder in isolated storage.</string>
+    <string name="list_summary_verified_system">Marked as verified in online rule, but to an AOSP app, its behavior is differ because of manufacturers</string>
+    <string name="button_learn_technical_details">Learn technical details</string>
+    <string name="dialog_shared_user_id_message"><![CDATA[Same configuration is applied to %1$s.
+    <p>There is a mechanism in Android system that allows multiple apps to acquire same permissions, access files each other, and even run in the same process. This\'s why some apps that don\'t request storage permissions can still use storage. Of course, this requires the related apps to have the same signature.
+    <p>To reduce the difficulty of understanding, we call this mechanism App group. As a normal user, you just need to know that we must make all apps belonging to this group use the same settings and the same isolated storage space.]]></string>
+    <string name="button_continue">Continue</string>
+    <string name="dialog_not_regular_app_basic_title">Unable to isolate critical system app</string>
+    <string name="dialog_not_regular_app_basic_message"><![CDATA[Critical system apps are usually critical system components. Such apps are usually start earlier than general apps.
+    <p>The current working mode is Limited mode. We cannot intervene in such apps in this mode. You can learn how to use Enhanced mode in the working mode of the main screen.]]></string>
+    <string name="dialog_not_regular_app_title">Isolate critical system app?</string>
+    <string name="dialog_not_regular_app_message"><![CDATA[Critical system apps are usually critical system components. If not necessary, please do not continue.
+    <p>Isolation will take effect after restart.
+    <p><b>Although it is almost impossible, just in case, you should learn <b><a href=\"%1$s\">how to disable Enhanced mode</a></b> when system cannot start.</b>]]></string>
+    <string name="dialog_module_settings_not_installed_message">You need to install Enhancement module correctly before you can use these features.</string>
+    <string name="setting_reduce_help">Reduce help</string>
+    <string name="setting_reduce_help_summary">Reduce the help elements that are useful for beginners\nDO NOT enable this unless you are very familiar</string>
+    <string name="dialog_app_group_title">Isolate an App group?</string>
+    <string name="dialog_app_group_message"><![CDATA[This app belongs to an App group.<p><b>Due to <a href=\"%1$s\">these reasons</a>, if you enable isolation for this app, all apps in that group will also be isolated.</b><p>We recommend that you first <b>review all apps that belong to this App group</b>. If it contains critical system apps, just in case, <b>you should learn <a href=\"%2$s\">how to disable Enhanced mode</a> when system cannot start</b>.<br>Then you need to setup \"Accessible folders\" correctly so that it meets the needs of all the apps in this group.]]></string>
+    <string name="settings_disable_export_notification">Disable notifications of \"Export isolated files\" rules</string>
+    <string name="settings_disable_export_notification_summary">Isolated legacy apps may pass wrong file path to other apps, so \"Export isolated files\" rules provide notifications of \"File downloaded\" for users to open files</string>
+    <string name="logcat_help">To catch meaningful logs, you need to reproduce your problem after logcat is started.\n\nFor boot log, please change \"Logger buffer sizes\" option to maximum in system \"Developer options\" before rebooting. Also, you need to start logcat as soon as possible.</string>
+    <string name="report_problems">Report problems</string>
+    <string name="review_all_apps_in_app_group">Review all apps in this App group</string>
+    <string name="button_iam_sure">I\'m sure</string>
+    <string name="custom">Custom</string>
+    <string name="export_folder_rule_description_custom" translatable="false">@string/custom</string>
+    <string name="regular_expression">Regular expression</string>
+    <string name="export_folder_help_fuse"><![CDATA[
+Starting from Android 11, export files can be found in file managers but not gallery or music players. It is impossible to bypassed this restriction without side effects.
+<p>If you find need this feature, please ask the developer of \"%1$s\" to make changes.
+    ]]></string>
+    <string name="dialog_purchase_verification_title">The purchase has not been verified</string>
+    <string name="dialog_purchase_verification_message"><![CDATA[
+Please try to disable any software that hijacks the network (e.g., ad blockers) and restart core service.
+<p>This verification only need to be done once.
+]]></string>
+    <string name="user_format_default">User %d</string>
+    <string name="detail_user_storage_unavailable"><![CDATA[Most options are unavailable since %1$s is not unlocked or not running.<p>From Android 11, the user\'s storage is only available when the user is unlocked and running.]]></string>
+
+</resources>

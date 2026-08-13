@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/app_list_controller_view_height">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@android:id/list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|center_vertical"
+        android:clipToPadding="false"
+        android:paddingStart="?android:listPreferredItemPaddingStart"
+        android:paddingTop="8dp"
+        android:paddingEnd="@dimen/app_list_controller_add_button_width"
+        android:paddingBottom="8dp" />
+
+    <LinearLayout
+        android:id="@+id/add_filter_button_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="end|center_vertical"
+        android:animateLayoutChanges="true"
+        android:background="?android:windowBackground"
+        android:clickable="true"
+        android:contentDescription="@string/empty_filter_hint"
+        android:focusable="true"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:minHeight="@dimen/app_list_controller_view_height"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="?android:attr/listPreferredItemPaddingStart"
+        android:paddingEnd="?android:attr/listPreferredItemPaddingStart">
+
+        <TextView
+            android:id="@+id/empty_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:lines="1"
+            android:text="@string/empty_filter_hint"
+            android:textAppearance="@android:style/TextAppearance.Material.Button"
+            android:textColor="?android:attr/textColorSecondary" />
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp">
+
+            <ImageView
+                android:id="@+id/add_filter_button"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="center"
+                android:src="@drawable/ic_action_filter_24dp"
+                android:tint="?android:attr/textColorPrimary"
+                android:tintMode="src_in" />
+
+            <ImageView
+                android:id="@+id/finish_filter_button"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:alpha="0"
+                android:importantForAccessibility="no"
+                android:scaleType="center"
+                android:src="@drawable/ic_done_24dp"
+                android:tint="?android:attr/colorControlActivated"
+                android:tintMode="src_in" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

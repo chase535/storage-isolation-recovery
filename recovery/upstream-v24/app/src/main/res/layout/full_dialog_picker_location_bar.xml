@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rikka.material.widget.AppBarLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/location_bar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    style="?appBarStyle"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="?actionBarSize"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/list_item_padding"
+
+        android:paddingEnd="@dimen/list_item_padding">
+
+        <rikka.html.widget.HtmlCompatTextView
+            android:id="@+id/status_text_folders"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="?android:textColorPrimary"
+            android:textSize="14sp"
+            tools:text="Current location: Storage root/Android/data/moe.shizuku.file.monitor" />
+
+        <ImageView
+            android:id="@+id/back_button"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="-8dp"
+            android:background="?android:selectableItemBackgroundBorderless"
+            android:contentDescription="@string/file_picker_up"
+            android:scaleType="center"
+            android:src="@drawable/ic_file_picker_up_24dp"
+            android:tint="?android:textColorPrimary"
+            android:tintMode="src_in"
+            android:tooltipText="@string/file_picker_up" />
+
+    </LinearLayout>
+
+</rikka.material.widget.AppBarLayout>

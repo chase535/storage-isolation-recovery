@@ -1,0 +1,176 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="AppTheme" parent="Theme.Light"/>
+    <style name="AppTheme.DarkerActionBar" parent="Theme.Light.DarkerActionBar"/>
+    <style name="AppTheme.Dialog.FullScreen" parent="Theme.Light.Dialog.FullScreen"/>
+    <style name="AppTheme.Dialog.FullScreen.NoAnimation" parent="AppTheme.Dialog.FullScreen">
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <style name="Animation.Dialog.BottomSlide" parent="@android:style/Animation">
+        <item name="android:windowEnterAnimation">@anim/slide_in_bottom</item>
+        <item name="android:windowExitAnimation">@anim/slide_out_bottom</item>
+    </style>
+
+    <style name="Animation.Dialog.Scale" parent="@android:style/Animation">
+        <item name="android:windowEnterAnimation">@anim/activity_open_enter</item>
+        <item name="android:windowExitAnimation">@anim/activity_close_exit</item>
+    </style>
+
+    <style name="AppTheme.AppFileBrowser" parent="AppTheme.DarkerActionBar">
+        <item name="colorPrimary">@color/material_indigo_800</item>
+        <item name="colorPrimaryVariant">@color/material_indigo_800</item>
+        <item name="colorSecondary">@color/material_indigo_800</item>
+        <item name="colorSecondaryVariant">@color/material_indigo_800</item>
+    </style>
+
+    <style name="AppTheme.Help" parent="AppTheme.NoActionBar">
+        <item name="preferenceTheme">@style/PreferenceThemeOverlay.Help</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="AppTheme">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+    </style>
+
+    <style name="AppTheme.Home" parent="AppTheme.NoActionBar">
+    </style>
+
+    <style name="Widget.Switch.NoHighlight" parent="AppTheme" tools:ignore="UnusedResources">
+        <item name="android:colorAccent">?android:textColorPrimaryInverse</item>
+    </style>
+
+    <style name="TextAppearance.Material.Chip.Text" parent="android:TextAppearance.Material.Body1">
+        <item name="android:textSize">@dimen/chip_text_size</item>
+    </style>
+
+    <style name="Widget.Chip.Light" parent="android:Widget">
+        <item name="chipBackgroundTintNormal">@color/material_grey_300</item>
+        <item name="chipBackgroundTintActivated">?android:colorControlActivated</item>
+        <item name="chipRightIconTintNormal">?android:textColorPrimary</item>
+        <item name="chipRightIconTintActivated">?android:textColorPrimaryInverse</item>
+        <item name="chipTextColorNormal">?android:textColorPrimary</item>
+        <item name="chipTextColorActivated">?android:textColorPrimaryInverse</item>
+    </style>
+
+    <style name="Widget.Chip.Dark" parent="android:Widget">
+        <item name="chipBackgroundTintNormal">@color/material_grey_600</item>
+        <item name="chipBackgroundTintActivated">?android:colorControlActivated</item>
+        <item name="chipRightIconTintNormal">?android:textColorPrimary</item>
+        <item name="chipRightIconTintActivated">?android:textColorPrimaryInverse</item>
+        <item name="chipTextColorNormal">?android:textColorPrimary</item>
+        <item name="chipTextColorActivated">?android:textColorPrimaryInverse</item>
+    </style>
+
+    <style name="Widget.FloatingActionButton.Logcat" parent="android:Widget">
+        <item name="android:background">?android:colorBackgroundFloating</item>
+        <item name="android:tint">?android:textColorPrimary</item>
+    </style>
+
+    <style name="Widget.EditButton" parent="android:Widget">
+        <item name="android:orientation">vertical</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:background">@drawable/default_edit_button_bg</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="title">Title</item>
+        <item name="android:icon">@drawable/ic_edit_24dp</item>
+    </style>
+
+    <style name="DetailButtonWidgetStyle">
+        <item name="android:layout_width">36dp</item>
+        <item name="android:layout_height">36dp</item>
+        <item name="android:layout_marginEnd">-4dp</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:background">?android:selectableItemBackgroundBorderless</item>
+        <item name="android:tint">?android:colorAccent</item>
+        <item name="android:tintMode">src_in</item>
+    </style>
+
+    <style name="Widget.Button.Outline" parent="android:Widget.Material.Button.Borderless">
+        <item name="android:stateListAnimator">@animator/material_button_outline_state_list_animator</item>
+        <item name="android:background">@drawable/material_button_outline_background</item>
+        <item name="android:foreground">@drawable/material_button_outline_foreground</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+
+    <style name="MainItemStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">?android:listPreferredItemPaddingLeft</item>
+        <item name="android:layout_marginEnd">?android:listPreferredItemPaddingRight</item>
+        <item name="android:animateLayoutChanges">true</item>
+    </style>
+
+    <style name="MainItemStyle.PrimaryItem">
+        <item name="android:background">@drawable/home_item_background</item>
+        <item name="android:backgroundTint">?cardBackground</item>
+        <item name="android:backgroundTintMode">src_in</item>
+        <item name="android:elevation">@dimen/home_primary_button_elevation</item>
+    </style>
+
+    <style name="Widget.PopupMenu.Overflow" parent="Widget.MaterialComponents.PopupMenu.Overflow">
+        <item name="android:dropDownHorizontalOffset">4dp</item>
+        <item name="android:dropDownVerticalOffset">-4dp</item>
+    </style>
+
+    <style name="MainItemWidgetButtonStyle">
+        <item name="android:layout_width">32dp</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:layout_marginEnd">16dp</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:background">?android:selectableItemBackgroundBorderless</item>
+        <item name="android:tint">?android:colorAccent</item>
+        <item name="android:tintMode">src_in</item>
+    </style>
+
+    <style name="TextAppearance.Dialog.Title" parent="android:TextAppearance">
+        <item name="android:textColor">?android:textColorPrimary</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="TwoButtonSecondaryButtonStyle">
+        <item name="android:minWidth">80dp</item>
+        <item name="android:paddingStart">@dimen/list_item_padding</item>
+        <item name="android:paddingEnd">@dimen/list_item_padding</item>
+    </style>
+
+    <style name="PackageSelectorDialogItemStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">?android:selectableItemBackground</item>
+        <item name="android:clipChildren">false</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/list_item_padding</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingEnd">@dimen/list_item_padding</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <style name="FullScrrenDialogButtonBarStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">bottom</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:alpha">0.98</item>
+        <item name="android:background">@drawable/button_bar_background</item>
+        <item name="android:clickable">true</item>
+        <item name="android:clipChildren">false</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:elevation">8dp</item>
+        <item name="android:focusable">true</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">@dimen/list_item_padding</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingEnd">@dimen/list_item_padding</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+</resources>

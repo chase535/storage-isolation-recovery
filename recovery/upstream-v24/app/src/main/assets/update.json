@@ -1,0 +1,84 @@
+{
+  "modules": [
+    {
+      "version_code": 55,
+      "version_name": "v23.5",
+      "min_server_version": 274
+    },
+    {
+      "version_code": 54,
+      "version_name": "v23.4",
+      "min_server_version": 274
+    },
+    {
+      "version_code": 53,
+      "version_name": "v23.3",
+      "min_server_version": 274
+    },
+    {
+      "version_code": 52,
+      "version_name": "v23.2",
+      "min_server_version": 274
+    },
+    {
+      "version_code": 51,
+      "version_name": "v23.1",
+      "min_server_version": 274
+    },
+    {
+      "version_code": 50,
+      "version_name": "v23.0",
+      "min_server_version": 274
+    },
+    {
+      "version_code": 49,
+      "version_name": "v23.0-beta02",
+      "min_server_version": 274
+    },
+    {
+      "version_code": 48,
+      "version_name": "v23.0-beta01",
+      "min_server_version": 267
+    },
+    {
+      "version_code": 45,
+      "version_name": "v22.8",
+      "min_server_version": 248
+    },
+    {
+      "version_code": 44,
+      "version_name": "v22.7",
+      "min_server_version": 248
+    },
+    {
+      "version_code": 43,
+      "version_name": "v22.6",
+      "min_server_version": 248
+    },
+    {
+      "version_code": 42,
+      "version_name": "v22.5",
+      "min_server_version": 248
+    },
+    {
+      "version_code": 41,
+      "version_name": "v22.4",
+      "min_server_version": 248
+    },
+    {
+      "version_code": 40,
+      "version_name": "v22.3",
+      "min_server_version": 248
+    },
+    {
+      "version_code": 39,
+      "version_name": "v22.2",
+      "min_server_version": 248
+    },
+    {
+      "version_code": 38,
+      "version_name": "v22.1",
+      "min_server_version": 248
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:foreground="?android:selectableItemBackground"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/logcat_level"
+        android:layout_width="24dp"
+        android:layout_height="match_parent"
+        android:background="@android:color/black"
+        android:backgroundTintMode="src_in"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:textColor="?android:textColorPrimaryInverse"
+        tools:backgroundTint="?colorControlNormal"
+        tools:text="D" />
+
+    <LinearLayout
+        android:id="@android:id/content"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/logcat_tag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:textAppearance="?textAppearanceSubtitle2"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            tools:text="StorageRedirect" />
+
+        <TextView
+            android:id="@+id/logcat_msg"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.0"
+            android:textAppearance="?textAppearanceBody2"
+            android:textSize="12sp"
+            tools:text="msg" />
+
+        <TextView
+            android:id="@+id/logcat_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.0"
+            android:textAppearance="?textAppearanceBody2"
+            android:textColor="?android:textColorTertiary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            tools:text="2018-01-01 12:00:00 1000 1000" />
+
+    </LinearLayout>
+
+</LinearLayout>

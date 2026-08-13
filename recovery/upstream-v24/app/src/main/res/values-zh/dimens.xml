@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="dialog_message">15sp</dimen>
+    <dimen name="dialog_line_space_extra">4sp</dimen>
+
+</resources>

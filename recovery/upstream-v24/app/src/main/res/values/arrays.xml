@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string-array name="language" translatable="false">
+        <item>@string/follow_system</item>
+        <item>en</item>
+        <item>zh-Hans</item>
+        <item>zh-Hant</item>
+    </string-array>
+
+    <string-array name="language_value" translatable="false">
+        <item>SYSTEM</item>
+        <item>en-US</item>
+        <item>zh-CN</item>
+        <item>zh-TW</item>
+    </string-array>
+
+    <string-array name="theme_light" translatable="false">
+        <item>White + Dark blue</item>
+        <item>White + Teal</item>
+        <item>White + Pixel blue</item>
+        <item>Amber + Indigo</item>
+        <item>Light blue</item>
+        <item>Dark blue</item>
+        <item>Pink</item>
+    </string-array>
+    <string-array name="theme_light_value" translatable="false">
+        <item>dark_blue</item>
+        <item>teal</item>
+        <item>pixel</item>
+        <item>amber</item>
+        <item>light_blue</item>
+        <item>dark_blue_no_white</item>
+        <item>pink</item>
+    </string-array>
+
+    <string-array name="accent_color" translatable="false" tools:ignore="UnusedResources">
+        <item>Teal</item>
+        <item>Pink</item>
+        <item>Deep Purple</item>
+        <item>Cyan</item>
+        <item>Green</item>
+        <item>Orange</item>
+        <item>Brown</item>
+        <item>Blue Grey</item>
+        <item>Pixel Blue</item>
+        <item>@string/theme_default</item>
+    </string-array>
+    <string-array name="accent_color_value" translatable="false" tools:ignore="UnusedResources">
+        <item>teal</item>
+        <item>pink</item>
+        <item>deep_purple</item>
+        <item>cyan</item>
+        <item>green</item>
+        <item>orange</item>
+        <item>brown</item>
+        <item>blue_grey</item>
+        <item>pixel_blue</item>
+        <item>DEFAULT</item>
+    </string-array>
+
+    <string-array name="logcat_type_choices">
+        <item>@string/action_log_type_whole_device</item>
+        <item>@string/action_log_type_server_logs</item>
+        <item>@string/action_log_type_file_observer</item>
+        <item>@string/action_log_type_se</item>
+    </string-array>
+
+    <string-array name="observer_mask_templates">
+        <item>@string/observer_mask_include_suffix_template</item>
+        <item>@string/observer_mask_exclude_suffix_template</item>
+        <item>@string/observer_mask_include_media_template</item>
+    </string-array>
+
+</resources>

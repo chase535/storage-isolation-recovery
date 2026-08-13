@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/text1"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:focusable="true"
+    android:lineSpacingExtra="2sp"
+    android:longClickable="true"
+    android:paddingStart="@dimen/list_item_padding"
+    android:paddingTop="8dp"
+    android:paddingEnd="@dimen/list_item_padding"
+    android:paddingBottom="8dp"
+    android:textColor="?android:textColorSecondary"
+    android:textIsSelectable="true"
+    android:textSize="14sp" />
