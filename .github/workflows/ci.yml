@@ -14,9 +14,6 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  ANDROID_ALL_JAR: ${{ runner.temp }}/android-all-13-robolectric-9030017.jar
-
 jobs:
   verify-and-build:
     name: Verify recovery and build ZIP
@@ -68,11 +65,13 @@ jobs:
         id: android-cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ${{ env.ANDROID_ALL_JAR }}
+          path: ${{ runner.temp }}/android-all-13-robolectric-9030017.jar
           key: android-all-13-robolectric-9030017-6e67dca8
 
       - name: Download fixed Android framework jar
         if: steps.android-cache.outputs.cache-hit != 'true'
+        env:
+          ANDROID_ALL_JAR: ${{ runner.temp }}/android-all-13-robolectric-9030017.jar
         run: |
           curl --fail --location --retry 3 --retry-all-errors \
             --connect-timeout 15 --max-time 600 \
@@ -80,6 +79,8 @@ jobs:
             https://repo.maven.apache.org/maven2/org/robolectric/android-all/13-robolectric-9030017/android-all-13-robolectric-9030017.jar
 
       - name: Verify Android framework jar
+        env:
+          ANDROID_ALL_JAR: ${{ runner.temp }}/android-all-13-robolectric-9030017.jar
         run: |
           echo '6e67dca81d30295e31ee6a28cfb601b6b66aaeaee51a92386ed099a64cea5996  '"$ANDROID_ALL_JAR" | sha256sum -c -
 
@@ -93,6 +94,8 @@ jobs:
         run: ./tools/fetch-smali.sh
 
       - name: Run host and provenance suite
+        env:
+          ANDROID_ALL_JAR: ${{ runner.temp }}/android-all-13-robolectric-9030017.jar
         run: ./tests/run.sh
 
       - name: Build deterministic module ZIP
