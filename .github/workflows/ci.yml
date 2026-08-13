@@ -103,8 +103,11 @@ jobs:
           ./tools/repack-release.sh \
             storage-isolation-zygisk-v29.0.1-release.zip \
             out/storage-isolation-zygisk-v29.0.1-recovered.zip
-          sha256sum out/storage-isolation-zygisk-v29.0.1-recovered.zip \
-            > out/storage-isolation-zygisk-v29.0.1-recovered.zip.sha256
+          (
+            cd out
+            sha256sum storage-isolation-zygisk-v29.0.1-recovered.zip \
+              > storage-isolation-zygisk-v29.0.1-recovered.zip.sha256
+          )
 
       - name: Upload recovered module
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
