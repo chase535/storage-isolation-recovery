@@ -20,19 +20,65 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
     )
 endif()
 
-add_library(storage_isolation_android_contract OBJECT
-    src/main/cpp/android/companion_entry.cpp
-    src/main/cpp/android/zygisk_module_skeleton.cpp
-)
-target_link_libraries(storage_isolation_android_contract
-    PRIVATE storage_isolation_native_core
-)
-target_compile_features(storage_isolation_android_contract PRIVATE cxx_std_20)
-
-if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
-    target_compile_options(storage_isolation_android_contract PRIVATE
-        -Wall -Wextra -Wpedantic -Werror
+if(ANDROID)
+    add_library(storage-isolation SHARED
+        src/main/cpp/android/android_runtime.cpp
+        src/main/cpp/android/binder_hook.cpp
+        src/main/cpp/android/bridge_client.cpp
+        src/main/cpp/android/companion_entry.cpp
+        src/main/cpp/android/process_hooks.cpp
+        src/main/cpp/android/zygisk_module.cpp
     )
+    target_include_directories(storage-isolation PRIVATE
+        src/main/cpp/android
+        vendor/zygisk
+    )
+    target_link_libraries(storage-isolation PRIVATE
+        storage_isolation_native_core
+        android
+        log
+        dl
+    )
+    target_compile_features(storage-isolation PRIVATE cxx_std_20)
+    target_compile_options(storage-isolation PRIVATE
+        -Wall -Wextra -Werror=format -fvisibility=hidden
+        -fvisibility-inlines-hidden -ffunction-sections -fdata-sections
+    )
+    target_link_options(storage-isolation PRIVATE
+        -Wl,--gc-sections -Wl,--hash-style=both
+    )
+    set_target_properties(storage-isolation PROPERTIES
+        OUTPUT_NAME "storage-isolation"
+        LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
+    )
+
+    add_executable(starter src/main/cpp/android/starter_main.cpp)
+    target_include_directories(starter PRIVATE src/main/cpp/android)
+    target_link_libraries(starter PRIVATE storage_isolation_native_core log)
+    target_compile_features(starter PRIVATE cxx_std_20)
+    target_compile_definitions(starter PRIVATE
+        STORAGE_ISOLATION_BUILD_STARTER=1
+    )
+    target_compile_options(starter PRIVATE
+        -Wall -Wextra -Werror=format -ffunction-sections -fdata-sections
+    )
+    target_link_options(starter PRIVATE -Wl,--gc-sections)
+    set_target_properties(starter PROPERTIES
+        OUTPUT_NAME "libstarter.so"
+        SUFFIX ""
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
+    )
+
+    if(CMAKE_BUILD_TYPE STREQUAL "Release" AND CMAKE_STRIP)
+        add_custom_command(TARGET storage-isolation POST_BUILD
+            COMMAND "${CMAKE_STRIP}" --strip-unneeded
+                    "$<TARGET_FILE:storage-isolation>"
+        )
+        add_custom_command(TARGET starter POST_BUILD
+            COMMAND "${CMAKE_STRIP}" --strip-unneeded
+                    "$<TARGET_FILE:starter>"
+        )
+    endif()
 endif()
 
 include(CTest)

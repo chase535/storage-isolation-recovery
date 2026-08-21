@@ -1,15 +1,334 @@
+import java.io.File
+import java.nio.charset.StandardCharsets
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
+import java.util.Properties
 import java.util.zip.ZipFile
 import org.gradle.api.tasks.Sync
+import org.gradle.api.tasks.bundling.Jar
 import org.gradle.api.tasks.bundling.Zip
 
 plugins {
     base
 }
 
+val androidBuildToolsVersion = providers.gradleProperty("androidBuildToolsVersion")
+    .get()
+val androidBuildToolsD8Sha256 = providers.gradleProperty("androidBuildToolsD8Sha256")
+    .get()
+val androidCmakeVersion = providers.gradleProperty("androidCmakeVersion")
+    .get()
+val androidNdkVersion = providers.gradleProperty("androidNdkVersion")
+    .get()
+val androidCompileSdk = providers.gradleProperty("androidCompileSdk")
+    .get()
+val androidPlatformRevision = providers.gradleProperty("androidPlatformRevision")
+    .get()
+val androidPlatformJarSha256 = providers.gradleProperty("androidPlatformJarSha256")
+    .get()
+val androidMinSdk = providers.gradleProperty("androidMinSdk")
+    .get()
+val androidApiVersion = providers.gradleProperty("androidApiVersion")
+    .get()
+
+val androidApiLibrary = configurations.detachedConfiguration(
+    dependencies.create("org.robolectric:android-all:$androidApiVersion"),
+).apply {
+    isTransitive = false
+}
+
+val localProperties = Properties().apply {
+    val source = rootProject.file("local.properties")
+    if (source.isFile) {
+        source.inputStream().use(::load)
+    }
+}
+
+val androidSdkRoot = providers.provider {
+    val configured = sequenceOf(
+        System.getenv("ANDROID_SDK_ROOT"),
+        System.getenv("ANDROID_HOME"),
+        localProperties.getProperty("sdk.dir"),
+    ).firstOrNull { !it.isNullOrBlank() }
+    checkNotNull(configured) {
+        "Android SDK not found. Set ANDROID_SDK_ROOT or sdk.dir in local.properties."
+    }
+    rootProject.file(configured)
+}
+
+val windows = System.getProperty("os.name").startsWith("Windows", ignoreCase = true)
+val executableSuffix = if (windows) ".exe" else ""
+val scriptSuffix = if (windows) ".bat" else ""
+
+val d8Executable = androidSdkRoot.map {
+    it.resolve("build-tools/$androidBuildToolsVersion/d8$scriptSuffix")
+}
+val d8Jar = androidSdkRoot.map {
+    it.resolve("build-tools/$androidBuildToolsVersion/lib/d8.jar")
+}
+val androidPlatformJar = androidSdkRoot.map {
+    it.resolve("platforms/android-$androidCompileSdk/android.jar")
+}
+val cmakeExecutable = androidSdkRoot.map {
+    it.resolve("cmake/$androidCmakeVersion/bin/cmake$executableSuffix")
+}
+val ninjaExecutable = androidSdkRoot.map {
+    it.resolve("cmake/$androidCmakeVersion/bin/ninja$executableSuffix")
+}
+val ndkDirectory = androidSdkRoot.map { it.resolve("ndk/$androidNdkVersion") }
+val ndkToolchain = ndkDirectory.map { it.resolve("build/cmake/android.toolchain.cmake") }
+
+fun revisionOf(sourceProperties: File): String {
+    check(sourceProperties.isFile) { "missing Android SDK metadata: $sourceProperties" }
+    return sourceProperties.useLines { lines ->
+        lines.map(String::trim)
+            .firstOrNull { it.startsWith("Pkg.Revision") }
+            ?.substringAfter('=')
+            ?.trim()
+    } ?: error("Pkg.Revision missing from $sourceProperties")
+}
+
+val verifyAndroidToolchain = tasks.register("verifyAndroidToolchain") {
+    group = LifecycleBasePlugin.VERIFICATION_GROUP
+    description = "Verify the pinned Android SDK, CMake, and NDK toolchain."
+    inputs.properties(
+        mapOf(
+            "buildTools" to androidBuildToolsVersion,
+            "d8Sha256" to androidBuildToolsD8Sha256,
+            "cmake" to androidCmakeVersion,
+            "ndk" to androidNdkVersion,
+            "compileSdk" to androidCompileSdk,
+            "platformRevision" to androidPlatformRevision,
+            "platformJarSha256" to androidPlatformJarSha256,
+            "minSdk" to androidMinSdk,
+            "androidApi" to androidApiVersion,
+        ),
+    )
+    doLast {
+        val sdk = androidSdkRoot.get()
+        check(d8Executable.get().isFile) { "missing D8: ${d8Executable.get()}" }
+        check(d8Jar.get().isFile) { "missing D8 library: ${d8Jar.get()}" }
+        check(androidPlatformJar.get().isFile) {
+            "missing Android $androidCompileSdk platform: ${androidPlatformJar.get()}"
+        }
+        check(cmakeExecutable.get().isFile) { "missing CMake: ${cmakeExecutable.get()}" }
+        check(ninjaExecutable.get().isFile) { "missing Ninja: ${ninjaExecutable.get()}" }
+        check(ndkToolchain.get().isFile) { "missing NDK toolchain: ${ndkToolchain.get()}" }
+        check(revisionOf(sdk.resolve("build-tools/$androidBuildToolsVersion/source.properties")) ==
+            androidBuildToolsVersion) { "Android Build Tools revision mismatch" }
+        check(sha256(d8Jar.get().readBytes()) == androidBuildToolsD8Sha256) {
+            "Android D8 library checksum mismatch"
+        }
+        val platformMetadata = sdk.resolve("platforms/android-$androidCompileSdk/source.properties")
+        check(revisionOf(platformMetadata) == androidPlatformRevision) {
+            "Android SDK Platform revision mismatch"
+        }
+        check(sha256(androidPlatformJar.get().readBytes()) == androidPlatformJarSha256) {
+            "Android SDK Platform JAR checksum mismatch"
+        }
+        check(revisionOf(sdk.resolve("cmake/$androidCmakeVersion/source.properties")) ==
+            androidCmakeVersion) { "Android CMake revision mismatch" }
+        check(revisionOf(ndkDirectory.get().resolve("source.properties")) == androidNdkVersion) {
+            "Android NDK revision mismatch"
+        }
+    }
+}
+
+val injectJar = project(":inject").tasks.named<Jar>("jar").flatMap { it.archiveFile }
+val coreJar = project(":core").tasks.named<Jar>("jar").flatMap { it.archiveFile }
+val dexOutputDirectory = layout.buildDirectory.dir("generated/dex")
+val d8OutputDirectory = dexOutputDirectory.map { it.dir("d8") }
+val generatedDex = dexOutputDirectory.map { it.file("main.dex") }
+
+val buildDex = tasks.register<Exec>("buildDex") {
+    group = LifecycleBasePlugin.BUILD_GROUP
+    description = "Compile the complete Java injection runtime into main.dex with D8."
+    dependsOn(verifyAndroidToolchain, ":inject:jar", ":core:jar")
+    inputs.files(injectJar, coreJar, androidPlatformJar, androidApiLibrary)
+    inputs.property("buildToolsVersion", androidBuildToolsVersion)
+    inputs.property("androidApiVersion", androidApiVersion)
+    inputs.property("minSdk", androidMinSdk)
+    outputs.file(generatedDex)
+    doFirst {
+        delete(dexOutputDirectory)
+        d8OutputDirectory.get().asFile.mkdirs()
+        commandLine(
+            d8Executable.get(),
+            "--release",
+            "--min-api", androidMinSdk,
+            "--lib", androidPlatformJar.get(),
+            "--lib", androidApiLibrary.singleFile,
+            "--output", d8OutputDirectory.get().asFile,
+            injectJar.get().asFile,
+            coreJar.get().asFile,
+        )
+    }
+    doLast {
+        val dexFiles = d8OutputDirectory.get().asFile.listFiles { file ->
+            file.isFile && Regex("classes(\\d*)?\\.dex").matches(file.name)
+        }?.sortedBy(File::getName).orEmpty()
+        check(dexFiles.size == 1) {
+            "the injection runtime must fit in one DEX; D8 produced ${dexFiles.map(File::getName)}"
+        }
+        Files.move(
+            dexFiles.single().toPath(),
+            generatedDex.get().asFile.toPath(),
+            StandardCopyOption.REPLACE_EXISTING,
+        )
+        delete(d8OutputDirectory)
+    }
+}
+
+data class AndroidAbi(
+    val name: String,
+    val taskSuffix: String,
+    val elfClass: Int,
+    val elfMachine: Int,
+)
+
+val androidAbis = listOf(
+    AndroidAbi("armeabi-v7a", "Arm", 1, 40),
+    AndroidAbi("arm64-v8a", "Arm64", 2, 183),
+    AndroidAbi("x86", "X86", 1, 3),
+    AndroidAbi("x86_64", "X8664", 2, 62),
+)
+val androidNativeRoot = layout.buildDirectory.dir("generated/native")
+val nativeSourceDirectory = rootProject.layout.projectDirectory.dir("native")
+val nativeBuildTasks = mutableMapOf<String, TaskProvider<Exec>>()
+
+androidAbis.forEach { abi ->
+    val outputDirectory = androidNativeRoot.map { it.dir(abi.name) }
+    val configure = tasks.register<Exec>("configureAndroidNative${abi.taskSuffix}") {
+        group = LifecycleBasePlugin.BUILD_GROUP
+        description = "Configure Android native sources for ${abi.name}."
+        dependsOn(verifyAndroidToolchain)
+        inputs.dir(nativeSourceDirectory)
+        inputs.properties(
+            mapOf(
+                "abi" to abi.name,
+                "cmake" to androidCmakeVersion,
+                "ndk" to androidNdkVersion,
+                "minSdk" to androidMinSdk,
+            ),
+        )
+        outputs.file(outputDirectory.map { it.file("CMakeCache.txt") })
+        doFirst {
+            outputDirectory.get().asFile.mkdirs()
+            commandLine(
+                cmakeExecutable.get(),
+                "-S", nativeSourceDirectory.asFile,
+                "-B", outputDirectory.get().asFile,
+                "-GNinja",
+                "-DCMAKE_MAKE_PROGRAM=${ninjaExecutable.get()}",
+                "-DCMAKE_TOOLCHAIN_FILE=${ndkToolchain.get()}",
+                "-DCMAKE_BUILD_TYPE=Release",
+                "-DANDROID_ABI=${abi.name}",
+                "-DANDROID_PLATFORM=android-$androidMinSdk",
+                "-DANDROID_STL=c++_static",
+            )
+        }
+    }
+    val build = tasks.register<Exec>("buildAndroidNative${abi.taskSuffix}") {
+        group = LifecycleBasePlugin.BUILD_GROUP
+        description = "Build Android native payloads for ${abi.name}."
+        dependsOn(configure)
+        inputs.dir(nativeSourceDirectory)
+        inputs.file(outputDirectory.map { it.file("CMakeCache.txt") })
+        outputs.files(
+            outputDirectory.map { it.file("libstarter.so") },
+            outputDirectory.map { it.file("libstorage-isolation.so") },
+        )
+        doFirst {
+            commandLine(
+                cmakeExecutable.get(),
+                "--build", outputDirectory.get().asFile,
+                "--target", "starter", "storage-isolation",
+                "--parallel", "2",
+            )
+        }
+    }
+    nativeBuildTasks[abi.name] = build
+}
+
 fun sha256(bytes: ByteArray): String = MessageDigest.getInstance("SHA-256")
     .digest(bytes)
     .joinToString("") { "%02x".format(it) }
+
+fun littleEndianUInt16(bytes: ByteArray, offset: Int): Int =
+    (bytes[offset].toInt() and 0xff) or ((bytes[offset + 1].toInt() and 0xff) shl 8)
+
+fun hasNonZeroElfEntry(bytes: ByteArray): Boolean {
+    val width = if (bytes[4].toInt() == 1) 4 else 8
+    return bytes.copyOfRange(24, 24 + width).any { it.toInt() != 0 }
+}
+
+val verifyGeneratedPayloads = tasks.register("verifyGeneratedPayloads") {
+    group = LifecycleBasePlugin.VERIFICATION_GROUP
+    description = "Verify that DEX and all ELF payloads were built from source."
+    dependsOn(buildDex, nativeBuildTasks.values)
+    inputs.file(generatedDex)
+    androidAbis.forEach { abi ->
+        val output = androidNativeRoot.map { it.dir(abi.name) }
+        inputs.files(
+            output.map { it.file("libstarter.so") },
+            output.map { it.file("libstorage-isolation.so") },
+        )
+    }
+    doLast {
+        check(!layout.projectDirectory.dir("src/main/prebuilt").asFile.exists()) {
+            "checked-in prebuilt payloads are forbidden; build DEX and ELF files from source"
+        }
+        val dex = generatedDex.get().asFile.readBytes()
+        check(dex.size > 112 && dex.copyOfRange(0, 4).contentEquals("dex\n".toByteArray())) {
+            "D8 did not produce a valid main.dex"
+        }
+        val dexStrings = String(dex, StandardCharsets.ISO_8859_1)
+        listOf(
+            "Lrikka/storageisolation/SystemProcess;",
+            "Lrikka/storageisolation/MediaProviderProcess;",
+            "Lrikka/storageisolation/DownloadProviderProcess;",
+            "Lrikka/storageisolation/ManagerApplicationProcess;",
+        ).forEach { descriptor ->
+            check(descriptor in dexStrings) { "missing Java entry point in main.dex: $descriptor" }
+        }
+
+        androidAbis.forEach { abi ->
+            val directory = androidNativeRoot.get().dir(abi.name).asFile
+            listOf("libstarter.so", "libstorage-isolation.so").forEach { name ->
+                val file = directory.resolve(name)
+                check(file.isFile && file.length() > 0) { "missing ${abi.name}/$name" }
+                val elf = file.readBytes()
+                check(elf.size > 64 && elf[0] == 0x7f.toByte() &&
+                    elf.copyOfRange(1, 4).contentEquals("ELF".toByteArray())) {
+                    "invalid ELF payload: ${abi.name}/$name"
+                }
+                check(elf[4].toInt() == abi.elfClass) {
+                    "wrong ELF class for ${abi.name}/$name"
+                }
+                check(elf[5].toInt() == 1 && littleEndianUInt16(elf, 16) == 3 &&
+                    littleEndianUInt16(elf, 18) == abi.elfMachine) {
+                    "wrong ELF target for ${abi.name}/$name"
+                }
+                val elfStrings = String(elf, StandardCharsets.ISO_8859_1)
+                check("libc++_shared.so" !in elfStrings) {
+                    "${abi.name}/$name unexpectedly requires libc++_shared.so"
+                }
+                if (name == "libstarter.so") {
+                    check(hasNonZeroElfEntry(elf)) {
+                        "${abi.name}/libstarter.so is not an executable PIE"
+                    }
+                } else {
+                    listOf("zygisk_module_entry", "zygisk_companion_entry").forEach { symbol ->
+                        check(symbol in elfStrings) {
+                            "${abi.name}/$name does not export $symbol"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 
 val payloads = listOf(
     "META-INF/com/google/android/update-binary",
@@ -31,44 +350,36 @@ val payloads = listOf(
     "verify.sh",
 )
 
-val prebuiltHashes = mapOf(
-    "main.dex" to "a407674bba778267bac3d50bbdf528fa72fc219f46ef0463ad91bc58a56e82b9",
-    "lib/arm64-v8a/libstarter.so" to "f15121a8c948131d64292133b3b3a2244c3cf0816291fed3a5939144437bb11d",
-    "lib/arm64-v8a/libstorage-isolation.so" to "5b904241f9a4e226e0ec53b40599945845c9db5044672ad9c56d7c6301239fee",
-    "lib/armeabi-v7a/libstarter.so" to "605078b7c04d909d48c269c9f04e02450c84a9c53dd2ad1119d9e4993688de46",
-    "lib/armeabi-v7a/libstorage-isolation.so" to "3dc3a70cc2cfdf2dd5170d448db509c670ac64664a23f9f06ce89230b2a1e291",
-    "lib/x86/libstarter.so" to "e3b6ddf8bb4cf4bc7b53078179e85a1e70c5dd6ca5861c513d4c1503c60cb6e9",
-    "lib/x86/libstorage-isolation.so" to "0a94c81ba1a20ba4eeddc344c517f2e3eaffd0cb952cb4bcf957772b32870dc0",
-    "lib/x86_64/libstarter.so" to "38fa78c25a5f953754feddafd56d1b4dc9959b1ad3045c6951a5680eea80354e",
-    "lib/x86_64/libstorage-isolation.so" to "32b8c6c23c8d634e8325373fd75401fb4627ccc5b0defa4381f93f35d902b30c",
-)
-
-val verifyPrebuilts = tasks.register("verifyPrebuilts") {
-    group = LifecycleBasePlugin.VERIFICATION_GROUP
-    description = "Verify every prebuilt DEX and native payload before packaging."
-    inputs.files(prebuiltHashes.keys.map { layout.projectDirectory.file("src/main/prebuilt/$it") })
-    doLast {
-        prebuiltHashes.forEach { (path, expected) ->
-            val file = layout.projectDirectory.file("src/main/prebuilt/$path").asFile
-            check(file.isFile) { "missing prebuilt payload: $path" }
-            val actual = sha256(file.readBytes())
-            check(actual == expected) { "prebuilt payload hash mismatch: $path ($actual)" }
-        }
-    }
-}
-
 val generatedModuleDirectory = layout.buildDirectory.dir("generated/module")
 
 val prepareModule = tasks.register<Sync>("prepareModule") {
     group = LifecycleBasePlugin.BUILD_GROUP
-    description = "Stage the Magisk module and generate payload checksum sidecars."
-    dependsOn(verifyPrebuilts)
+    description = "Stage the source-built Magisk module and generate checksum sidecars."
+    dependsOn(verifyGeneratedPayloads)
     from(layout.projectDirectory.dir("src/main/template"))
-    from(layout.projectDirectory.dir("src/main/prebuilt"))
+    from(generatedDex)
+    androidAbis.forEach { abi ->
+        val nativeOutput = androidNativeRoot.map { it.dir(abi.name) }
+        from(nativeOutput.map { it.file("libstarter.so") }) {
+            into("lib/${abi.name}")
+        }
+        from(nativeOutput.map { it.file("libstorage-isolation.so") }) {
+            into("lib/${abi.name}")
+        }
+    }
     exclude("**/*.sha256sum")
     into(generatedModuleDirectory)
     doLast {
         val output = generatedModuleDirectory.get().asFile
+        val moduleProperties = Properties().apply {
+            output.resolve("module.prop").inputStream().use(::load)
+        }
+        check(moduleProperties.getProperty("id") == "zygisk-storage-isolation") {
+            "unexpected module id in module.prop"
+        }
+        check(moduleProperties.getProperty("version") == "v${rootProject.version}") {
+            "module.prop version does not match Gradle project version"
+        }
         payloads.forEach { path ->
             val payload = output.resolve(path)
             check(payload.isFile) { "missing module payload: $path" }
@@ -79,13 +390,14 @@ val prepareModule = tasks.register<Sync>("prepareModule") {
     }
 }
 
+val archiveName = "storage-isolation-zygisk-v${rootProject.version}.zip"
 val moduleZip = tasks.register<Zip>("moduleZip") {
     group = LifecycleBasePlugin.BUILD_GROUP
     description = "Build the deterministic Magisk module ZIP."
     dependsOn(prepareModule)
     from(generatedModuleDirectory)
     destinationDirectory = layout.buildDirectory.dir("distributions")
-    archiveFileName = "storage-isolation-zygisk-v29.0.1.zip"
+    archiveFileName = archiveName
     isPreserveFileTimestamps = false
     isReproducibleFileOrder = true
 }
@@ -101,8 +413,7 @@ val verifyModuleZip = tasks.register("verifyModuleZip") {
                 .filterNot { it.isDirectory }
                 .map { it.name }
                 .toSet()
-            val expectedFiles =
-                payloads.toSet() + payloads.map { "$it.sha256sum" }.toSet()
+            val expectedFiles = payloads.toSet() + payloads.map { "$it.sha256sum" }.toSet()
             check(files == expectedFiles) {
                 "unexpected module layout; missing=${expectedFiles - files}, extra=${files - expectedFiles}"
             }
@@ -117,13 +428,11 @@ val verifyModuleZip = tasks.register("verifyModuleZip") {
     }
 }
 
+val checksumFile = layout.buildDirectory.file("distributions/$archiveName.sha256")
 val moduleChecksum = tasks.register("moduleChecksum") {
     group = LifecycleBasePlugin.BUILD_GROUP
     description = "Write a portable SHA-256 file for the module ZIP."
     dependsOn(verifyModuleZip)
-    val checksumFile = moduleZip.flatMap { it.archiveFile }.map {
-        layout.buildDirectory.file("distributions/${it.asFile.name}.sha256").get()
-    }
     inputs.file(moduleZip.flatMap { it.archiveFile })
     outputs.file(checksumFile)
     doLast {
