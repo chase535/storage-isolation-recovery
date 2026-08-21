@@ -14,6 +14,18 @@ enum class CompanionCommand : std::int32_t {
     check_enabled_for_uid = 2,
 };
 
+// Private Binder transactions exposed by the v29 application-side core
+// service. Keep these values in the host-tested protocol layer: using the old
+// v24 check-process transaction (10002) makes every recovered feature switch
+// appear disabled even though the Zygisk module itself is loaded.
+enum class CoreTransaction : std::int32_t {
+    insert_file_monitor = 10001,
+    check_process = 10005,
+    insert_media_file_monitor = 10006,
+};
+
+inline constexpr std::int32_t kModuleVersionCode = 89;
+
 inline constexpr std::size_t kWireInt32Size = 4;
 
 // The release targets only little-endian Android ABIs and writes native int32

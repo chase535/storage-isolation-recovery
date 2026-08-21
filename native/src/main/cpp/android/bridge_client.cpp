@@ -3,6 +3,8 @@
 #include "android_runtime.hpp"
 #include "logging.hpp"
 
+#include "storage_isolation/protocol.hpp"
+
 #include <unistd.h>
 
 #include <mutex>
@@ -12,11 +14,15 @@ namespace {
 
 constexpr jint kBridgeTransaction = 0x5f5f5352;
 constexpr jint kGetBinderAction = 2;
-constexpr jint kCheckProcessTransaction = 10002;
-constexpr jint kInsertFileMonitorTransaction = 10001;
-constexpr jint kModuleVersion = 89;
-constexpr int kBinderLookupAttempts = 3;
+// The original v29 module gave the app-side core service up to roughly six
+// seconds to become ready during early boot. Returning after only a few
+// hundred milliseconds permanently disables hooks for that process lifetime.
+constexpr int kBinderLookupAttempts = 60;
 constexpr useconds_t kBinderRetryDelayUs = 100'000;
+
+constexpr jint transaction_code(CoreTransaction transaction) {
+    return static_cast<jint>(transaction);
+}
 
 struct Methods {
     std::mutex mutex;
@@ -198,10 +204,15 @@ jobject obtain_service(JNIEnv* env, int attempts) {
 }
 
 std::vector<std::string> request_process_options_once(
-    JNIEnv* env, const std::string& package, bool allow_retry) {
+    JNIEnv* env, const std::string& package, const std::string& process,
+    bool allow_retry) {
     std::vector<std::string> result;
     jobject service = obtain_service(env, kBinderLookupAttempts);
-    if (!service) return result;
+    if (!service) {
+        SI_LOGW("core service unavailable for package=%s process=%s",
+                package.c_str(), process.c_str());
+        return result;
+    }
 
     jobject data =
         env->CallStaticObjectMethod(methods.parcel, methods.obtain);
@@ -210,15 +221,18 @@ std::vector<std::string> request_process_options_once(
     jstring descriptor =
         env->NewStringUTF("moe.shizuku.redirectstorage.IService");
     jstring package_name = env->NewStringUTF(package.c_str());
+    jstring process_name = env->NewStringUTF(process.c_str());
     jobjectArray values = nullptr;
     bool dead = false;
-    if (data && reply && descriptor && package_name) {
+    if (data && reply && descriptor && package_name && process_name) {
         env->CallVoidMethod(data, methods.write_token, descriptor);
-        env->CallVoidMethod(data, methods.write_int, kModuleVersion);
+        env->CallVoidMethod(data, methods.write_int,
+                            static_cast<jint>(kModuleVersionCode));
         env->CallVoidMethod(data, methods.write_string, package_name);
+        env->CallVoidMethod(data, methods.write_string, process_name);
         const jboolean handled = env->CallBooleanMethod(
-            service, methods.transact, kCheckProcessTransaction, data, reply,
-            0);
+            service, methods.transact,
+            transaction_code(CoreTransaction::check_process), data, reply, 0);
         if (handled && !env->ExceptionCheck()) {
             env->CallVoidMethod(reply, methods.read_exception);
             if (!env->ExceptionCheck()) {
@@ -226,6 +240,8 @@ std::vector<std::string> request_process_options_once(
                     env->CallObjectMethod(reply,
                                           methods.create_string_array));
             }
+        } else if (!env->ExceptionCheck()) {
+            SI_LOGW("core service did not handle process-options transaction");
         }
         dead = clear_transaction_exception(env, "request process options");
     }
@@ -245,6 +261,7 @@ std::vector<std::string> request_process_options_once(
         }
         env->DeleteLocalRef(values);
     }
+    if (process_name) env->DeleteLocalRef(process_name);
     if (package_name) env->DeleteLocalRef(package_name);
     if (descriptor) env->DeleteLocalRef(descriptor);
     recycle(env, reply);
@@ -253,7 +270,7 @@ std::vector<std::string> request_process_options_once(
 
     if (dead && allow_retry) {
         invalidate_service(env);
-        return request_process_options_once(env, package, false);
+        return request_process_options_once(env, package, process, false);
     }
     return result;
 }
@@ -261,9 +278,9 @@ std::vector<std::string> request_process_options_once(
 }  // namespace
 
 std::vector<std::string> request_process_options(
-    JNIEnv* env, const std::string& package) {
+    JNIEnv* env, const std::string& package, const std::string& process) {
     if (!env || !initialize(env)) return {};
-    return request_process_options_once(env, package, true);
+    return request_process_options_once(env, package, process, true);
 }
 
 void report_file_access(JNIEnv* env, const std::string& package,
@@ -298,7 +315,9 @@ void report_file_access(JNIEnv* env, const std::string& package,
             env->CallVoidMethod(data, methods.write_int, flags);
         if (!env->ExceptionCheck()) {
             env->CallBooleanMethod(service, methods.transact,
-                                   kInsertFileMonitorTransaction, data,
+                                   transaction_code(
+                                       CoreTransaction::insert_file_monitor),
+                                   data,
                                    nullptr, 1);
         }
     }
@@ -309,6 +328,49 @@ void report_file_access(JNIEnv* env, const std::string& package,
     if (java_operation) env->DeleteLocalRef(java_operation);
     if (java_path) env->DeleteLocalRef(java_path);
     if (package_name) env->DeleteLocalRef(package_name);
+    if (descriptor) env->DeleteLocalRef(descriptor);
+    recycle(env, data);
+    env->DeleteLocalRef(service);
+    if (dead) invalidate_service(env);
+}
+
+void report_media_file_access(JNIEnv* env, jint uid, const char* operation,
+                              const char* path, jint flags) {
+    if (!env || !operation || !path || !initialize(env)) return;
+    jobject service = obtain_service(env, 1);
+    if (!service) return;
+    jobject data =
+        env->CallStaticObjectMethod(methods.parcel, methods.obtain);
+    jstring descriptor = !env->ExceptionCheck()
+        ? env->NewStringUTF("moe.shizuku.redirectstorage.IService")
+        : nullptr;
+    jstring java_path = !env->ExceptionCheck()
+        ? env->NewStringUTF(path)
+        : nullptr;
+    jstring java_operation = !env->ExceptionCheck()
+        ? env->NewStringUTF(operation)
+        : nullptr;
+    bool dead = false;
+    if (data && descriptor && java_path && java_operation) {
+        env->CallVoidMethod(data, methods.write_token, descriptor);
+        if (!env->ExceptionCheck())
+            env->CallVoidMethod(data, methods.write_int, uid);
+        if (!env->ExceptionCheck())
+            env->CallVoidMethod(data, methods.write_string, java_path);
+        if (!env->ExceptionCheck())
+            env->CallVoidMethod(data, methods.write_string, java_operation);
+        if (!env->ExceptionCheck())
+            env->CallVoidMethod(data, methods.write_int, flags);
+        if (!env->ExceptionCheck()) {
+            env->CallBooleanMethod(
+                service, methods.transact,
+                transaction_code(CoreTransaction::insert_media_file_monitor),
+                data, nullptr, 1);
+        }
+    }
+    dead = clear_transaction_exception(env, "report media file access");
+    if (java_operation) env->DeleteLocalRef(java_operation);
+    if (java_path) env->DeleteLocalRef(java_path);
     if (descriptor) env->DeleteLocalRef(descriptor);
     recycle(env, data);
     env->DeleteLocalRef(service);

@@ -18,6 +18,15 @@ namespace si = storage_isolation;
 namespace {
 
 void protocol_test() {
+    static_assert(static_cast<std::int32_t>(
+                      si::CoreTransaction::insert_file_monitor) == 10001);
+    static_assert(static_cast<std::int32_t>(
+                      si::CoreTransaction::check_process) == 10005);
+    static_assert(static_cast<std::int32_t>(
+                      si::CoreTransaction::insert_media_file_monitor) ==
+                  10006);
+    static_assert(si::kModuleVersionCode == 89);
+
     const auto get_dex = si::encode_wire_int32(1);
     assert(get_dex == (std::array<std::byte, 4>{
                           std::byte{1}, std::byte{0}, std::byte{0},

@@ -198,7 +198,8 @@ public:
         }
 
         auto option_strings =
-            bridge_client::request_process_options(env_, package_name_);
+            bridge_client::request_process_options(env_, package_name_,
+                                                   process_name_);
         std::vector<std::string_view> option_views;
         option_views.reserve(option_strings.size());
         for (const auto& option : option_strings) option_views.emplace_back(option);

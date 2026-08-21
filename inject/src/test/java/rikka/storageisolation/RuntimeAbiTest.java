@@ -52,6 +52,13 @@ final class RuntimeAbiTest {
         assertNotNull(r.class.getDeclaredMethod("insert", android.content.AttributionSource.class,
                 android.net.Uri.class, android.content.ContentValues.class,
                 android.os.Bundle.class));
+
+        assertNotNull(o.class.getDeclaredMethod("update", String.class,
+                android.net.Uri.class, android.content.ContentValues.class,
+                String.class, String[].class).getAnnotation(g1.class));
+        assertNotNull(q.class.getDeclaredMethod("update", String.class, String.class,
+                android.net.Uri.class, android.content.ContentValues.class,
+                android.os.Bundle.class).getAnnotation(g1.class));
     }
 
     @Test
