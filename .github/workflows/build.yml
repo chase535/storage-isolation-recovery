@@ -22,26 +22,25 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Set up JDK 26
-        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '26.0.2+10'
+          java-version: '26'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@9c971963bec38e04b3d30dcc455b5382be2fdbfb # v6.3.0
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Install host build dependencies
         env:
           DEBIAN_FRONTEND: noninteractive
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            cmake g++ make
+          sudo apt-get install -y --no-install-recommends cmake g++ make
 
       - name: Install pinned Android toolchain
         shell: bash
@@ -83,7 +82,7 @@ jobs:
           (cd "$(dirname "$archive")" && sha256sum -c "$(basename "$archive").sha256")
 
       - name: Upload module
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@v7
         with:
           name: storage-isolation-v29-${{ github.sha }}
           path: |
@@ -91,4 +90,3 @@ jobs:
             module/build/distributions/*.zip.sha256
           if-no-files-found: error
           compression-level: 0
-          retention-days: 14
