@@ -8,10 +8,8 @@ import android.os.IBinder;
 import android.os.Parcel;
 import android.os.RemoteException;
 import android.util.ArraySet;
-import android.util.Log;
 import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import rikka.parcelablelist.ParcelableListSlice;
@@ -29,10 +27,6 @@ public final class a1 {
         ParceledListSlice installedPackages = null;
         parcel.enforceInterface("android.app.IActivityManager");
         int i = parcel.readInt();
-        m0 m0Var = m0.b;
-        Object[] objArr = {Integer.valueOf(i), Integer.valueOf(Binder.getCallingUid()), Integer.valueOf(Binder.getCallingPid())};
-        m0Var.getClass();
-        m0.a("sr from am: action=%d, callingUid=%d, callingPid=%d", objArr);
         AtomicBoolean atomicBoolean = b;
         if (i == 2) {
             if (!atomicBoolean.get()) {
@@ -41,10 +35,6 @@ public final class a1 {
             }
             if (parcel2 != null) {
                 parcel2.writeNoException();
-                m0 m0Var2 = m0.b;
-                Object[] objArr2 = {c};
-                m0Var2.getClass();
-                m0.a("saved binder is %s", objArr2);
                 parcel2.writeStrongBinder(c);
             }
             return true;
@@ -57,8 +47,6 @@ public final class a1 {
             IBinder strongBinder = parcel.readStrongBinder();
             jClearCallingIdentity = Binder.clearCallingIdentity();
             try {
-                m0.b.getClass();
-                m0.a("sendBinder: %s", strongBinder);
                 if (strongBinder != null) {
                     c = strongBinder;
                     try {
@@ -67,7 +55,6 @@ public final class a1 {
                             public final void binderDied() {
                                 a1.c = null;
                                 a1.b.set(false);
-                                Log.i(m0.b.a, "service is dead");
                             }
                         }, 0);
                     } catch (RemoteException unused) {
@@ -83,10 +70,6 @@ public final class a1 {
         }
         if (i == 3) {
             atomicBoolean.set(true);
-            m0 m0Var3 = m0.b;
-            Object[] objArr3 = {Boolean.toString(atomicBoolean.get())};
-            m0Var3.getClass();
-            Log.i(m0Var3.a, String.format(Locale.ENGLISH, "notify started, %s", objArr3));
             if (parcel2 != null) {
                 parcel2.writeNoException();
             }
@@ -99,16 +82,8 @@ public final class a1 {
             if (i2 > 0) {
                 if (z) {
                     set.add(Integer.valueOf(i2));
-                    m0 m0Var4 = m0.b;
-                    Object[] objArr4 = {Integer.valueOf(i2)};
-                    m0Var4.getClass();
-                    m0.a("add isolated uid %d", objArr4);
                 } else {
                     set.remove(Integer.valueOf(i2));
-                    m0 m0Var5 = m0.b;
-                    Object[] objArr5 = {Integer.valueOf(i2)};
-                    m0Var5.getClass();
-                    m0.a("remove isolated uid %d", objArr5);
                 }
             }
             if (parcel2 != null) {
@@ -121,10 +96,6 @@ public final class a1 {
             if (iArrCreateIntArray != null) {
                 for (int i3 : iArrCreateIntArray) {
                     set.add(Integer.valueOf(i3));
-                    m0 m0Var6 = m0.b;
-                    Object[] objArr6 = {Integer.valueOf(i3)};
-                    m0Var6.getClass();
-                    m0.a("add isolated uid %d", objArr6);
                 }
             }
             if (parcel2 != null) {
@@ -160,10 +131,6 @@ public final class a1 {
             } finally {
                 Binder.restoreCallingIdentity(jClearCallingIdentity);
             }
-            m0 m0Var7 = m0.b;
-            Object[] objArr7 = {Integer.valueOf(i4)};
-            m0Var7.getClass();
-            Log.i(m0Var7.a, String.format(Locale.ENGLISH, "getInstalledPackages returns list with size %d", objArr7));
             if (parcel2 != null) {
                 parcel2.writeNoException();
                 new ParcelableListSlice(listEmptyList2).writeToParcel(parcel2, 0);
@@ -191,10 +158,6 @@ public final class a1 {
         } finally {
             Binder.restoreCallingIdentity(jClearCallingIdentity);
         }
-        m0 m0Var8 = m0.b;
-        Object[] objArr8 = {Integer.valueOf(i5)};
-        m0Var8.getClass();
-        Log.i(m0Var8.a, String.format(Locale.ENGLISH, "getInstalledApplications returns list with size %d", objArr8));
         if (parcel2 != null) {
             parcel2.writeNoException();
             new ParcelableListSlice(listEmptyList).writeToParcel(parcel2, 0);

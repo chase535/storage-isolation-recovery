@@ -36,7 +36,6 @@ public final class d1 {
         public void run() {
             IBinder bridge = requestBridgeBinder();
             if (bridge == null) {
-                Log.v(m0.b.a, "Storage Isolation not started, wait 1s");
                 scheduleRetry();
                 return;
             }

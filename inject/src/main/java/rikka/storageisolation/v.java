@@ -11,8 +11,6 @@ import android.util.Log;
 import android.util.Pair;
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
 import java.util.Objects;
 import rikka.storageisolation.d1;
 
@@ -70,8 +68,6 @@ public final class v implements h {
                             }
                             string = sb2.toString();
                         }
-                        m0.b.getClass();
-                        m0.a("query: %s -> %s", string2, string);
                         return string;
                     }
                 }
@@ -172,10 +168,6 @@ public final class v implements h {
         if (r0.a == callingUid) {
             return;
         }
-        m0 m0Var = m0.b;
-        Objects.toString(iVar.b);
-        Arrays.toString(contentValuesArr);
-        m0Var.getClass();
         String str = iVar.a;
         if (str == null) {
             m0.b.b("insert: callingPkg is null");
@@ -203,11 +195,7 @@ public final class v implements h {
         if (r0.a == callingUid) {
             return;
         }
-        m0 m0Var = m0.b;
-        Objects.toString(kVar.b);
         ContentValues contentValues = kVar.c;
-        Objects.toString(contentValues);
-        m0Var.getClass();
         String str = kVar.a;
         if (str == null) {
             m0.b.b("insert: callingPkg is null");
@@ -222,23 +210,12 @@ public final class v implements h {
         if (r0.a == callingUid) {
             return;
         }
-        String[] strArr = lVar.g;
         Uri uri = lVar.d;
         if ("/my_downloads".equals(uri.getPath())) {
             if (lVar.b == null) {
                 m0.b.b("query: callingPkg is null");
                 return;
             }
-            m0 m0Var = m0.b;
-            uri.toString();
-            String[] strArr2 = lVar.e;
-            if (strArr2 != null) {
-                Arrays.toString(strArr2);
-            }
-            if (strArr != null) {
-                Arrays.toString(strArr);
-            }
-            m0Var.getClass();
             int i = callingUid / 100000;
             ModulePackageConfig modulePackageConfigA = d1.a(callingUid);
             if (modulePackageConfigA == null) {

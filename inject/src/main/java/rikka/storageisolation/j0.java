@@ -5,9 +5,7 @@ import android.os.Bundle;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
-import android.util.Log;
 import java.util.List;
-import java.util.Locale;
 import rikka.parcelablelist.ParcelableListSlice;
 
 public abstract class j0 extends Binder implements IInterface {
@@ -44,17 +42,8 @@ public abstract class j0 extends Binder implements IInterface {
                             m0.b.b("bindApplication: list is null");
                         } else {
                             for (ModulePackageConfig t : list) {
-                                String str = t.a;
                                 d1.a.put(d1.b(t.b), t);
-                                m0 m0Var = m0.b;
-                                Object[] objArr = {t.toString()};
-                                m0Var.getClass();
-                                m0.a("bindApplication: received config %s", objArr);
                             }
-                            m0 m0Var2 = m0.b;
-                            Object[] objArr2 = {Integer.valueOf(list.size())};
-                            m0Var2.getClass();
-                            Log.v(m0Var2.a, String.format(Locale.ENGLISH, "bindApplication: received %d configs", objArr2));
                         }
                     }
                 }
@@ -83,13 +72,9 @@ public abstract class j0 extends Binder implements IInterface {
                                 m0.b.b("onConfigurationChanged: config is null");
                             } else {
                                 d1.a.put(strB, modulePackageConfig);
-                                m0.b.getClass();
-                                m0.a("onConfigurationChanged: update config for %s", strB);
                             }
                         } else {
                             d1.a.remove(strB);
-                            m0.b.getClass();
-                            m0.a("onConfigurationChanged: remove config %s", strB);
                         }
                     } else if ("a2".equals(string)) {
                         int i4 = bundle.getInt("a2", 0);
@@ -100,8 +85,6 @@ public abstract class j0 extends Binder implements IInterface {
                             m0.b.b("onConfigurationChanged: config is null");
                         } else {
                             modulePackageConfig2.d = i4 | ((~i5) & modulePackageConfig2.d);
-                            m0.b.getClass();
-                            m0.a("onConfigurationChanged: update flags for %s", strB2);
                         }
                     }
                 }

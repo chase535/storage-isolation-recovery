@@ -1,10 +1,8 @@
 package rikka.storageisolation;
 
 import android.os.IVold;
-import android.util.Log;
 import android.os.RemoteException;
 import java.util.HashSet;
-import java.util.Locale;
 
 public final class l1 extends IVold.Stub implements g0<IVold> {
     public static final HashSet b = h1.a(IVold.Stub.class, l1.class);
@@ -21,29 +19,7 @@ public final class l1 extends IVold.Stub implements g0<IVold> {
 
     @g1
     public final void remountUid(int i, int i2) throws RemoteException {
-        String str = (String) m1.c.get(Integer.valueOf(i2));
-        boolean z = true;
-        if (str == null) {
-            str = String.format(Locale.ENGLISH, "unknown (%d)", Integer.valueOf(i2));
-        }
-        m0 m0Var = m0.b;
-        Object[] objArr = {Integer.valueOf(i), str};
-        m0Var.getClass();
-        Locale locale = Locale.ENGLISH;
-        Log.v(m0Var.a, String.format(locale, "remountUid: uid=%d, remountMode=%s", objArr));
-        if (a1.a.contains(Integer.valueOf(i))) {
-            m0 m0Var2 = m0.b;
-            Object[] objArr2 = {Integer.valueOf(i)};
-            m0Var2.getClass();
-            Log.i(m0Var2.a, String.format(locale, "remountUid: isolation is enabled for uid %d, skip", objArr2));
-            z = false;
-        } else {
-            m0 m0Var3 = m0.b;
-            Object[] objArr3 = {Integer.valueOf(i)};
-            m0Var3.getClass();
-            Log.v(m0Var3.a, String.format(locale, "remountUid: isolation is not enabled for uid %d", objArr3));
-        }
-        if (z) {
+        if (!a1.a.contains(Integer.valueOf(i))) {
             this.a.remountUid(i, i2);
         }
     }

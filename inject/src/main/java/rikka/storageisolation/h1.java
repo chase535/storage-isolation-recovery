@@ -9,13 +9,11 @@ import android.os.IInterface;
 import android.os.Parcel;
 import android.os.ResultReceiver;
 import android.os.ShellCallback;
-import android.util.Log;
 import java.io.FileDescriptor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.Locale;
 import java.util.Objects;
 
 public final class h1 {
@@ -86,7 +84,7 @@ public final class h1 {
         try {
             return new h1((Class<?>) cls).b(cls2, cls.getName());
         } catch (Throwable th) {
-            th.printStackTrace();
+            m0.b.d(th, "resolve transaction codes for %s", cls.getName());
             return new HashSet();
         }
     }
@@ -94,7 +92,6 @@ public final class h1 {
     public final HashSet b(Class cls, String str) throws IllegalAccessException, NoSuchMethodException, SecurityException, IllegalArgumentException, InvocationTargetException {
         Method[] methodArr;
         boolean z;
-        char c;
         int i;
         Method[] methodArr2;
         h1 h1Var = this;
@@ -169,27 +166,17 @@ public final class h1 {
                             m0.b.d(e2.getCause(), "export %s", declaredMethod);
                         }
                         i = aVar.a;
-                        c = 0;
                     } else {
                         methodArr = declaredMethods;
-                        c = 0;
                         i = -1;
                     }
                 } catch (NoSuchMethodException e3) {
                     methodArr = declaredMethods;
-                    c = 0;
                     m0.b.d(e3, "export %s", name);
                     i = -1;
                 }
                 if (i != -1) {
                     hashSet.add(Integer.valueOf(i));
-                    m0 m0Var = m0.b;
-                    Object[] objArr = new Object[3];
-                    objArr[c] = str;
-                    objArr[1] = method.getName();
-                    objArr[2] = Integer.valueOf(i);
-                    m0Var.getClass();
-                    Log.v(m0Var.a, String.format(Locale.ENGLISH, "transact code for %s#%s is %d", objArr));
                     z = false;
                 } else {
                     z = false;

@@ -5,8 +5,8 @@ inputs. It has no checked-in DEX or ELF payload fallback.
 
 The build graph is:
 
-1. `:inject:jar` and `:core:jar` are converted by the pinned Android Build
-   Tools D8 into `main.dex`;
+1. `:inject:jar` and `:core:jar` are shrunk and optimized by the pinned Android
+   Build Tools R8 into a release `main.dex`, with dynamic ABI names preserved;
 2. the pinned Android NDK and CMake build `libstarter.so` and
    `libstorage-isolation.so` for `armeabi-v7a`, `arm64-v8a`, `x86`, and
    `x86_64`;
@@ -16,7 +16,7 @@ The build graph is:
 5. `verifyModuleZip` rejects missing, additional, corrupt, or wrong-architecture
    payloads.
 
-The exact tool versions live in the repository root `gradle.properties`. D8
+The exact tool versions live in the repository root `gradle.properties`. R8
 uses the pinned public SDK `android.jar` plus the version-locked and
 hash-verified `android-all` artifact as platform libraries, so both the Android
 bootclasspath and hidden interfaces are resolved without being packaged.

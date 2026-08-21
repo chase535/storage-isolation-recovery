@@ -12,16 +12,18 @@ The repository is a Gradle multi-project build with one adjacent CMake tree:
 - `module`: deterministic, source-only Magisk ZIP assembly.
 
 `platform-stubs` and the hash-verified Robolectric Android framework JAR are
-compile-only. They never enter `main.dex`. D8 uses the pinned public SDK
+compile-only. They never enter `main.dex`. R8 uses the pinned public SDK
 `android.jar` together with that framework JAR as libraries: the former supplies
 the Android Java bootclasspath and the latter resolves hidden framework
-interfaces. JAR-content checks reject leaked `android.*` stubs.
+interfaces. It performs release tree-shaking and optimization while minification
+stays disabled to preserve native, Parcelable, Binder-reflection, and ART-layout
+contracts. JAR-content checks reject leaked `android.*` stubs.
 
 ## Source build graph
 
 ```text
 :inject:jar + :core:jar
-            | D8
+            | R8 release shrink + optimize
             v
          main.dex -------------------------+
                                             |
@@ -32,7 +34,7 @@ native CMake -- NDK x four ABIs             v
 ```
 
 The Android tool versions are pinned in `gradle.properties`, including the SDK
-Platform revision and SHA-256 checks for the public API JAR and D8 engine;
+Platform revision and SHA-256 checks for the public API JAR and R8 engine;
 external Gradle artifacts and the wrapper distribution are also protected by
 committed SHA-256 verification metadata. `verifyGeneratedPayloads` validates
 the DEX entry-point descriptors and every ELF's class, machine, PIE/export

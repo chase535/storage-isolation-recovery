@@ -34,10 +34,6 @@ public final class a extends IActivityManager.Stub implements g0<IActivityManage
         Iterator it = arrayList.iterator();
         while (it.hasNext()) {
             ContentProviderHolder contentProviderHolder = (ContentProviderHolder) it.next();
-            m0 m0Var = m0.b;
-            Object[] objArr = {contentProviderHolder.info.authority};
-            m0Var.getClass();
-            m0.a("publishContentProvider: %s", objArr);
             bVar.a(contentProviderHolder);
         }
         this.a.publishContentProviders(iApplicationThread, arrayList);

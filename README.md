@@ -28,7 +28,7 @@ module/           从源码汇总 DEX/四 ABI ELF 的确定性 Magisk ZIP 构建
   27.2.12479018；
 - `ANDROID_SDK_ROOT`，或在 `local.properties` 中设置 `sdk.dir`。
 
-版本及 D8/平台 JAR 校验值均记录在
+版本及 Build Tools 优化器/平台 JAR 校验值均记录在
 [`gradle.properties`](gradle.properties)。例如可通过 `sdkmanager` 安装 Android
 工具链：
 
@@ -53,10 +53,12 @@ module/build/distributions/storage-isolation-zygisk-v29.0.1.zip
 module/build/distributions/storage-isolation-zygisk-v29.0.1.zip.sha256
 ```
 
-构建会先运行 Java/JUnit 与主机 C++ 测试，再用固定版本的 D8 和 NDK 从源码生成
-`main.dex`、`libstarter.so` 及四 ABI 的 `libstorage-isolation.so`。随后会校验 DEX
-入口、ELF 架构/导出符号、ZIP 文件清单和每个文件的 SHA-256。GitHub Actions 安装
-相同版本的工具链、做两次干净打包并校验 ZIP 可复现性，然后上传 ZIP 与校验文件。
+构建会先运行 Java/JUnit 与主机 C++ 测试，再用固定版本的 R8 对 Java 代码执行
+Release 缩减和优化（保留动态 ABI 名称），并用 NDK 的 Release 配置生成
+`libstarter.so` 及四 ABI 的 `libstorage-isolation.so`。Release 产物会移除常规状态和
+verbose 日志，保留 warning/error 故障诊断。随后会校验 DEX 入口、ELF 架构/导出
+符号、ZIP 文件清单和每个文件的 SHA-256。GitHub Actions 安装相同版本的工具链、做
+两次干净打包并校验 ZIP 可复现性，然后上传 ZIP 与校验文件。
 
 ## 运行时依赖
 

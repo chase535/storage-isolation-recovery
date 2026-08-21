@@ -59,14 +59,14 @@ val androidSdkRoot = providers.provider {
 
 val windows = System.getProperty("os.name").startsWith("Windows", ignoreCase = true)
 val executableSuffix = if (windows) ".exe" else ""
-val scriptSuffix = if (windows) ".bat" else ""
 
-val d8Executable = androidSdkRoot.map {
-    it.resolve("build-tools/$androidBuildToolsVersion/d8$scriptSuffix")
-}
 val d8Jar = androidSdkRoot.map {
     it.resolve("build-tools/$androidBuildToolsVersion/lib/d8.jar")
 }
+val javaExecutable = File(
+    System.getProperty("java.home"),
+    "bin/java$executableSuffix",
+)
 val androidPlatformJar = androidSdkRoot.map {
     it.resolve("platforms/android-$androidCompileSdk/android.jar")
 }
@@ -107,8 +107,8 @@ val verifyAndroidToolchain = tasks.register("verifyAndroidToolchain") {
     )
     doLast {
         val sdk = androidSdkRoot.get()
-        check(d8Executable.get().isFile) { "missing D8: ${d8Executable.get()}" }
-        check(d8Jar.get().isFile) { "missing D8 library: ${d8Jar.get()}" }
+        check(javaExecutable.isFile) { "missing Java launcher: $javaExecutable" }
+        check(d8Jar.get().isFile) { "missing D8/R8 library: ${d8Jar.get()}" }
         check(androidPlatformJar.get().isFile) {
             "missing Android $androidCompileSdk platform: ${androidPlatformJar.get()}"
         }
@@ -118,7 +118,7 @@ val verifyAndroidToolchain = tasks.register("verifyAndroidToolchain") {
         check(revisionOf(sdk.resolve("build-tools/$androidBuildToolsVersion/source.properties")) ==
             androidBuildToolsVersion) { "Android Build Tools revision mismatch" }
         check(sha256(d8Jar.get().readBytes()) == androidBuildToolsD8Sha256) {
-            "Android D8 library checksum mismatch"
+            "Android D8/R8 library checksum mismatch"
         }
         val platformMetadata = sdk.resolve("platforms/android-$androidCompileSdk/source.properties")
         check(revisionOf(platformMetadata) == androidPlatformRevision) {
@@ -137,46 +137,52 @@ val verifyAndroidToolchain = tasks.register("verifyAndroidToolchain") {
 
 val injectJar = project(":inject").tasks.named<Jar>("jar").flatMap { it.archiveFile }
 val coreJar = project(":core").tasks.named<Jar>("jar").flatMap { it.archiveFile }
+val r8Rules = layout.projectDirectory.file("r8-rules.pro")
 val dexOutputDirectory = layout.buildDirectory.dir("generated/dex")
-val d8OutputDirectory = dexOutputDirectory.map { it.dir("d8") }
+val r8OutputDirectory = dexOutputDirectory.map { it.dir("r8") }
 val generatedDex = dexOutputDirectory.map { it.file("main.dex") }
 
 val buildDex = tasks.register<Exec>("buildDex") {
     group = LifecycleBasePlugin.BUILD_GROUP
-    description = "Compile the complete Java injection runtime into main.dex with D8."
+    description = "Shrink and optimize the Java injection runtime into a release main.dex with R8."
     dependsOn(verifyAndroidToolchain, ":inject:jar", ":core:jar")
-    inputs.files(injectJar, coreJar, androidPlatformJar, androidApiLibrary)
+    inputs.files(injectJar, coreJar, r8Rules, androidPlatformJar, androidApiLibrary)
     inputs.property("buildToolsVersion", androidBuildToolsVersion)
     inputs.property("androidApiVersion", androidApiVersion)
     inputs.property("minSdk", androidMinSdk)
     outputs.file(generatedDex)
     doFirst {
         delete(dexOutputDirectory)
-        d8OutputDirectory.get().asFile.mkdirs()
+        r8OutputDirectory.get().asFile.mkdirs()
         commandLine(
-            d8Executable.get(),
+            javaExecutable,
+            "-cp", d8Jar.get(),
+            "com.android.tools.r8.R8",
             "--release",
+            "--no-minification",
+            "--no-data-resources",
+            "--pg-conf", r8Rules.asFile,
             "--min-api", androidMinSdk,
             "--lib", androidPlatformJar.get(),
             "--lib", androidApiLibrary.singleFile,
-            "--output", d8OutputDirectory.get().asFile,
+            "--output", r8OutputDirectory.get().asFile,
             injectJar.get().asFile,
             coreJar.get().asFile,
         )
     }
     doLast {
-        val dexFiles = d8OutputDirectory.get().asFile.listFiles { file ->
+        val dexFiles = r8OutputDirectory.get().asFile.listFiles { file ->
             file.isFile && Regex("classes(\\d*)?\\.dex").matches(file.name)
         }?.sortedBy(File::getName).orEmpty()
         check(dexFiles.size == 1) {
-            "the injection runtime must fit in one DEX; D8 produced ${dexFiles.map(File::getName)}"
+            "the injection runtime must fit in one DEX; R8 produced ${dexFiles.map(File::getName)}"
         }
         Files.move(
             dexFiles.single().toPath(),
             generatedDex.get().asFile.toPath(),
             StandardCopyOption.REPLACE_EXISTING,
         )
-        delete(d8OutputDirectory)
+        delete(r8OutputDirectory)
     }
 }
 
@@ -223,6 +229,7 @@ androidAbis.forEach { abi ->
                 "-DCMAKE_MAKE_PROGRAM=${ninjaExecutable.get()}",
                 "-DCMAKE_TOOLCHAIN_FILE=${ndkToolchain.get()}",
                 "-DCMAKE_BUILD_TYPE=Release",
+                "-DBUILD_TESTING=OFF",
                 "-DANDROID_ABI=${abi.name}",
                 "-DANDROID_PLATFORM=android-$androidMinSdk",
                 "-DANDROID_STL=c++_static",
@@ -281,7 +288,7 @@ val verifyGeneratedPayloads = tasks.register("verifyGeneratedPayloads") {
         }
         val dex = generatedDex.get().asFile.readBytes()
         check(dex.size > 112 && dex.copyOfRange(0, 4).contentEquals("dex\n".toByteArray())) {
-            "D8 did not produce a valid main.dex"
+            "R8 did not produce a valid release main.dex"
         }
         val dexStrings = String(dex, StandardCharsets.ISO_8859_1)
         listOf(
@@ -291,6 +298,19 @@ val verifyGeneratedPayloads = tasks.register("verifyGeneratedPayloads") {
             "Lrikka/storageisolation/ManagerApplicationProcess;",
         ).forEach { descriptor ->
             check(descriptor in dexStrings) { "missing Java entry point in main.dex: $descriptor" }
+        }
+        listOf(
+            "main: %s",
+            "bindApplication: received %d configs",
+            "notify started, %s",
+            "getInstalledPackages returns list with size %d",
+            "remountUid: uid=%d, remountMode=%s",
+            "transact code for %s#%s is %d",
+            "waiting for service...",
+        ).forEach { message ->
+            check(message !in dexStrings) {
+                "release main.dex contains routine diagnostic log: $message"
+            }
         }
 
         androidAbis.forEach { abi ->
@@ -313,6 +333,15 @@ val verifyGeneratedPayloads = tasks.register("verifyGeneratedPayloads") {
                 val elfStrings = String(elf, StandardCharsets.ISO_8859_1)
                 check("libc++_shared.so" !in elfStrings) {
                     "${abi.name}/$name unexpectedly requires libc++_shared.so"
+                }
+                listOf(
+                    "file access package=%s operation=%s path=%s",
+                    "obtained bridge binder after %d retries",
+                    "installed ART JNI override table",
+                ).forEach { message ->
+                    check(message !in elfStrings) {
+                        "release ${abi.name}/$name contains routine diagnostic log: $message"
+                    }
                 }
                 if (name == "libstarter.so") {
                     check(hasNonZeroElfEntry(elf)) {

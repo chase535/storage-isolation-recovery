@@ -11,10 +11,6 @@ public final class m0 {
         this.a = str;
     }
 
-    public static void a(String str, Object... objArr) {
-        String.format(Locale.ENGLISH, str, objArr);
-    }
-
     public final void b(String str) {
         Log.w(this.a, str);
     }

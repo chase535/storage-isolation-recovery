@@ -19,7 +19,7 @@ public final class q extends ContentProviderNative implements g0<IContentProvide
         try {
             hashSet = new h1(new p(0)).b(q.class, "IContentProvider");
         } catch (Throwable th) {
-            th.printStackTrace();
+            m0.b.d(th, "resolve IContentProvider transaction codes", new Object[0]);
             hashSet = new HashSet();
         }
         c = hashSet;
