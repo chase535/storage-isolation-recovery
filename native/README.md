@@ -8,7 +8,7 @@ parsing, runtime paths, the companion protocol and file-descriptor transport.
 Android builds additionally produce:
 
 - `libstorage-isolation.so`: the Zygisk API-v2 module and companion entry,
-  runtime DEX loader, Binder bridge transactions 10001/10002, ART/JNI Binder
+  runtime DEX loader, Binder bridge transactions 10001/10005/10006, ART/JNI Binder
   interception, scoped libc PLT hooks, and MediaProvider FUSE JNI hooks.
 - `libstarter.so`: the PIE starter which prepares the private runtime tmpfs,
   waits for zygote and starts the newest installed daemon with

@@ -13,6 +13,7 @@
 #include <cerrno>
 #include <cstdarg>
 #include <cstring>
+#include <optional>
 #include <string>
 
 namespace storage_isolation::process_hooks {
@@ -279,6 +280,57 @@ CallObjectMethodV original_call_object_method = nullptr;
 NativeNew original_native_new = nullptr;
 JNINativeInterface* media_jni_table = nullptr;
 
+struct FuseResultMetadata {
+    jint status;
+    jint uid;
+    jint transforms_uid;
+};
+
+jint event_flags_for_status(jint status) {
+    if (status == EEXIST) return 0x22;
+    return status == 0 ? 1 : 2;
+}
+
+std::optional<FuseResultMetadata> read_fuse_result_metadata(
+    JNIEnv* env, jobject result) {
+    if (env == nullptr || result == nullptr) return std::nullopt;
+    jclass type = env->GetObjectClass(result);
+    if (type == nullptr || env->ExceptionCheck()) {
+        if (env->ExceptionCheck()) env->ExceptionClear();
+        if (type != nullptr) env->DeleteLocalRef(type);
+        return std::nullopt;
+    }
+    const jfieldID status = env->GetFieldID(type, "status", "I");
+    if (status == nullptr || env->ExceptionCheck()) {
+        if (env->ExceptionCheck()) env->ExceptionClear();
+        env->DeleteLocalRef(type);
+        return std::nullopt;
+    }
+    const jfieldID uid = env->GetFieldID(type, "uid", "I");
+    if (uid == nullptr || env->ExceptionCheck()) {
+        if (env->ExceptionCheck()) env->ExceptionClear();
+        env->DeleteLocalRef(type);
+        return std::nullopt;
+    }
+    const jfieldID transforms_uid =
+        env->GetFieldID(type, "transformsUid", "I");
+    if (transforms_uid == nullptr || env->ExceptionCheck()) {
+        if (env->ExceptionCheck()) env->ExceptionClear();
+        env->DeleteLocalRef(type);
+        return std::nullopt;
+    }
+    FuseResultMetadata metadata{
+        env->GetIntField(result, status),
+        env->GetIntField(result, uid),
+        env->GetIntField(result, transforms_uid),
+    };
+    const bool failed = env->ExceptionCheck();
+    if (failed) env->ExceptionClear();
+    env->DeleteLocalRef(type);
+    if (failed) return std::nullopt;
+    return metadata;
+}
+
 jmethodID hooked_get_method_id(JNIEnv* env, jclass type, const char* name,
                                const char* signature) {
     jmethodID result = original_get_method_id(env, type, name, signature);
@@ -334,10 +386,11 @@ jint hooked_call_int_method(JNIEnv* env, jobject object, jmethodID method,
         if (chars) {
             const std::string reported_path(chars);
             env->ReleaseStringUTFChars(path, chars);
-            bridge_client::report_file_access(
-                env, package,
+            bridge_client::report_media_file_access(
+                env, uid,
                 method == platform_fuse_open_legacy ? "open" : "creat",
-                reported_path.c_str(), 0);
+                reported_path.c_str(),
+                event_flags_for_status(result));
         }
         android_runtime::clear_pending_exception(env,
                                                  "FUSE monitor report");
@@ -377,15 +430,19 @@ jobject hooked_call_object_method(JNIEnv* env, jobject object,
     }
     if (result == nullptr) return platform;
     if (monitor_media_files && path) {
-        const char* chars = env->GetStringUTFChars(path, nullptr);
-        if (chars) {
-            const std::string reported_path(chars);
-            env->ReleaseStringUTFChars(path, chars);
-            bridge_client::report_file_access(env, package, "open",
-                                              reported_path.c_str(), 0);
+        const auto metadata = read_fuse_result_metadata(env, result);
+        if (metadata) {
+            const char* chars = env->GetStringUTFChars(path, nullptr);
+            if (chars) {
+                const std::string reported_path(chars);
+                env->ReleaseStringUTFChars(path, chars);
+                bridge_client::report_media_file_access(
+                    env, metadata->uid, "open", reported_path.c_str(),
+                    event_flags_for_status(metadata->status));
+            }
+            android_runtime::clear_pending_exception(
+                env, "FUSE monitor report");
         }
-        android_runtime::clear_pending_exception(env,
-                                                 "FUSE monitor report");
     }
     if (platform && result != platform) env->DeleteLocalRef(platform);
     return result;
@@ -454,10 +511,12 @@ void install_file_hooks(zygisk::Api* api, const FileHookOptions& options,
     monitor_files = options.monitor;
     repair_cross_device_rename = options.fix_rename;
     if (!options.monitor && !options.fix_rename) return;
-    // All supported Android releases route java.io/libcore file operations
-    // through libopenjdk. Restricting the PLT scope also prevents this module's
-    // own open/openat calls from recursively entering the hooks.
-    constexpr const char* libraries = ".*/libopenjdk\\.so$";
+    // Android 7+ routes java.io/libcore operations through libopenjdk. Android
+    // 6 needs the original broad fallback because that PLT boundary does not
+    // exist there.
+    const char* libraries = android_runtime::android_api_level() >= 24
+        ? ".*/libopenjdk\\.so$"
+        : ".*\\.so$";
 #define SI_HOOK(symbol, function, original) \
     api->pltHookRegister(libraries, symbol, reinterpret_cast<void*>(function), \
                          reinterpret_cast<void**>(&(original)))

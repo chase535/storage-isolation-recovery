@@ -25,6 +25,14 @@
     @rikka.storageisolation.g1 <methods>;
 }
 
+# The framework invokes this facade through different hidden IContentProvider
+# method unions on Android 6 through 13. R8's closed-world analysis cannot see
+# those OS-version-dependent calls and would otherwise remove older overloads.
+-keep,allowoptimization class rikka.storageisolation.n {
+    public <init>(android.content.IContentProvider, rikka.storageisolation.h);
+    public *** *(...);
+}
+
 # Android unmarshals these cross-process values from their binary class names
 # and accesses CREATOR reflectively.
 -keep class rikka.storageisolation.ModulePackageConfig {

@@ -63,6 +63,9 @@ val executableSuffix = if (windows) ".exe" else ""
 val d8Jar = androidSdkRoot.map {
     it.resolve("build-tools/$androidBuildToolsVersion/lib/d8.jar")
 }
+val dexDumpExecutable = androidSdkRoot.map {
+    it.resolve("build-tools/$androidBuildToolsVersion/dexdump$executableSuffix")
+}
 val javaExecutable = File(
     System.getProperty("java.home"),
     "bin/java$executableSuffix",
@@ -109,6 +112,9 @@ val verifyAndroidToolchain = tasks.register("verifyAndroidToolchain") {
         val sdk = androidSdkRoot.get()
         check(javaExecutable.isFile) { "missing Java launcher: $javaExecutable" }
         check(d8Jar.get().isFile) { "missing D8/R8 library: ${d8Jar.get()}" }
+        check(dexDumpExecutable.get().isFile) {
+            "missing dexdump: ${dexDumpExecutable.get()}"
+        }
         check(androidPlatformJar.get().isFile) {
             "missing Android $androidCompileSdk platform: ${androidPlatformJar.get()}"
         }
@@ -298,6 +304,49 @@ val verifyGeneratedPayloads = tasks.register("verifyGeneratedPayloads") {
             "Lrikka/storageisolation/ManagerApplicationProcess;",
         ).forEach { descriptor ->
             check(descriptor in dexStrings) { "missing Java entry point in main.dex: $descriptor" }
+        }
+
+        val dexDump = providers.exec {
+            commandLine(
+                dexDumpExecutable.get().absolutePath,
+                "-d",
+                generatedDex.get().asFile.absolutePath,
+            )
+        }.standardOutput.asText.get()
+        val facadeDescriptor = "Lrikka/storageisolation/n;"
+        val facadeHeader = "Class descriptor  : '$facadeDescriptor'"
+        val facadeStart = dexDump.indexOf(facadeHeader)
+        check(facadeStart >= 0) { "missing provider facade in release DEX" }
+        val facadeEnd = dexDump.indexOf(
+            "Class descriptor  :",
+            facadeStart + facadeHeader.length,
+        ).let { if (it < 0) dexDump.length else it }
+        val facadeMethods = Regex(
+            "name\\s+: '([^']+)'\\s+type\\s+: '([^']+)'",
+        ).findAll(dexDump.substring(facadeStart, facadeEnd))
+            .map { it.groupValues[1] to it.groupValues[2] }
+            .toSet()
+        val requiredFacadeMethods = setOf(
+            "bulkInsert" to "(Ljava/lang/String;Landroid/net/Uri;[Landroid/content/ContentValues;)I",
+            "bulkInsert" to "(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;[Landroid/content/ContentValues;)I",
+            "bulkInsert" to "(Landroid/content/AttributionSource;Landroid/net/Uri;[Landroid/content/ContentValues;)I",
+            "delete" to "(Ljava/lang/String;Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I",
+            "delete" to "(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Landroid/os/Bundle;)I",
+            "delete" to "(Landroid/content/AttributionSource;Landroid/net/Uri;Landroid/os/Bundle;)I",
+            "insert" to "(Ljava/lang/String;Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;",
+            "insert" to "(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Landroid/content/ContentValues;Landroid/os/Bundle;)Landroid/net/Uri;",
+            "insert" to "(Landroid/content/AttributionSource;Landroid/net/Uri;Landroid/content/ContentValues;Landroid/os/Bundle;)Landroid/net/Uri;",
+            "query" to "(Ljava/lang/String;Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Landroid/os/ICancellationSignal;)Landroid/database/Cursor;",
+            "query" to "(Ljava/lang/String;Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ICancellationSignal;)Landroid/database/Cursor;",
+            "query" to "(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ICancellationSignal;)Landroid/database/Cursor;",
+            "query" to "(Landroid/content/AttributionSource;Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ICancellationSignal;)Landroid/database/Cursor;",
+            "update" to "(Ljava/lang/String;Landroid/net/Uri;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I",
+            "update" to "(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Landroid/content/ContentValues;Landroid/os/Bundle;)I",
+            "update" to "(Landroid/content/AttributionSource;Landroid/net/Uri;Landroid/content/ContentValues;Landroid/os/Bundle;)I",
+        )
+        val missingFacadeMethods = requiredFacadeMethods - facadeMethods
+        check(missingFacadeMethods.isEmpty()) {
+            "R8 removed provider facade ABI methods: $missingFacadeMethods"
         }
         listOf(
             "main: %s",
