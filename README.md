@@ -22,7 +22,7 @@ module/           从源码汇总 DEX/四 ABI ELF 的确定性 Magisk ZIP 构建
 
 需要：
 
-- JDK 17；
+- JDK 26（CI 固定使用 Temurin 26.0.2+10）；
 - 用于主机测试的 CMake 和支持 C++20 的编译器；
 - Android SDK Platform 35、Build Tools 35.0.0、SDK CMake 3.22.1、NDK
   27.2.12479018；
