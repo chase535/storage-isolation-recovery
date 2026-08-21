@@ -80,6 +80,12 @@ bool prepare_runtime_directory() {
         errno != EINVAL && errno != ENOENT) {
         log_error("umount runtime state");
     }
+    // v29 removes a stale non-directory node before recreating the mount
+    // point. Ignore EISDIR/ENOENT: mkdir below handles the directory case.
+    if (::unlink(si::kRuntimeStateDirectory.data()) != 0 &&
+        errno != EISDIR && errno != ENOENT) {
+        log_error("unlink runtime state");
+    }
     if (::mkdir(si::kRuntimeStateDirectory.data(), 0755) != 0 &&
         errno != EEXIST) {
         log_error("mkdir runtime state");

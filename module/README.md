@@ -1,0 +1,37 @@
+# Source-built module package
+
+This subproject creates the installable Magisk ZIP entirely from source-tree
+inputs. It has no checked-in DEX or ELF payload fallback.
+
+The build graph is:
+
+1. `:inject:jar` and `:core:jar` are shrunk and optimized by the pinned Android
+   Build Tools R8 into a release `main.dex`, with dynamic ABI names preserved;
+2. the pinned Android NDK and CMake build `libstarter.so` and
+   `libstorage-isolation.so` for `armeabi-v7a`, `arm64-v8a`, `x86`, and
+   `x86_64`;
+3. `prepareModule` combines those outputs with `src/main/template` and writes
+   per-file SHA-256 sidecars;
+4. `moduleZip` creates a timestamp-free, stable-order ZIP; and
+5. `verifyModuleZip` rejects missing, additional, corrupt, or wrong-architecture
+   payloads.
+
+The exact tool versions live in the repository root `gradle.properties`. R8
+uses the pinned public SDK `android.jar` plus the version-locked and
+hash-verified `android-all` artifact as platform libraries, so both the Android
+bootclasspath and hidden interfaces are resolved without being packaged.
+Install the listed SDK Platform, Build Tools, SDK CMake and NDK packages, set
+`ANDROID_SDK_ROOT` (or `sdk.dir` in `local.properties`), and run:
+
+```shell
+./gradlew clean check :module:assemble
+```
+
+CI installs the same version-pinned packages with `sdkmanager`, runs the full
+host and Android source builds, and rebuilds the module to verify that its ZIP
+checksum is reproducible.
+
+This subproject is independently source-buildable, but the installed enhancement
+module is not a standalone replacement for the Storage Isolation application.
+At runtime it requires a compatible app/core service (server version 348 or
+newer) and the app-provided `/data/adb/storage-isolation/bin/daemon-v*` binary.

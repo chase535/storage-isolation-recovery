@@ -1,18 +1,38 @@
-# Native protocol layer
+# Native runtime
 
-This directory contains the host-testable C++20 protocol, path and file
-descriptor transport code plus the compileable Zygisk contract boundary.
+This directory contains the source-built native part of the module. It no
+longer depends on recovered prebuilt libraries.
 
-Android-only `starter_main.cpp` and `zygisk_adapter.cpp` are kept beside that
-boundary but are excluded from the host target. They require the Android NDK,
-the official Zygisk API header, and the remaining platform hook bodies.
+The host-testable `storage_isolation_native_core` target implements argument
+parsing, runtime paths, the companion protocol and file-descriptor transport.
+Android builds additionally produce:
 
-Run it through the root build:
+- `libstorage-isolation.so`: the Zygisk API-v2 module and companion entry,
+  runtime DEX loader, Binder bridge transactions 10001/10002, ART/JNI Binder
+  interception, scoped libc PLT hooks, and MediaProvider FUSE JNI hooks.
+- `libstarter.so`: the PIE starter which prepares the private runtime tmpfs,
+  waits for zygote and starts the newest installed daemon with
+  `--from-zygisk`.
+
+`vendor/zygisk/zygisk.hpp` is the official API-v2 header vendored under its
+ISC license. Other third-party provenance is recorded by the repository's
+license and notice files.
+
+Run the portable native tests from the repository root:
 
 ```sh
 ./gradlew testNative
 ```
 
-The production ART/JNI, libc/FUSE hooks and complete Android starter are not
-present yet. Consequently, the installable module continues to use the
-hash-pinned native libraries in `module/src/main/prebuilt/`.
+With an Android SDK and NDK configured, Gradle builds the two native targets
+from this directory for `armeabi-v7a`, `arm64-v8a`, `x86`, and `x86_64` as
+part of the module build. Individual ABI tasks are also available, for
+example:
+
+```sh
+./gradlew :module:buildAndroidNativeArm64
+```
+
+The recovered source and all four ABI builds are statically verifiable, but
+the ART/JNI and vendor-specific hook paths still require validation on real
+devices across the supported Android versions before a production release.

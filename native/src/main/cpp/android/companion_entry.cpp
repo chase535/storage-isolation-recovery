@@ -80,20 +80,15 @@ void handle_companion_client(int client_fd) {
     switch (*command) {
         case CompanionCommand::get_dex:
             serve_dex(client_fd);
-            return;
+            break;
         case CompanionCommand::check_enabled_for_uid:
             serve_enabled_check(client_fd);
-            return;
+            break;
     }
 }
 
 }  // namespace storage_isolation::android_adapter
 
-// The official API-v2 zygisk.hpp is intentionally not vendored here. Define
-// STORAGE_ISOLATION_WITH_ZYGISK after supplying that header to expose the
-// registration symbol expected by Magisk.
-#if defined(STORAGE_ISOLATION_WITH_ZYGISK)
 #include <zygisk.hpp>
 REGISTER_ZYGISK_COMPANION(
     storage_isolation::android_adapter::handle_companion_client)
-#endif

@@ -20,5 +20,6 @@ include(
     ":core",
     ":platform-stubs",
     ":runtime",
+    ":inject",
     ":module",
 )

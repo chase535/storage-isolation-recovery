@@ -1,0 +1,167 @@
+package rikka.storageisolation;
+
+import android.content.pm.IPackageManager;
+import android.content.pm.ParceledListSlice;
+import android.os.Binder;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.ArraySet;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
+import rikka.parcelablelist.ParcelableListSlice;
+
+public final class a1 {
+    public static final Set<Integer> a = Collections.synchronizedSet(new ArraySet());
+    public static final AtomicBoolean b = new AtomicBoolean(false);
+    public static IBinder c;
+
+    public static boolean a(Parcel parcel, Parcel parcel2) {
+        long jClearCallingIdentity;
+        List listEmptyList;
+        ParceledListSlice installedApplications = null;
+        List listEmptyList2;
+        ParceledListSlice installedPackages = null;
+        parcel.enforceInterface("android.app.IActivityManager");
+        int i = parcel.readInt();
+        AtomicBoolean atomicBoolean = b;
+        if (i == 2) {
+            if (!atomicBoolean.get()) {
+                m0.b.b("get binder called while server is not ready");
+                return false;
+            }
+            if (parcel2 != null) {
+                parcel2.writeNoException();
+                parcel2.writeStrongBinder(c);
+            }
+            return true;
+        }
+        if (Binder.getCallingUid() != 0) {
+            m0.b.c("action %d called from non-root", Integer.valueOf(i));
+            return false;
+        }
+        if (i == 1) {
+            IBinder strongBinder = parcel.readStrongBinder();
+            jClearCallingIdentity = Binder.clearCallingIdentity();
+            try {
+                if (strongBinder != null) {
+                    c = strongBinder;
+                    try {
+                        strongBinder.linkToDeath(new IBinder.DeathRecipient() { // from class: rikka.storageisolation.z0
+                            @Override // android.os.IBinder.DeathRecipient
+                            public final void binderDied() {
+                                a1.c = null;
+                                a1.b.set(false);
+                            }
+                        }, 0);
+                    } catch (RemoteException unused) {
+                    }
+                }
+            } finally {
+                Binder.restoreCallingIdentity(jClearCallingIdentity);
+            }
+            if (parcel2 != null) {
+                parcel2.writeNoException();
+            }
+            return true;
+        }
+        if (i == 3) {
+            atomicBoolean.set(true);
+            if (parcel2 != null) {
+                parcel2.writeNoException();
+            }
+            return true;
+        }
+        Set<Integer> set = a;
+        if (i == 4) {
+            int i2 = parcel.readInt();
+            boolean z = parcel.readByte() != 0;
+            if (i2 > 0) {
+                if (z) {
+                    set.add(Integer.valueOf(i2));
+                } else {
+                    set.remove(Integer.valueOf(i2));
+                }
+            }
+            if (parcel2 != null) {
+                parcel2.writeNoException();
+            }
+            return true;
+        }
+        if (i == 5) {
+            int[] iArrCreateIntArray = parcel.createIntArray();
+            if (iArrCreateIntArray != null) {
+                for (int i3 : iArrCreateIntArray) {
+                    set.add(Integer.valueOf(i3));
+                }
+            }
+            if (parcel2 != null) {
+                parcel2.writeNoException();
+            }
+            return true;
+        }
+        if (i == 6) {
+            if (parcel2 != null) {
+                parcel2.writeNoException();
+                parcel2.writeString(g.d);
+                parcel2.writeInt(g.c);
+                parcel2.writeString(g.e);
+            }
+            return true;
+        }
+        f1<IPackageManager> f1Var = w0.a;
+        if (i == 7) {
+            long j = parcel.readLong();
+            int i4 = parcel.readInt();
+            jClearCallingIdentity = Binder.clearCallingIdentity();
+            try {
+                try {
+                    installedPackages = Build.VERSION.SDK_INT >= 33
+                            ? f1Var.a().getInstalledPackages(j, i4)
+                            : f1Var.a().getInstalledPackages((int) j, i4);
+                    listEmptyList2 = installedPackages == null
+                            || installedPackages.getList() == null
+                            ? Collections.emptyList() : installedPackages.getList();
+                } catch (Throwable unused2) {
+                    listEmptyList2 = Collections.emptyList();
+                }
+            } finally {
+                Binder.restoreCallingIdentity(jClearCallingIdentity);
+            }
+            if (parcel2 != null) {
+                parcel2.writeNoException();
+                new ParcelableListSlice(listEmptyList2).writeToParcel(parcel2, 0);
+            }
+            return true;
+        }
+        if (i != 8) {
+            m0.b.c("unknown action %d", Integer.valueOf(i));
+            return false;
+        }
+        long j2 = parcel.readLong();
+        int i5 = parcel.readInt();
+        jClearCallingIdentity = Binder.clearCallingIdentity();
+        try {
+            try {
+                installedApplications = Build.VERSION.SDK_INT >= 33
+                        ? f1Var.a().getInstalledApplications(j2, i5)
+                        : f1Var.a().getInstalledApplications((int) j2, i5);
+                listEmptyList = installedApplications == null
+                        || installedApplications.getList() == null
+                        ? Collections.emptyList() : installedApplications.getList();
+            } catch (Throwable unused3) {
+                listEmptyList = Collections.emptyList();
+            }
+        } finally {
+            Binder.restoreCallingIdentity(jClearCallingIdentity);
+        }
+        if (parcel2 != null) {
+            parcel2.writeNoException();
+            new ParcelableListSlice(listEmptyList).writeToParcel(parcel2, 0);
+        }
+        return true;
+    }
+}

@@ -1,0 +1,42 @@
+package rikka.storageisolation;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.IBinder;
+import android.os.Parcel;
+
+public final class s0 {
+    public static final a a = new a();
+
+    public static class a extends BroadcastReceiver {
+        @Override // android.content.BroadcastReceiver
+        public final void onReceive(Context context, Intent intent) {
+            Uri data = intent.getData();
+            String schemeSpecificPart = data != null ? data.getSchemeSpecificPart() : null;
+            int intExtra = intent.getIntExtra("android.intent.extra.UID", -1);
+            boolean booleanExtra = intent.getBooleanExtra("android.intent.extra.REPLACING", false);
+            if (booleanExtra) {
+                return;
+            }
+            String action = intent.getAction();
+            IBinder iBinder = a1.c;
+            if (iBinder == null) {
+                return;
+            }
+            Parcel parcelObtain = Parcel.obtain();
+            try {
+                parcelObtain.writeInterfaceToken("moe.shizuku.redirectstorage.IService");
+                parcelObtain.writeString(action);
+                parcelObtain.writeString(schemeSpecificPart);
+                parcelObtain.writeInt(intExtra);
+                iBinder.transact(10004, parcelObtain, null, 1);
+            } catch (Throwable error) {
+                m0.b.d(error, "transact", new Object[0]);
+            } finally {
+                parcelObtain.recycle();
+            }
+        }
+    }
+}
