@@ -50,7 +50,7 @@ public final class j1 extends i1 {
 
     @Override // rikka.storageisolation.i1
     public final CharSequence g() {
-        return (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(this.e);
+        return TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(this.e);
     }
 
     @Override // rikka.storageisolation.i1

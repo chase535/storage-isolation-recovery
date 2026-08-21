@@ -9,6 +9,7 @@ import android.os.RemoteException;
 public abstract class b extends h0 {
     public final a b;
 
+    @SuppressWarnings("this-escape")
     public b(IBinder iBinder) {
         super(iBinder);
         IActivityManager iActivityManagerAsInterface = IActivityManager.Stub.asInterface(iBinder);

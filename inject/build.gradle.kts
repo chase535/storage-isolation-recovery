@@ -18,6 +18,7 @@ tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.addAll(
         listOf(
             "-proc:none",
+            "--limit-modules", "java.base",
             "-Xlint:all,-classfile,-deprecation,-unchecked,-rawtypes",
         ),
     )
@@ -37,11 +38,11 @@ val verifyJarContents = tasks.register("verifyJarContents") {
     dependsOn(tasks.jar)
     inputs.file(tasks.jar.flatMap { it.archiveFile })
     doLast {
-        val androidEntries = zipTree(tasks.jar.get().archiveFile.get().asFile)
-            .matching { include("android/**") }
+        val platformStubEntries = zipTree(tasks.jar.get().archiveFile.get().asFile)
+            .matching { include("android/**", "sun/**") }
             .files
-        check(androidEntries.isEmpty()) {
-            "compile-only android.* stubs leaked into the injection JAR: $androidEntries"
+        check(platformStubEntries.isEmpty()) {
+            "compile-only platform stubs leaked into the injection JAR: $platformStubEntries"
         }
     }
 }

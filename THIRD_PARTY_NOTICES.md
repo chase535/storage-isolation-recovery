@@ -5,7 +5,8 @@ ParcelableList and remains subject to its MIT license. A copy is available at
 [`licenses/ParcelableList-MIT.txt`](licenses/ParcelableList-MIT.txt).
 
 The hidden-API bridge in `inject` (`rikka.storageisolation.f0` and its ART
-layout helper classes) is based on the LSPosed HiddenApiBypass 4.3 sources.
+layout helper classes), together with its compile-only `sun.misc.Unsafe` stub,
+is based on the LSPosed HiddenApiBypass 4.3 sources.
 Copyright (C) 2021 LSPosed; licensed under Apache License 2.0. A copy is
 available at
 [`licenses/HiddenApiBypass-Apache-2.0.txt`](licenses/HiddenApiBypass-Apache-2.0.txt).

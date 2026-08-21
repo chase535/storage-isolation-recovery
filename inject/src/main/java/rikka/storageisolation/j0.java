@@ -11,6 +11,7 @@ import java.util.Locale;
 import rikka.parcelablelist.ParcelableListSlice;
 
 public abstract class j0 extends Binder implements IInterface {
+    @SuppressWarnings("this-escape")
     public j0() {
         attachInterface(this, "rikka.storageisolation.IStorageIsolationApplication");
     }
@@ -31,7 +32,7 @@ public abstract class j0 extends Binder implements IInterface {
         switch (i) {
             case 2:
                 parcel.enforceInterface("rikka.storageisolation.IStorageIsolationApplication");
-                bundle = parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null;
+                bundle = parcel.readInt() != 0 ? Bundle.CREATOR.createFromParcel(parcel) : null;
                 if (bundle != null) {
                     bundle.setClassLoader(ParcelableListSlice.class.getClassLoader());
                     ParcelableListSlice parcelableListSlice = (ParcelableListSlice) bundle.getParcelable("a3");
@@ -65,7 +66,7 @@ public abstract class j0 extends Binder implements IInterface {
                 return true;
             case 4:
                 parcel.enforceInterface("rikka.storageisolation.IStorageIsolationApplication");
-                bundle = parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null;
+                bundle = parcel.readInt() != 0 ? Bundle.CREATOR.createFromParcel(parcel) : null;
                 if (bundle != null) {
                     bundle.setClassLoader(ParcelableListSlice.class.getClassLoader());
                     String string = bundle.getString("a1");
