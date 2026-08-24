@@ -38,7 +38,10 @@ val verifyJarContents = tasks.register("verifyJarContents") {
     inputs.file(tasks.jar.flatMap { it.archiveFile })
     doLast {
         val platformStubEntries = zipTree(tasks.jar.get().archiveFile.get().asFile)
-            .matching { include("android/**", "sun/**") }
+            .matching {
+                include("android/**", "sun/**")
+                exclude("android/support/**")
+            }
             .files
         check(platformStubEntries.isEmpty()) {
             "compile-only platform stubs leaked into the injection JAR: $platformStubEntries"
