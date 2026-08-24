@@ -2,7 +2,6 @@
 
 The repository is a Gradle multi-project build with one adjacent CMake tree:
 
-- `core`: platform-independent storage and provider policies;
 - `runtime`: readable Android Binder/Parcelable adapters and contract tests;
 - `inject`: the process entry points and Binder/provider-hook Java code compiled
   into the release DEX;
@@ -15,16 +14,23 @@ The repository is a Gradle multi-project build with one adjacent CMake tree:
 compile-only. They never enter `main.dex`. R8 uses the pinned public SDK
 `android.jar` together with that framework JAR as libraries: the former supplies
 the Android Java bootclasspath and the latter resolves hidden framework
-interfaces. It performs release tree-shaking and optimization while minification
-stays disabled to preserve native, Parcelable, Binder-reflection, and ART-layout
-contracts. JAR-content checks reject leaked `android.*` stubs.
+interfaces. The compiler is the checksum-pinned original R8 4.0.52 in
+compatibility mode, resolved from its official release repository rather than
+the newer compiler bundled in Build Tools 35. It performs release tree-shaking
+and optimization. Source identifiers stay semantic; the complete
+`r8-v29-release.map` applies the recovered v29 release names during minification,
+while explicit keep rules preserve native, Parcelable, Binder-reflection, and
+ART-layout contracts. A mapping verifier checks all 112 release class names
+against the DEX ABI oracle. JAR-content checks reject leaked `android.*` stubs.
 
 ## Source build graph
 
 ```text
-:inject:jar + :core:jar
-            | R8 release shrink + optimize
-            v
+:inject:jar
+      | strip optional MethodParameters metadata
+      | R8 4.0.52 compatibility shrink + optimize
+      | apply semantic-source -> v29 release-name mapping
+      v
          main.dex -------------------------+
                                             |
 native CMake -- NDK x four ABIs             v
@@ -34,7 +40,8 @@ native CMake -- NDK x four ABIs             v
 ```
 
 The Android tool versions are pinned in `gradle.properties`, including the SDK
-Platform revision and SHA-256 checks for the public API JAR and R8 engine;
+Platform revision and SHA-256 checks for the public API JAR. R8's JAR and POM
+hashes are pinned in Gradle dependency-verification metadata;
 external Gradle artifacts and the wrapper distribution are also protected by
 committed SHA-256 verification metadata. `verifyGeneratedPayloads` validates
 the DEX entry-point descriptors and every ELF's class, machine, PIE/export

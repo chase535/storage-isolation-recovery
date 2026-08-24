@@ -110,8 +110,8 @@ public abstract class BaseParcelableListSlice<T extends Parcelable>
 
         @Override
         protected boolean onTransact(
-                int code, Parcel data, Parcel reply, int transactionFlags) {
-            if (code != RETRIEVE_TRANSACTION || reply == null) {
+                int transactionCode, Parcel data, Parcel reply, int transactionFlags) {
+            if (transactionCode != RETRIEVE_TRANSACTION || reply == null) {
                 return false;
             }
             writeChunk(iterator, reply, flags);

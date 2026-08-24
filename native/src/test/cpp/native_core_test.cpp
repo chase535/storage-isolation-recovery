@@ -1,5 +1,6 @@
 #include "storage_isolation/arguments.hpp"
 #include "storage_isolation/fd_transport.hpp"
+#include "storage_isolation/file_hook_policy.hpp"
 #include "storage_isolation/paths.hpp"
 #include "storage_isolation/protocol.hpp"
 
@@ -33,6 +34,10 @@ void protocol_test() {
                           std::byte{0}}));
     assert(si::decode_companion_command(get_dex) ==
            si::CompanionCommand::get_dex);
+
+    const auto finish = si::encode_wire_int32(0);
+    assert(si::decode_companion_command(finish) ==
+           si::CompanionCommand::finish);
 
     const auto check = si::encode_wire_int32(2);
     assert(si::decode_companion_command(check) ==
@@ -69,6 +74,47 @@ void arguments_test() {
     assert(!si::is_feature_option("--variant=zygisk"));
 }
 
+void file_hook_policy_test() {
+    errno = EIO;
+    {
+        const si::PreserveErrno saved_errno;
+        assert(saved_errno.value() == EIO);
+        errno = EINVAL;
+    }
+    assert(errno == EIO);
+
+    assert(si::file_event_flags(3, 0, 0, false, false) ==
+           si::kFileEventSuccess);
+    assert(si::file_event_flags(-1, EACCES, 0, false, false) ==
+           si::kFileEventFailure);
+    assert(si::file_event_flags(3, 0, O_CREAT, false, false) ==
+           (si::kFileEventSuccess | si::kFileEventCreate));
+    assert(si::file_event_flags(-1, EACCES, O_CREAT, false, false) ==
+           (si::kFileEventFailure | si::kFileEventCreate));
+    assert(si::file_event_flags(-1, EEXIST, 0, true, false) ==
+           (si::kFileEventFailure | si::kFileEventAlreadyExists));
+    assert(si::file_event_flags(-1, EEXIST, O_CREAT, true, true) ==
+           (si::kFileEventFailure | si::kFileEventCreate |
+            si::kFileEventIsolation | si::kFileEventAlreadyExists));
+
+    constexpr int exclusive_create = O_WRONLY | O_CREAT | O_EXCL;
+    assert(si::should_retry_oplus_download(
+        -1, EEXIST, exclusive_create, "/storage/a.oplusdownload"));
+    assert(!si::should_retry_oplus_download(
+        -1, EEXIST, exclusive_create,
+        "/storage/a.oplusdownload.partial"));
+    assert(!si::should_retry_oplus_download(
+        -1, EEXIST, exclusive_create,
+        "/storage/.oplusdownload/a"));
+    assert(!si::should_retry_oplus_download(
+        -1, EACCES, exclusive_create, "/storage/a.oplusdownload"));
+    assert(!si::should_retry_oplus_download(
+        -1, EEXIST, O_WRONLY | O_CREAT, "/storage/a.oplusdownload"));
+    assert(!si::should_retry_oplus_download(
+        3, EEXIST, exclusive_create, "/storage/a.oplusdownload"));
+    assert(errno == EIO);
+}
+
 void paths_test() {
     assert(si::enabled_marker_path(10234) ==
            "/data/adb/storage-isolation/.tmp/10234");
@@ -76,7 +122,7 @@ void paths_test() {
     assert(si::parse_daemon_candidate("daemon-v348")->version == 348);
     assert(!si::parse_daemon_candidate("daemon-v"));
     assert(!si::parse_daemon_candidate("daemon-v0"));
-    assert(!si::parse_daemon_candidate("daemon-v12.old"));
+    assert(si::parse_daemon_candidate("daemon-v12.old")->version == 12);
     assert(!si::parse_daemon_candidate("not-daemon-v99"));
 
     constexpr std::array names{
@@ -151,6 +197,7 @@ void exact_io_test() {
 int main() {
     protocol_test();
     arguments_test();
+    file_hook_policy_test();
     paths_test();
     descriptor_transport_test();
     exact_io_test();

@@ -10,6 +10,7 @@ namespace storage_isolation {
 
 // Values 1 and 2 are part of the Zygisk companion wire protocol.
 enum class CompanionCommand : std::int32_t {
+    finish = 0,
     get_dex = 1,
     check_enabled_for_uid = 2,
 };

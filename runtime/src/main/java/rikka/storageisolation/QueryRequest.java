@@ -98,14 +98,15 @@ public final class QueryRequest {
         }
         queried = true;
 
-        int api = Build.VERSION.SDK_INT;
-        if (api >= 31 || (api == 30 && Build.VERSION.PREVIEW_SDK_INT > 0)) {
+        int sdkVersion = Build.VERSION.SDK_INT;
+        if (sdkVersion >= 31
+                || (sdkVersion == 30 && Build.VERSION.PREVIEW_SDK_INT > 0)) {
             result = originalProvider.query(
                     attributionSource, uri, projection, queryArgs, cancellationSignal);
-        } else if (api >= 30) {
+        } else if (sdkVersion >= 30) {
             result = originalProvider.query(
                     callingPackage, attributionTag, uri, projection, queryArgs, cancellationSignal);
-        } else if (api >= 26) {
+        } else if (sdkVersion >= 26) {
             result = originalProvider.query(
                     callingPackage, uri, projection, queryArgs, cancellationSignal);
         }

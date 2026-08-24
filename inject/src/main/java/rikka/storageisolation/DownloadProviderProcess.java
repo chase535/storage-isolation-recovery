@@ -1,27 +1,35 @@
 package rikka.storageisolation;
 
+import org.lsposed.hiddenapibypass.HiddenApiBypass;
+
+
 import android.app.ContentProviderHolder;
 import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
-import rikka.storageisolation.d1;
+import android.util.Log;
+import java.util.Arrays;
+import rikka.storageisolation.ConfigServiceClient;
 
-public final class DownloadProviderProcess extends u0 {
+public final class DownloadProviderProcess extends ServiceManagerHook {
 
-    public class a extends b {
-        public a(IBinder iBinder) {
-            super(iBinder);
+    public static class ActivityManagerHook extends ActivityManagerBinderHook {
+        public ActivityManagerHook(IBinder originalBinder) {
+            super(originalBinder);
         }
 
-        @Override // rikka.storageisolation.b
-        public final void a(ContentProviderHolder contentProviderHolder) {
+        @Override // ActivityManagerBinderHook
+        public final void onContentProviderPublished(ContentProviderHolder contentProviderHolder) {
             Handler handler;
             if ("downloads".equals(contentProviderHolder.info.authority)) {
-                contentProviderHolder.provider = new n(contentProviderHolder.provider, v.a);
-                if (d1.b == null && (handler = d1.handler()) != null) {
-                    d1.a aVar = d1.c;
-                    handler.removeCallbacks(aVar);
-                    handler.post(aVar);
+                contentProviderHolder.provider = new ContentProviderFacade(
+                        contentProviderHolder.provider, DownloadProviderInterceptor.INSTANCE);
+                if (ConfigServiceClient.service == null
+                        && (handler = MainHandlerHolder.MAIN_HANDLER) != null) {
+                    ConfigServiceClient.ConnectRunnable connectRunnable =
+                            ConfigServiceClient.connectRunnable;
+                    handler.removeCallbacks(connectRunnable);
+                    handler.post(connectRunnable);
                 }
             }
         }
@@ -29,24 +37,39 @@ public final class DownloadProviderProcess extends u0 {
 
     static {
         if (Build.VERSION.SDK_INT >= 28) {
-            f0.b("L");
+            HiddenApiBypass.addHiddenApiExemptions("L");
         }
     }
 
-    public static void main(String[] strArr) {
-        m0.b = new m0("SRMediaProvider");
+    public static void main(String[] arguments) {
+        Logger.INSTANCE = new Logger("SRMediaProvider");
+        Logger.debug("main: %s", Arrays.toString(arguments));
+        int versionCode = -1;
+        if (arguments != null) {
+            for (String argument : arguments) {
+                if (argument.startsWith("--version-code=")) {
+                    try {
+                        versionCode = Integer.parseInt(argument.substring(15));
+                    } catch (Throwable invalidVersionCode) {
+                    }
+                }
+            }
+        }
+        Logger.debug("version code %d", versionCode);
         try {
             new DownloadProviderProcess().install();
-        } catch (Throwable th) {
-            m0.b.d(th, "install failed", new Object[0]);
+            Log.i(Logger.INSTANCE.tag, "install");
+        } catch (Throwable error) {
+            Logger.INSTANCE.warn(error, "install failed");
         }
     }
 
-    @Override // rikka.storageisolation.u0
-    public final IBinder c(String str, IBinder iBinder) {
-        if (!"activity".equals(str)) {
-            return iBinder;
+    @Override // ServiceManagerHook
+    public final IBinder onServiceLookup(String serviceName, IBinder service) {
+        if (!"activity".equals(serviceName)) {
+            return service;
         }
-        return new a(iBinder);
+        Logger.debug("getService %s %s", serviceName, service);
+        return new DownloadProviderProcess.ActivityManagerHook(service);
     }
 }

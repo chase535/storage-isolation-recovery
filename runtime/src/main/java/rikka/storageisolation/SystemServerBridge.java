@@ -75,9 +75,9 @@ public final class SystemServerBridge {
                 writeNoException(reply);
                 return true;
             case ACTION_ADD_ISOLATED_UIDS:
-                int[] uids = data.createIntArray();
-                if (uids != null) {
-                    for (int uid : uids) {
+                int[] receivedUids = data.createIntArray();
+                if (receivedUids != null) {
+                    for (int uid : receivedUids) {
                         ISOLATED_UIDS.add(uid);
                     }
                 }
@@ -103,22 +103,22 @@ public final class SystemServerBridge {
         }
     }
 
-    private static boolean receiveCoreBinder(IBinder binder, Parcel reply) {
-        long identity = Binder.clearCallingIdentity();
+    private static boolean receiveCoreBinder(IBinder receivedBinder, Parcel reply) {
+        long callingIdentity = Binder.clearCallingIdentity();
         try {
-            if (binder != null) {
-                coreService = binder;
+            if (receivedBinder != null) {
+                coreService = receivedBinder;
                 try {
-                    binder.linkToDeath(() -> {
+                    receivedBinder.linkToDeath(() -> {
                         coreService = null;
                         SERVICE_READY.set(false);
                         Log.i(TAG, "service is dead");
                     }, 0);
-                } catch (RemoteException ignored) {
+                } catch (RemoteException linkFailure) {
                 }
             }
         } finally {
-            Binder.restoreCallingIdentity(identity);
+            Binder.restoreCallingIdentity(callingIdentity);
         }
         writeNoException(reply);
         return true;
@@ -137,37 +137,37 @@ public final class SystemServerBridge {
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     private static void writeInstalledList(
-            Parcel data, Parcel reply, boolean applications) {
+            Parcel data, Parcel reply, boolean queryApplications) {
         long queryFlags = data.readLong();
         int userId = data.readInt();
-        List list;
+        List installedItems;
 
-        long identity = Binder.clearCallingIdentity();
+        long callingIdentity = Binder.clearCallingIdentity();
         try {
             IPackageManager packageManager =
                     PackageManagerHolder.PACKAGE_MANAGER.getServiceInterface();
-            ParceledListSlice slice;
-            if (applications) {
-                slice = Build.VERSION.SDK_INT >= 33
+            ParceledListSlice installedSlice;
+            if (queryApplications) {
+                installedSlice = Build.VERSION.SDK_INT >= 33
                         ? packageManager.getInstalledApplications(queryFlags, userId)
                         : packageManager.getInstalledApplications((int) queryFlags, userId);
             } else {
-                slice = Build.VERSION.SDK_INT >= 33
+                installedSlice = Build.VERSION.SDK_INT >= 33
                         ? packageManager.getInstalledPackages(queryFlags, userId)
                         : packageManager.getInstalledPackages((int) queryFlags, userId);
             }
-            list = slice == null || slice.getList() == null
+            installedItems = installedSlice == null || installedSlice.getList() == null
                     ? Collections.emptyList()
-                    : slice.getList();
-        } catch (Throwable ignored) {
-            list = Collections.emptyList();
+                    : installedSlice.getList();
+        } catch (Throwable packageQueryFailure) {
+            installedItems = Collections.emptyList();
         } finally {
-            Binder.restoreCallingIdentity(identity);
+            Binder.restoreCallingIdentity(callingIdentity);
         }
 
         if (reply != null) {
             reply.writeNoException();
-            new ParcelableListSlice(list).writeToParcel(reply, 0);
+            new ParcelableListSlice(installedItems).writeToParcel(reply, 0);
         }
     }
 

@@ -63,8 +63,7 @@ std::optional<DaemonCandidate> parse_daemon_candidate(std::string_view name) {
     int version = 0;
     const auto [end, error] = std::from_chars(
         version_text.data(), version_text.data() + version_text.size(), version);
-    if (error != std::errc{} ||
-        end != version_text.data() + version_text.size() || version <= 0) {
+    if (error != std::errc{} || end == version_text.data() || version <= 0) {
         return std::nullopt;
     }
     return DaemonCandidate{version, name};

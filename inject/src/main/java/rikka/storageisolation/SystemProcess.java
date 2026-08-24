@@ -1,6 +1,7 @@
 package rikka.storageisolation;
 
 import android.app.ActivityThread;
+import android.app.ContextImpl;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.IntentFilter;
@@ -13,153 +14,142 @@ import android.os.Parcel;
 import android.os.UserHandle;
 import android.util.Log;
 import java.util.ArrayList;
-import rikka.storageisolation.s0;
+import java.util.Arrays;
+import rikka.storageisolation.PackageReceiver;
 
-public final class SystemProcess extends u0 {
-    public static final a1 c = new a1();
-    public static final ArrayList d;
-    public ArrayList b = new ArrayList();
+public final class SystemProcess extends ServiceManagerHook {
+    public static final SystemServerBridge BRIDGE = new SystemServerBridge();
+    public static final ArrayList<String> REQUIRED_SERVICES;
+    public ArrayList<String> pendingServices = new ArrayList<>();
 
     static {
-        ArrayList arrayList = new ArrayList();
-        d = arrayList;
-        arrayList.add("package");
-        arrayList.add("user");
-        arrayList.add("activity");
-        arrayList.add("appops");
-        arrayList.add("mount");
-        arrayList.add("input");
-        arrayList.add("launcherapps");
+        ArrayList<String> serviceNames = new ArrayList<>();
+        REQUIRED_SERVICES = serviceNames;
+        serviceNames.add("package");
+        serviceNames.add("user");
+        serviceNames.add("activity");
+        serviceNames.add("appops");
+        serviceNames.add("mount");
+        serviceNames.add("input");
+        serviceNames.add("launcherapps");
         if (Build.VERSION.SDK_INT >= 30) {
-            arrayList.add("permissionmgr");
+            serviceNames.add("permissionmgr");
         }
     }
 
-    public static boolean execTransact(int i, long j, long j2, int i2) {
-        boolean zA;
-        Parcel parcelA = t0.a(j);
-        Parcel parcelA2 = t0.a(j2);
-        if (parcelA == null) {
+    public static boolean execTransact(
+            int transactionCode, long dataPointer, long replyPointer, int flags) {
+        boolean handled;
+        Parcel data = NativeParcelCompat.obtainFromNativePointer(dataPointer);
+        Parcel reply = NativeParcelCompat.obtainFromNativePointer(replyPointer);
+        if (data == null) {
             return false;
         }
         try {
-            c.getClass();
-            zA = a1.a(parcelA, parcelA2);
-        } catch (Exception e) {
-            if ((i2 & 1) != 0) {
-                m0.b.d(e, "Caught a Exception from the binder stub implementation.", new Object[0]);
+            BRIDGE.getClass();
+            handled = SystemServerBridge.onTransact(data, reply);
+        } catch (Exception error) {
+            if ((flags & IBinder.FLAG_ONEWAY) != 0) {
+                Logger.INSTANCE.warn(error,
+                        "Caught a Exception from the binder stub implementation.");
             } else {
-                parcelA2.setDataPosition(0);
-                parcelA2.writeException(e);
+                reply.setDataPosition(0);
+                reply.writeException(error);
             }
-            zA = true;
+            handled = true;
         }
-        if (zA) {
-            parcelA.recycle();
-            if (parcelA2 != null) {
-                parcelA2.recycle();
+        if (handled) {
+            data.recycle();
+            if (reply != null) {
+                reply.recycle();
             }
         }
-        return zA;
+        return handled;
     }
 
-    public static void main(String[] strArr) {
-        m0.b = new m0("SRSystemServer");
-        if (strArr != null) {
-            for (String str : strArr) {
-                if (str.startsWith("--version-code=")) {
+    public static void main(String[] arguments) {
+        Logger.INSTANCE = new Logger("SRSystemServer");
+        Logger.debug("main: %s", Arrays.toString(arguments));
+        if (arguments != null) {
+            for (String argument : arguments) {
+                if (argument.startsWith("--version-code=")) {
                     try {
-                        g.c = Integer.parseInt(str.substring(15));
-                    } catch (Throwable unused) {
+                        RuntimeState.moduleVersionCode =
+                                Integer.parseInt(argument.substring(15));
+                    } catch (Throwable invalidVersionCode) {
                     }
-                } else if (str.startsWith("--version-name=")) {
-                    g.d = str.substring(15);
-                } else if (str.startsWith("--variant=")) {
-                    g.e = str.substring(10);
+                } else if (argument.startsWith("--version-name=")) {
+                    RuntimeState.moduleVersionName = argument.substring(15);
+                } else if (argument.startsWith("--variant=")) {
+                    RuntimeState.moduleVariant = argument.substring(10);
                 }
             }
         }
+        Logger.debug("Module %s %s %d", RuntimeState.moduleVersionName,
+                RuntimeState.moduleVariant, RuntimeState.moduleVersionCode);
         try {
             new SystemProcess().install();
-        } catch (Throwable th) {
-            m0.b.d(th, "install failed", new Object[0]);
+            Log.i(Logger.INSTANCE.tag, "install");
+        } catch (Throwable error) {
+            Logger.INSTANCE.warn(error, "install failed");
         }
     }
 
-    @Override // rikka.storageisolation.u0
-    public final void a(String str) throws InterruptedException {
-        if (this.b == null) {
+    @Override // ServiceManagerHook
+    public final void onServiceAdded(String serviceName) throws InterruptedException {
+        if (this.pendingServices == null) {
             return;
         }
-        ArrayList arrayList = d;
-        if (arrayList.contains(str)) {
-            this.b.add(str);
-            if (this.b.containsAll(arrayList)) {
-                this.b = null;
-                int i = 20;
-                while (i > 0) {
-                    if (a1.c != null && a1.b.get()) {
+        ArrayList<String> requiredServices = REQUIRED_SERVICES;
+        if (requiredServices.contains(serviceName)) {
+            this.pendingServices.add(serviceName);
+            if (this.pendingServices.containsAll(requiredServices)) {
+                this.pendingServices = null;
+                Log.v(Logger.INSTANCE.tag, "waiting for service...");
+                int retriesRemaining = 20;
+                while (retriesRemaining > 0) {
+                    if (SystemServerBridge.coreService != null
+                            && SystemServerBridge.serviceReady.get()) {
+                        Log.i(Logger.INSTANCE.tag, "service is ready");
                         return;
                     }
-                    i--;
+                    if (SystemServerBridge.coreService != null) {
+                        Logger.INSTANCE.warn("service is not ready, %d retries left...",
+                                retriesRemaining);
+                    } else {
+                        Logger.INSTANCE.warn("service is not started, %d retries left...",
+                                retriesRemaining);
+                    }
+                    retriesRemaining--;
                     try {
                         Thread.sleep(1000L);
-                    } catch (InterruptedException e) {
-                        Log.e(m0.b.a, Log.getStackTraceString(e));
+                    } catch (InterruptedException error) {
+                        Log.e(Logger.INSTANCE.tag, Log.getStackTraceString(error));
                     }
                 }
             }
         }
     }
 
-    @Override // rikka.storageisolation.u0
-    public final IBinder b(String str, IBinder iBinder) {
-        if ("activity".equals(str)) {
+    @Override // ServiceManagerHook
+    public final IBinder onServiceAdding(String serviceName, IBinder service) {
+        Logger.debug("add service %s", serviceName);
+        if ("activity".equals(serviceName)) {
             try {
-                new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: rikka.storageisolation.e1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        s0.a aVar = s0.a;
-                        ActivityThread activityThreadCurrentActivityThread = ActivityThread.currentActivityThread();
-                        if (activityThreadCurrentActivityThread == null) {
-                            m0.b.b("ActivityThread is null");
-                            return;
-                        }
-                        Context systemContext = activityThreadCurrentActivityThread.getSystemContext();
-                        if (systemContext == null) {
-                            m0.b.b("context is null");
-                            return;
-                        }
-                        try {
-                            UserHandle userHandle = (UserHandle) UserHandle.class.getDeclaredField("ALL").get(null);
-                            IntentFilter intentFilter = new IntentFilter();
-                            intentFilter.addAction("android.intent.action.PACKAGE_ADDED");
-                            intentFilter.addAction("android.intent.action.PACKAGE_REMOVED");
-                            intentFilter.addDataScheme("package");
-                            HandlerThread handlerThread = new HandlerThread("sr-PackageReceiver");
-                            handlerThread.start();
-                            try {
-                                Context.class.getDeclaredMethod("registerReceiverAsUser", BroadcastReceiver.class, UserHandle.class, IntentFilter.class, String.class, Handler.class).invoke(systemContext, s0.a, userHandle, intentFilter, null, new Handler(handlerThread.getLooper()));
-                            } catch (Throwable th) {
-                                Log.w(m0.b.a, "registerReceiver failed", th);
-                            }
-                        } catch (Throwable th2) {
-                            Log.w(m0.b.a, "UserHandle.ALL", th2);
-                        }
-                    }
-                });
-            } catch (Throwable th) {
-                Log.w(m0.b.a, "post", th);
+                new Handler(Looper.getMainLooper()).post(new PackageReceiverRegistration());
+            } catch (Throwable error) {
+                Log.w(Logger.INSTANCE.tag, "post", error);
             }
         }
-        return iBinder;
+        return service;
     }
 
-    @Override // rikka.storageisolation.u0
-    public final IBinder c(String str, IBinder iBinder) {
-        if (!"vold".equals(str)) {
-            return iBinder;
+    @Override // ServiceManagerHook
+    public final IBinder onServiceLookup(String serviceName, IBinder service) {
+        if (!"vold".equals(serviceName)) {
+            return service;
         }
-        return new m1(iBinder);
+        Logger.debug("getService %s %s", serviceName, service);
+        return new VoldBinderHook(service);
     }
 }

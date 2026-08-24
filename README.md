@@ -7,7 +7,6 @@ Java/C++ 工程。安装包中的 `main.dex`、四个 ABI 的 Zygisk 库和 star
 ## 项目结构
 
 ```text
-core/             纯 Java 路径、配置和 provider 策略
 runtime/          可读的 Android Binder、Parcelable 与运行时适配层
 inject/           注入进程入口、Binder/provider hook 与发布 DEX 源码
 platform-stubs/   仅用于编译的 hidden API 签名，不进入运行产物
@@ -15,8 +14,11 @@ native/           Zygisk/companion、JNI/Binder/path hook、starter 与主机测
 module/           从源码汇总 DEX/四 ABI ELF 的确定性 Magisk ZIP 构建
 ```
 
-旧的 JADX、Smali、反汇编、映射表、历史源码镜像和取证脚本不属于正常工程源码，
-已经从当前项目树移除。
+旧的 JADX、Smali、反汇编、历史源码镜像和取证脚本不属于正常工程源码，
+已经从当前项目树移除。`inject` 内的文件、类型、字段和方法均使用真实职责命名，
+不再把 `a.java`、`a1.java` 一类发布版混淆名当作源码名。
+`module/r8-v29-release.map` 仅在 Release 构建时把这些语义名称映射回原 DEX ABI；
+它不包含字节码指令或实现逻辑。
 
 ## 构建
 
@@ -24,11 +26,11 @@ module/           从源码汇总 DEX/四 ABI ELF 的确定性 Magisk ZIP 构建
 
 - JDK 26
 - 用于主机测试的 CMake 和支持 C++20 的编译器；
-- Android SDK Platform 35、Build Tools 35.0.0、SDK CMake 3.22.1、NDK
-  27.2.12479018；
+- Android SDK Platform 35、Build Tools 35.0.0、SDK CMake 3.22.1、原发布版所用的
+  NDK 23.1.7779620（r23b）；
 - `ANDROID_SDK_ROOT`，或在 `local.properties` 中设置 `sdk.dir`。
 
-版本及 Build Tools 优化器/平台 JAR 校验值均记录在
+版本、原版 R8 4.0.52、Build Tools 和平台 JAR 校验值均记录在
 [`gradle.properties`](gradle.properties)。例如可通过 `sdkmanager` 安装 Android
 工具链：
 
@@ -37,7 +39,7 @@ sdkmanager \
   'platforms;android-35' \
   'build-tools;35.0.0' \
   'cmake;3.22.1' \
-  'ndk;27.2.12479018'
+  'ndk;23.1.7779620'
 ```
 
 然后执行：
@@ -53,10 +55,13 @@ module/build/distributions/storage-isolation-zygisk-v29.0.1.zip
 module/build/distributions/storage-isolation-zygisk-v29.0.1.zip.sha256
 ```
 
-构建会先运行 Java/JUnit 与主机 C++ 测试，再用固定版本的 R8 对 Java 代码执行
-Release 缩减和优化（保留动态 ABI 名称），并用 NDK 的 Release 配置生成
-`libstarter.so` 及四 ABI 的 `libstorage-isolation.so`。Release 产物会移除常规状态和
-verbose 日志，保留 warning/error 故障诊断。随后会校验 DEX 入口、ELF 架构/导出
+构建会先运行 Java/JUnit 与主机 C++ 测试，再从 R8 官方仓库取得经过 SHA-256
+验证的 4.0.52，并按原版 compatibility 模式对纯 Java 代码执行 Release 缩减和优化
+（保留动态 ABI 名称）。JDK 26 添加、旧 R8 无法读取的可选参数元数据会在 R8 输入
+JAR 中以纯 Java class-file 转换移除，不改变方法描述符或字节码逻辑。随后用 NDK 的
+Release 配置生成
+`libstarter.so` 及四 ABI 的 `libstorage-isolation.so`。恢复出的原始运行日志仍按原
+控制流保留。随后会校验 DEX 入口、ELF 架构/导出
 符号、ZIP 文件清单和每个文件的 SHA-256。GitHub Actions 安装相同版本的工具链、做
 两次干净打包并校验 ZIP 可复现性，然后上传 ZIP 与校验文件。
 
@@ -75,7 +80,8 @@ daemon。Binder 配置与文件监控事件同样由应用侧服务提供。构�
 MediaProvider FUSE 和真实文件系统行为仍应在目标 Android 版本与四种 ABI 的设备上
 做集成验证后再用于生产环境。
 
-更详细的模块关系见 [`docs/architecture.md`](docs/architecture.md)。
+更详细的模块关系见 [`docs/architecture.md`](docs/architecture.md)，AndroidX 源码版本
+与校验信息见 [`docs/ANDROIDX_SOURCE_PROVENANCE.md`](docs/ANDROIDX_SOURCE_PROVENANCE.md)。
 
 ## 权利说明
 

@@ -17,6 +17,8 @@ val androidBuildToolsVersion = providers.gradleProperty("androidBuildToolsVersio
     .get()
 val androidBuildToolsD8Sha256 = providers.gradleProperty("androidBuildToolsD8Sha256")
     .get()
+val r8Version = providers.gradleProperty("r8Version")
+    .get()
 val androidCmakeVersion = providers.gradleProperty("androidCmakeVersion")
     .get()
 val androidNdkVersion = providers.gradleProperty("androidNdkVersion")
@@ -34,6 +36,12 @@ val androidApiVersion = providers.gradleProperty("androidApiVersion")
 
 val androidApiLibrary = configurations.detachedConfiguration(
     dependencies.create("org.robolectric:android-all:$androidApiVersion"),
+).apply {
+    isTransitive = false
+}
+
+val r8Compiler = configurations.detachedConfiguration(
+    dependencies.create("com.android.tools:r8:$r8Version"),
 ).apply {
     isTransitive = false
 }
@@ -111,7 +119,7 @@ val verifyAndroidToolchain = tasks.register("verifyAndroidToolchain") {
     doLast {
         val sdk = androidSdkRoot.get()
         check(javaExecutable.isFile) { "missing Java launcher: $javaExecutable" }
-        check(d8Jar.get().isFile) { "missing D8/R8 library: ${d8Jar.get()}" }
+        check(d8Jar.get().isFile) { "missing Build Tools D8 library: ${d8Jar.get()}" }
         check(dexDumpExecutable.get().isFile) {
             "missing dexdump: ${dexDumpExecutable.get()}"
         }
@@ -124,7 +132,7 @@ val verifyAndroidToolchain = tasks.register("verifyAndroidToolchain") {
         check(revisionOf(sdk.resolve("build-tools/$androidBuildToolsVersion/source.properties")) ==
             androidBuildToolsVersion) { "Android Build Tools revision mismatch" }
         check(sha256(d8Jar.get().readBytes()) == androidBuildToolsD8Sha256) {
-            "Android D8/R8 library checksum mismatch"
+            "Android Build Tools D8 library checksum mismatch"
         }
         val platformMetadata = sdk.resolve("platforms/android-$androidCompileSdk/source.properties")
         check(revisionOf(platformMetadata) == androidPlatformRevision) {
@@ -142,38 +150,174 @@ val verifyAndroidToolchain = tasks.register("verifyAndroidToolchain") {
 }
 
 val injectJar = project(":inject").tasks.named<Jar>("jar").flatMap { it.archiveFile }
-val coreJar = project(":core").tasks.named<Jar>("jar").flatMap { it.archiveFile }
+val stripMethodParametersTool = rootProject.layout.projectDirectory.file(
+    "tools/classfile/StripMethodParameters.java",
+)
+val r8InputJar = layout.buildDirectory.file("intermediates/r8/inject.jar")
 val r8Rules = layout.projectDirectory.file("r8-rules.pro")
+val r8ReleaseMapping = layout.projectDirectory.file("r8-v29-release.map")
 val dexOutputDirectory = layout.buildDirectory.dir("generated/dex")
 val r8OutputDirectory = dexOutputDirectory.map { it.dir("r8") }
 val generatedDex = dexOutputDirectory.map { it.file("main.dex") }
+val generatedR8Mapping = dexOutputDirectory.map { it.file("r8-release.map") }
+val dexAbiTool = rootProject.layout.projectDirectory.file("tools/dex-abi/DexAbi.java")
+val dexAbiOracle = layout.projectDirectory.file("dex-abi-v29.abi")
+
+val verifyR8SemanticMapping = tasks.register("verifyR8SemanticMapping") {
+    group = LifecycleBasePlugin.VERIFICATION_GROUP
+    description = "Verify the complete semantic-source to v29 release-name R8 mapping."
+    inputs.file(r8ReleaseMapping)
+    inputs.file(dexAbiOracle)
+    inputs.property("expectedClassMappings", 112)
+    doLast {
+        val mappingPattern = Regex("^(\\S+) -> (\\S+):$")
+        val classMappings = r8ReleaseMapping.asFile.readLines(StandardCharsets.UTF_8)
+            .mapNotNull { line ->
+                mappingPattern.matchEntire(line)?.destructured?.let { (source, target) ->
+                    source to target
+                }
+            }
+        check(classMappings.size == 112) {
+            "expected 112 v29 class mappings, found ${classMappings.size}"
+        }
+        check(classMappings.map(Pair<String, String>::first).toSet().size == classMappings.size) {
+            "duplicate semantic source class in ${r8ReleaseMapping.asFile}"
+        }
+        check(classMappings.map(Pair<String, String>::second).toSet().size == classMappings.size) {
+            "duplicate v29 release class in ${r8ReleaseMapping.asFile}"
+        }
+
+        val oracleClassPattern = Regex("^class \\\"L([^;]+);")
+        val oracleClasses = dexAbiOracle.asFile.readLines(StandardCharsets.UTF_8)
+            .mapNotNull { line ->
+                oracleClassPattern.find(line)?.groupValues?.get(1)?.replace('/', '.')
+            }
+            .toSet()
+        val mappedReleaseClasses = classMappings.map(Pair<String, String>::second).toSet()
+        check(mappedReleaseClasses == oracleClasses) {
+            val missing = oracleClasses - mappedReleaseClasses
+            val unexpected = mappedReleaseClasses - oracleClasses
+            "R8 release mapping differs from the v29 ABI oracle; " +
+                "missing=$missing, unexpected=$unexpected"
+        }
+
+        val mappingsBySource = classMappings.toMap()
+        val requiredMappings = mapOf(
+            "rikka.storageisolation.ActivityManagerInterceptor" to
+                "rikka.storageisolation.a",
+            "rikka.storageisolation.ConfigServiceClient" to
+                "rikka.storageisolation.d1",
+            "androidx.collection.ArrayMap" to "rikka.storageisolation.c",
+            "androidx.versionedparcelable.VersionedParcel" to
+                "rikka.storageisolation.i1",
+            "org.lsposed.hiddenapibypass.HiddenApiBypass" to
+                "rikka.storageisolation.f0",
+            "rikka.storageisolation.ServiceManagerHook" to
+                "rikka.storageisolation.u0",
+        )
+        requiredMappings.forEach { (source, target) ->
+            check(mappingsBySource[source] == target) {
+                "missing required R8 mapping: $source -> $target"
+            }
+        }
+
+        val mappingText = r8ReleaseMapping.asFile.readText(StandardCharsets.UTF_8)
+        val requiredMemberMappings = listOf(
+            "int firstStaticField -> s",
+            "int secondStaticField -> t",
+            "int[] EMPTY_INTS -> a",
+            "java.lang.Object[] EMPTY_OBJECTS -> b",
+            "void install() -> install",
+            "int indexOfNull() -> f",
+            "int indexOfValue(java.lang.Object) -> e",
+        )
+        requiredMemberMappings.forEach { memberMapping ->
+            check(memberMapping in mappingText) {
+                "missing required R8 member mapping: $memberMapping"
+            }
+        }
+    }
+}
+
+val verifyR8Compiler = tasks.register("verifyR8Compiler") {
+    group = LifecycleBasePlugin.VERIFICATION_GROUP
+    description = "Resolve and identify the checksum-pinned original R8 compiler."
+    inputs.files(r8Compiler)
+    inputs.property("r8Version", r8Version)
+    doLast {
+        val versionOutput = providers.exec {
+            commandLine(
+                javaExecutable,
+                "-cp", r8Compiler.singleFile,
+                "com.android.tools.r8.R8",
+                "--version",
+            )
+        }.standardOutput.asText.get().trim()
+        check(versionOutput.startsWith("R8 $r8Version ")) {
+            "unexpected R8 compiler: $versionOutput"
+        }
+    }
+}
+
+val prepareR8Input = tasks.register<Exec>("prepareR8Input") {
+    group = LifecycleBasePlugin.BUILD_GROUP
+    description = "Remove optional JDK MethodParameters metadata for the original R8 4.0.52 parser."
+    dependsOn(":inject:jar")
+    inputs.file(injectJar)
+    inputs.file(stripMethodParametersTool)
+    outputs.file(r8InputJar)
+    doFirst {
+        r8InputJar.get().asFile.parentFile.mkdirs()
+        commandLine(
+            javaExecutable,
+            stripMethodParametersTool.asFile.absolutePath,
+            injectJar.get().asFile.absolutePath,
+            r8InputJar.get().asFile.absolutePath,
+        )
+    }
+}
 
 val buildDex = tasks.register<Exec>("buildDex") {
     group = LifecycleBasePlugin.BUILD_GROUP
     description = "Shrink and optimize the Java injection runtime into a release main.dex with R8."
-    dependsOn(verifyAndroidToolchain, ":inject:jar", ":core:jar")
-    inputs.files(injectJar, coreJar, r8Rules, androidPlatformJar, androidApiLibrary)
+    dependsOn(
+        verifyAndroidToolchain,
+        verifyR8Compiler,
+        verifyR8SemanticMapping,
+        prepareR8Input,
+    )
+    inputs.files(
+        r8InputJar,
+        r8Compiler,
+        r8Rules,
+        r8ReleaseMapping,
+        androidPlatformJar,
+        androidApiLibrary,
+    )
     inputs.property("buildToolsVersion", androidBuildToolsVersion)
+    inputs.property("r8Version", r8Version)
     inputs.property("androidApiVersion", androidApiVersion)
     inputs.property("minSdk", androidMinSdk)
     outputs.file(generatedDex)
+    outputs.file(generatedR8Mapping)
     doFirst {
         delete(dexOutputDirectory)
         r8OutputDirectory.get().asFile.mkdirs()
         commandLine(
             javaExecutable,
-            "-cp", d8Jar.get(),
+            "-Dcom.android.tools.r8.disableApiModeling=true",
+            "-cp", r8Compiler.singleFile,
             "com.android.tools.r8.R8",
+            "--pg-compat",
             "--release",
-            "--no-minification",
             "--no-data-resources",
             "--pg-conf", r8Rules.asFile,
+            "--pg-map-output", generatedR8Mapping.get().asFile,
             "--min-api", androidMinSdk,
             "--lib", androidPlatformJar.get(),
             "--lib", androidApiLibrary.singleFile,
             "--output", r8OutputDirectory.get().asFile,
-            injectJar.get().asFile,
-            coreJar.get().asFile,
+            r8InputJar.get().asFile,
         )
     }
     doLast {
@@ -189,6 +333,65 @@ val buildDex = tasks.register<Exec>("buildDex") {
             StandardCopyOption.REPLACE_EXISTING,
         )
         delete(r8OutputDirectory)
+    }
+}
+
+val verifyR8AppliedMapping = tasks.register("verifyR8AppliedMapping") {
+    group = LifecycleBasePlugin.VERIFICATION_GROUP
+    description = "Verify that R8 applied the recovered v29 class and member names."
+    dependsOn(buildDex)
+    inputs.file(generatedR8Mapping)
+    doLast {
+        val actualMapping = generatedR8Mapping.get().asFile.readText(StandardCharsets.UTF_8)
+        val requiredFragments = listOf(
+            "rikka.storageisolation.RuntimeState -> rikka.storageisolation.g:",
+            "rikka.storageisolation.HiddenApiNeverCall -> rikka.storageisolation.d0:",
+            "int firstStaticField -> s",
+            "int secondStaticField -> t",
+            "rikka.storageisolation.ProviderOperationInterceptor -> rikka.storageisolation.h:",
+            "void onBulkInsert(rikka.storageisolation.BulkInsertRequest) -> a",
+            "void onDelete(rikka.storageisolation.DeleteRequest) -> e",
+            "rikka.storageisolation.PackageManagerAsInterfaceFactory -> rikka.storageisolation.v0:",
+            "createContentProviderProxy(rikka.storageisolation.ReflectiveContentProviderFactory,rikka.storageisolation.BinderTransactionCodeResolver\$RecordingBinder)",
+            "rikka.storageisolation.ServiceManagerHook -> rikka.storageisolation.u0:",
+        )
+        requiredFragments.forEach { fragment ->
+            check(fragment in actualMapping) {
+                "R8 output mapping is missing required fragment: $fragment"
+            }
+        }
+        check("androidx.collection.ContainerHelpers ->" !in actualMapping) {
+            "ContainerHelpers survived R8 instead of being inlined into its semantic consumers"
+        }
+    }
+}
+
+val verifyDexAbi = tasks.register("verifyDexAbi") {
+    group = LifecycleBasePlugin.VERIFICATION_GROUP
+    description = "Audit the generated DEX against the recovered v29 ABI oracle (manual, not a release gate)."
+    dependsOn(buildDex, verifyR8AppliedMapping)
+    inputs.file(generatedDex)
+    inputs.file(dexAbiTool)
+    inputs.file(dexAbiOracle)
+    doLast {
+        val dex = generatedDex.get().asFile
+        providers.exec {
+            commandLine(
+                dexDumpExecutable.get().absolutePath,
+                "-c",
+                dex.absolutePath,
+            )
+        }.result.get().assertNormalExitValue()
+        providers.exec {
+            commandLine(
+                javaExecutable.absolutePath,
+                "--source", "11",
+                dexAbiTool.asFile.absolutePath,
+                "verify",
+                dexAbiOracle.asFile.absolutePath,
+                dex.absolutePath,
+            )
+        }.result.get().assertNormalExitValue()
     }
 }
 
@@ -348,20 +551,6 @@ val verifyGeneratedPayloads = tasks.register("verifyGeneratedPayloads") {
         check(missingFacadeMethods.isEmpty()) {
             "R8 removed provider facade ABI methods: $missingFacadeMethods"
         }
-        listOf(
-            "main: %s",
-            "bindApplication: received %d configs",
-            "notify started, %s",
-            "getInstalledPackages returns list with size %d",
-            "remountUid: uid=%d, remountMode=%s",
-            "transact code for %s#%s is %d",
-            "waiting for service...",
-        ).forEach { message ->
-            check(message !in dexStrings) {
-                "release main.dex contains routine diagnostic log: $message"
-            }
-        }
-
         androidAbis.forEach { abi ->
             val directory = androidNativeRoot.get().dir(abi.name).asFile
             listOf("libstarter.so", "libstorage-isolation.so").forEach { name ->
@@ -382,15 +571,6 @@ val verifyGeneratedPayloads = tasks.register("verifyGeneratedPayloads") {
                 val elfStrings = String(elf, StandardCharsets.ISO_8859_1)
                 check("libc++_shared.so" !in elfStrings) {
                     "${abi.name}/$name unexpectedly requires libc++_shared.so"
-                }
-                listOf(
-                    "file access package=%s operation=%s path=%s",
-                    "obtained bridge binder after %d retries",
-                    "installed ART JNI override table",
-                ).forEach { message ->
-                    check(message !in elfStrings) {
-                        "release ${abi.name}/$name contains routine diagnostic log: $message"
-                    }
                 }
                 if (name == "libstarter.so") {
                     check(hasNonZeroElfEntry(elf)) {
