@@ -293,7 +293,7 @@ using CallIntMethodV = jint (*)(JNIEnv*, jobject, jmethodID, va_list);
 using CallObjectMethodV = jobject (*)(JNIEnv*, jobject, jmethodID, va_list);
 using NativeNew = jlong (*)(JNIEnv*, jobject, jobject);
 using GetEnv = jint (*)(JavaVM*, void**, jint);
-using AttachCurrentThread = jint (*)(JavaVM*, void**, void*);
+using AttachCurrentThread = jint (*)(JavaVM*, JNIEnv**, void*);
 
 GetMethodId original_get_method_id = nullptr;
 RegisterNatives original_register_natives = nullptr;
@@ -492,7 +492,7 @@ jint hooked_get_env(JavaVM* vm, void** env, jint version) {
     return result;
 }
 
-jint hooked_attach_current_thread(JavaVM* vm, void** env, void* arguments) {
+jint hooked_attach_current_thread(JavaVM* vm, JNIEnv** env, void* arguments) {
     const jint result = original_attach_current_thread(vm, env, arguments);
     if (result == JNI_OK && env != nullptr) apply_media_jni_table(*env);
     return result;
