@@ -1,6 +1,6 @@
 #include "storage_isolation/protocol.hpp"
 
-#include <bit>
+#include <cstring>
 
 namespace storage_isolation {
 
@@ -21,7 +21,9 @@ std::int32_t decode_wire_int32(
                       (std::to_integer<std::uint32_t>(bytes[1]) << 8U) |
                       (std::to_integer<std::uint32_t>(bytes[2]) << 16U) |
                       (std::to_integer<std::uint32_t>(bytes[3]) << 24U);
-    return std::bit_cast<std::int32_t>(bits);
+    std::int32_t value;
+    std::memcpy(&value, &bits, sizeof(value));
+    return value;
 }
 
 std::optional<CompanionCommand> decode_companion_command(
