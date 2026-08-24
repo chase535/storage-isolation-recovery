@@ -28,7 +28,7 @@ import androidx.annotation.RestrictTo;
 import androidx.core.graphics.drawable.IconCompat;
 import androidx.core.util.Preconditions;
 import androidx.versionedparcelable.ParcelField;
-import rikka.storageisolation.k1;
+import androidx.versionedparcelable.VersionedParcelable;
 import androidx.versionedparcelable.VersionedParcelize;
 
 /**
@@ -38,52 +38,52 @@ import androidx.versionedparcelable.VersionedParcelize;
  * This is a backward-compatible version of {@link RemoteAction}.
  */
 @VersionedParcelize(jetifyAs = "android.support.v4.app.RemoteActionCompat")
-public final class RemoteActionCompat implements k1 {
+public final class RemoteActionCompat implements VersionedParcelable {
     /**
      * @hide
      */
     @RestrictTo(LIBRARY_GROUP)
     @ParcelField(1)
-    public IconCompat a;
+    public IconCompat mIcon;
     /**
      * @hide
      */
     @RestrictTo(LIBRARY_GROUP)
     @ParcelField(2)
-    public CharSequence b;
+    public CharSequence mTitle;
     /**
      * @hide
      */
     @RestrictTo(LIBRARY_GROUP)
     @ParcelField(3)
-    public CharSequence c;
+    public CharSequence mContentDescription;
     /**
      * @hide
      */
     @RestrictTo(LIBRARY_GROUP)
     @ParcelField(4)
-    public PendingIntent d;
+    public PendingIntent mActionIntent;
     /**
      * @hide
      */
     @RestrictTo(LIBRARY_GROUP)
     @ParcelField(5)
-    public boolean e;
+    public boolean mEnabled;
     /**
      * @hide
      */
     @RestrictTo(LIBRARY_GROUP)
     @ParcelField(6)
-    public boolean f;
+    public boolean mShouldShowIcon;
 
     public RemoteActionCompat(@NonNull IconCompat icon, @NonNull CharSequence title,
             @NonNull CharSequence contentDescription, @NonNull PendingIntent intent) {
-        a = Preconditions.checkNotNull(icon);
-        b = Preconditions.checkNotNull(title);
-        c = Preconditions.checkNotNull(contentDescription);
-        d = Preconditions.checkNotNull(intent);
-        e = true;
-        f = true;
+        mIcon = Preconditions.checkNotNull(icon);
+        mTitle = Preconditions.checkNotNull(title);
+        mContentDescription = Preconditions.checkNotNull(contentDescription);
+        mActionIntent = Preconditions.checkNotNull(intent);
+        mEnabled = true;
+        mShouldShowIcon = true;
     }
 
     /**
@@ -98,12 +98,12 @@ public final class RemoteActionCompat implements k1 {
      */
     public RemoteActionCompat(@NonNull RemoteActionCompat other) {
         Preconditions.checkNotNull(other);
-        a = other.a;
-        b = other.b;
-        c = other.c;
-        d = other.d;
-        e = other.e;
-        f = other.f;
+        mIcon = other.mIcon;
+        mTitle = other.mTitle;
+        mContentDescription = other.mContentDescription;
+        mActionIntent = other.mActionIntent;
+        mEnabled = other.mEnabled;
+        mShouldShowIcon = other.mShouldShowIcon;
     }
 
     /**
@@ -127,56 +127,56 @@ public final class RemoteActionCompat implements k1 {
      * Sets whether this action is enabled.
      */
     public void setEnabled(boolean enabled) {
-        e = enabled;
+        mEnabled = enabled;
     }
 
     /**
      * Return whether this action is enabled.
      */
     public boolean isEnabled() {
-        return e;
+        return mEnabled;
     }
 
     /**
      * Sets whether the icon should be shown.
      */
     public void setShouldShowIcon(boolean shouldShowIcon) {
-        f = shouldShowIcon;
+        mShouldShowIcon = shouldShowIcon;
     }
 
     /**
      * Return whether the icon should be shown.
      */
     public boolean shouldShowIcon() {
-        return f;
+        return mShouldShowIcon;
     }
 
     /**
      * Return an icon representing the action.
      */
     public @NonNull IconCompat getIcon() {
-        return a;
+        return mIcon;
     }
 
     /**
      * Return an title representing the action.
      */
     public @NonNull CharSequence getTitle() {
-        return b;
+        return mTitle;
     }
 
     /**
      * Return a content description representing the action.
      */
     public @NonNull CharSequence getContentDescription() {
-        return c;
+        return mContentDescription;
     }
 
     /**
      * Return the action intent.
      */
     public @NonNull PendingIntent getActionIntent() {
-        return d;
+        return mActionIntent;
     }
 
     /**
@@ -187,8 +187,8 @@ public final class RemoteActionCompat implements k1 {
     @RequiresApi(26)
     @NonNull
     public RemoteAction toRemoteAction() {
-        RemoteAction action = new RemoteAction(a.toIcon(), b, c,
-                d);
+        RemoteAction action = new RemoteAction(mIcon.toIcon(), mTitle, mContentDescription,
+                mActionIntent);
         action.setEnabled(isEnabled());
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             action.setShouldShowIcon(shouldShowIcon());
@@ -196,4 +196,3 @@ public final class RemoteActionCompat implements k1 {
         return action;
     }
 }
-

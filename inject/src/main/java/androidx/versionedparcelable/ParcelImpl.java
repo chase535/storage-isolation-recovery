@@ -19,29 +19,31 @@ package androidx.versionedparcelable;
 import android.annotation.SuppressLint;
 import android.os.Parcel;
 import android.os.Parcelable;
-import androidx.annotation.RestrictTo;
-import java.lang.reflect.InvocationTargetException;
-import rikka.storageisolation.j1;
-import rikka.storageisolation.k1;
 
-/** AndroidX 1.1.1 parcel wrapper adapted to the v29 runtime's relocated parcel classes. */
+import androidx.annotation.RestrictTo;
+
+/**
+ * @hide
+ */
 @RestrictTo(RestrictTo.Scope.LIBRARY)
 @SuppressLint("BanParcelableUsage")
 public class ParcelImpl implements Parcelable {
 
-    public final k1 a;
+    private final VersionedParcelable mParcel;
 
-    public ParcelImpl(k1 parcel) {
-        a = parcel;
+    public ParcelImpl(VersionedParcelable parcel) {
+        mParcel = parcel;
     }
 
-    public ParcelImpl(Parcel in) {
-        a = new j1(in).l();
+    protected ParcelImpl(Parcel in) {
+        mParcel = new VersionedParcelParcel(in).readVersionedParcelable();
     }
 
-    @SuppressWarnings("unchecked")
-    public <T extends k1> T getVersionedParcel() {
-        return (T) a;
+    /**
+     */
+    @SuppressWarnings("TypeParameterUnusedInFormals")
+    public <T extends VersionedParcelable> T getVersionedParcel() {
+        return (T) mParcel;
     }
 
     @Override
@@ -51,16 +53,11 @@ public class ParcelImpl implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
-        try {
-            new j1(dest).t(a);
-        } catch (IllegalAccessException | InvocationTargetException e) {
-            throw new RuntimeException(e);
-        }
+        VersionedParcelParcel parcel = new VersionedParcelParcel(dest);
+        parcel.writeVersionedParcelable(mParcel);
     }
 
-    public static final Creator<ParcelImpl> CREATOR = new a();
-
-    public static class a implements Creator<ParcelImpl> {
+    public static final Creator<ParcelImpl> CREATOR = new Creator<ParcelImpl>() {
         @Override
         public ParcelImpl createFromParcel(Parcel in) {
             return new ParcelImpl(in);
@@ -70,5 +67,5 @@ public class ParcelImpl implements Parcelable {
         public ParcelImpl[] newArray(int size) {
             return new ParcelImpl[size];
         }
-    }
+    };
 }

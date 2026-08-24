@@ -31,11 +31,11 @@ public final class LazyServiceBinder<T extends IInterface>
         if (service != null) {
             return service;
         }
-        IBinder current = getBinder();
-        if (current == null) {
+        IBinder serviceBinder = getBinder();
+        if (serviceBinder == null) {
             return null;
         }
-        service = factory.asInterface(current);
+        service = factory.asInterface(serviceBinder);
         return service;
     }
 
@@ -43,16 +43,16 @@ public final class LazyServiceBinder<T extends IInterface>
         if (binder != null) {
             return binder;
         }
-        IBinder current = ServiceManager.getService("package");
-        if (current == null) {
+        IBinder serviceBinder = ServiceManager.getService("package");
+        if (serviceBinder == null) {
             return null;
         }
         try {
-            current.linkToDeath(this, 0);
-        } catch (Throwable ignored) {
+            serviceBinder.linkToDeath(this, 0);
+        } catch (Throwable linkFailure) {
         }
-        binder = current;
-        return current;
+        binder = serviceBinder;
+        return serviceBinder;
     }
 
     @Override
@@ -64,74 +64,76 @@ public final class LazyServiceBinder<T extends IInterface>
 
     @Override
     public String getInterfaceDescriptor() throws RemoteException {
-        IBinder current = getBinder();
-        return current == null ? null : current.getInterfaceDescriptor();
+        IBinder serviceBinder = getBinder();
+        return serviceBinder == null ? null : serviceBinder.getInterfaceDescriptor();
     }
 
     @Override
     public boolean pingBinder() {
-        IBinder current = getBinder();
-        return current != null && current.pingBinder();
+        IBinder serviceBinder = getBinder();
+        return serviceBinder != null && serviceBinder.pingBinder();
     }
 
     @Override
     public boolean isBinderAlive() {
-        IBinder current = getBinder();
-        return current != null && current.isBinderAlive();
+        IBinder serviceBinder = getBinder();
+        return serviceBinder != null && serviceBinder.isBinderAlive();
     }
 
     @Override
     public IInterface queryLocalInterface(String descriptor) {
-        IBinder current = getBinder();
-        return current == null ? null : current.queryLocalInterface(descriptor);
+        IBinder serviceBinder = getBinder();
+        return serviceBinder == null ? null : serviceBinder.queryLocalInterface(descriptor);
     }
 
     @Override
-    public void dump(FileDescriptor fd, String[] args) throws RemoteException {
-        IBinder current = getBinder();
-        if (current != null) {
-            current.dump(fd, args);
+    public void dump(FileDescriptor fileDescriptor, String[] arguments) throws RemoteException {
+        IBinder serviceBinder = getBinder();
+        if (serviceBinder != null) {
+            serviceBinder.dump(fileDescriptor, arguments);
         }
     }
 
     @Override
-    public void dumpAsync(FileDescriptor fd, String[] args) throws RemoteException {
-        IBinder current = getBinder();
-        if (current != null) {
-            current.dumpAsync(fd, args);
+    public void dumpAsync(FileDescriptor fileDescriptor, String[] arguments)
+            throws RemoteException {
+        IBinder serviceBinder = getBinder();
+        if (serviceBinder != null) {
+            serviceBinder.dumpAsync(fileDescriptor, arguments);
         }
     }
 
     /** Forwarding bridge required by modern framework compile stubs. */
     @Override
     public void shellCommand(
-            FileDescriptor in,
-            FileDescriptor out,
-            FileDescriptor err,
-            String[] args,
+            FileDescriptor input,
+            FileDescriptor output,
+            FileDescriptor error,
+            String[] arguments,
             ShellCallback callback,
             ResultReceiver resultReceiver) throws RemoteException {
-        IBinder current = getBinder();
-        if (current != null) {
-            current.shellCommand(in, out, err, args, callback, resultReceiver);
+        IBinder serviceBinder = getBinder();
+        if (serviceBinder != null) {
+            serviceBinder.shellCommand(
+                    input, output, error, arguments, callback, resultReceiver);
         }
     }
 
     @Override
-    public boolean transact(int code, Parcel data, Parcel reply, int flags)
+    public boolean transact(int transactionCode, Parcel data, Parcel reply, int flags)
             throws RemoteException {
-        IBinder current = getBinder();
-        if (current == null) {
+        IBinder serviceBinder = getBinder();
+        if (serviceBinder == null) {
             return false;
         }
         try {
-            return current.transact(code, data, reply, flags);
-        } catch (DeadObjectException ignored) {
+            return serviceBinder.transact(transactionCode, data, reply, flags);
+        } catch (DeadObjectException deadBinderException) {
             binder = null;
             // Reconnect for future calls while preserving this transaction's
             // retry behavior.
             if (getBinder() != null) {
-                return current.transact(code, data, reply, flags);
+                return serviceBinder.transact(transactionCode, data, reply, flags);
             }
             return false;
         }
@@ -140,15 +142,15 @@ public final class LazyServiceBinder<T extends IInterface>
     @Override
     public void linkToDeath(DeathRecipient recipient, int flags)
             throws RemoteException {
-        IBinder current = getBinder();
-        if (current != null) {
-            current.linkToDeath(recipient, flags);
+        IBinder serviceBinder = getBinder();
+        if (serviceBinder != null) {
+            serviceBinder.linkToDeath(recipient, flags);
         }
     }
 
     @Override
     public boolean unlinkToDeath(DeathRecipient recipient, int flags) {
-        IBinder current = getBinder();
-        return current != null && current.unlinkToDeath(recipient, flags);
+        IBinder serviceBinder = getBinder();
+        return serviceBinder != null && serviceBinder.unlinkToDeath(recipient, flags);
     }
 }

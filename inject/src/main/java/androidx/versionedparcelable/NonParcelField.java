@@ -35,4 +35,3 @@ import java.lang.annotation.Target;
 @RestrictTo(LIBRARY_GROUP_PREFIX)
 public @interface NonParcelField {
 }
-

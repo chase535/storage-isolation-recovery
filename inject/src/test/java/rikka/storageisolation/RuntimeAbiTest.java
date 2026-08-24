@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import android.content.IContentProvider;
 import android.os.IBinder;
 
+import androidx.collection.ArrayMap;
+
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.Iterator;
@@ -29,14 +31,16 @@ final class RuntimeAbiTest {
 
     @Test
     void providerFacadeAndTransactionAdaptersRemainBinderCompatible() throws Exception {
-        assertTrue(IContentProvider.class.isAssignableFrom(n.class));
-        assertEquals(IBinder.class, n.class.getDeclaredMethod("asBinder").getReturnType());
-        assertTrue(g0.class.isAssignableFrom(o.class));
-        assertTrue(g0.class.isAssignableFrom(q.class));
-        assertTrue(g0.class.isAssignableFrom(r.class));
+        assertTrue(IContentProvider.class.isAssignableFrom(ContentProviderFacade.class));
+        assertEquals(IBinder.class,
+                ContentProviderFacade.class.getDeclaredMethod("asBinder").getReturnType());
+        assertTrue(InterceptableBinder.class.isAssignableFrom(ContentProviderStubApi26.class));
+        assertTrue(InterceptableBinder.class.isAssignableFrom(ContentProviderStubApi30.class));
+        assertTrue(InterceptableBinder.class.isAssignableFrom(ContentProviderStubApi31.class));
 
         Set<String> providerOperations = Set.of("bulkInsert", "delete", "insert", "query", "update");
-        long facadeOperations = java.util.Arrays.stream(n.class.getDeclaredMethods())
+        long facadeOperations = java.util.Arrays.stream(
+                        ContentProviderFacade.class.getDeclaredMethods())
                 .filter(method -> providerOperations.contains(method.getName()))
                 .peek(method -> {
                     assertTrue(Modifier.isPublic(method.getModifiers()));
@@ -45,44 +49,55 @@ final class RuntimeAbiTest {
                 .count();
         assertEquals(16, facadeOperations);
 
-        assertNotNull(o.class.getDeclaredMethod("insert", String.class,
+        assertNotNull(ContentProviderStubApi26.class.getDeclaredMethod("insert", String.class,
                 android.net.Uri.class, android.content.ContentValues.class));
-        assertNotNull(q.class.getDeclaredMethod("insert", String.class, String.class,
+        assertNotNull(ContentProviderStubApi30.class.getDeclaredMethod(
+                "insert", String.class, String.class,
                 android.net.Uri.class, android.content.ContentValues.class,
                 android.os.Bundle.class));
-        assertNotNull(r.class.getDeclaredMethod("insert", android.content.AttributionSource.class,
+        assertNotNull(ContentProviderStubApi31.class.getDeclaredMethod(
+                "insert", android.content.AttributionSource.class,
                 android.net.Uri.class, android.content.ContentValues.class,
                 android.os.Bundle.class));
 
     }
 
     @Test
-    void recoveredProviderPoliciesKeepTheirDexDescriptors() throws Exception {
-        assertStaticMethod(q0.class, "f", String.class, android.net.Uri.class);
-        assertStaticMethod(q0.class, "g", boolean.class,
+    void providerPoliciesExposeSemanticSourceApi() throws Exception {
+        assertStaticMethod(MediaProviderInterceptor.class, "getVolumeName", String.class,
+                android.net.Uri.class);
+        assertStaticMethod(MediaProviderInterceptor.class, "applyMutationPolicy", boolean.class,
                 String.class, String.class, int.class, ModulePackageConfig.class,
                 android.net.Uri.class, int.class, android.content.ContentValues.class);
-        assertStaticMethod(q0.class, "h", void.class,
+        assertStaticMethod(MediaProviderInterceptor.class,
+                "rewriteSelectionForVisibleFolders", void.class,
                 ModulePackageConfig.class, String.class, int.class, String.class,
                 String[].class, StringBuilder.class, java.util.ArrayList.class);
-        assertStaticMethod(v.class, "f", void.class,
+        assertStaticMethod(DownloadProviderInterceptor.class, "rewriteInsertHint", void.class,
                 String.class, ModulePackageConfig.class, android.content.ContentValues.class);
 
-        assertNotNull(q0.a.class.getDeclaredConstructor(android.database.Cursor.class,
+        assertNotNull(MediaProviderInterceptor.MediaCursor.class.getDeclaredConstructor(
+                android.database.Cursor.class,
                 int.class, android.util.ArraySet.class, int.class));
-        assertNotNull(v.a.class.getDeclaredConstructor(android.database.Cursor.class,
+        assertNotNull(DownloadProviderInterceptor.DownloadCursor.class.getDeclaredConstructor(
+                android.database.Cursor.class,
                 int.class, int.class, String[].class));
-        assertTrue(Modifier.isStatic(q0.a.class.getModifiers()));
-        assertTrue(Modifier.isStatic(v.a.class.getModifiers()));
-        assertNotNull(DownloadProviderProcess.a.class.getDeclaredConstructor(IBinder.class));
-        assertNotNull(MediaProviderProcess.a.class.getDeclaredConstructor(IBinder.class));
-        assertTrue(Modifier.isStatic(DownloadProviderProcess.a.class.getModifiers()));
-        assertTrue(Modifier.isStatic(MediaProviderProcess.a.class.getModifiers()));
+        assertTrue(Modifier.isStatic(MediaProviderInterceptor.MediaCursor.class.getModifiers()));
+        assertTrue(Modifier.isStatic(
+                DownloadProviderInterceptor.DownloadCursor.class.getModifiers()));
+        assertNotNull(DownloadProviderProcess.ActivityManagerHook.class
+                .getDeclaredConstructor(IBinder.class));
+        assertNotNull(MediaProviderProcess.ActivityManagerHook.class
+                .getDeclaredConstructor(IBinder.class));
+        assertTrue(Modifier.isStatic(
+                DownloadProviderProcess.ActivityManagerHook.class.getModifiers()));
+        assertTrue(Modifier.isStatic(
+                MediaProviderProcess.ActivityManagerHook.class.getModifiers()));
     }
 
     @Test
     void recoveredArrayMapKeepsAndroidxCollectionSemantics() {
-        c<CollisionKey, String> map = new c<>();
+        ArrayMap<CollisionKey, String> map = new ArrayMap<>();
         CollisionKey first = new CollisionKey("first");
         CollisionKey second = new CollisionKey("second");
         map.put(first, "one");
@@ -102,15 +117,16 @@ final class RuntimeAbiTest {
     }
 
     @Test
-    void hiddenApiBypassRetainsRecoveredArtLayoutAbi() throws Exception {
-        Class<?> bypass = Class.forName("rikka.storageisolation.f0", false,
+    void hiddenApiBypassRetainsSemanticArtLayoutApi() throws Exception {
+        Class<?> bypass = Class.forName("org.lsposed.hiddenapibypass.HiddenApiBypass", false,
                 RuntimeAbiTest.class.getClassLoader());
-        for (String field : new String[]{"a", "b", "c", "d", "e"}) {
+        for (String field : new String[]{"UNSAFE", "METHOD_OFFSET", "METHODS_OFFSET",
+                "ART_METHOD_SIZE", "ART_METHOD_BIAS"}) {
             assertNotNull(bypass.getDeclaredField(field));
         }
-        assertStaticMethod(bypass, "a", Object.class,
+        assertStaticMethod(bypass, "invokeBypass", Object.class,
                 Class.class, Object.class, String.class, Object[].class);
-        assertStaticMethod(bypass, "b", void.class, String[].class);
+        assertStaticMethod(bypass, "addHiddenApiExemptions", void.class, String[].class);
     }
 
     private static void assertStaticMethod(Class<?> owner, String name, Class<?> returnType,

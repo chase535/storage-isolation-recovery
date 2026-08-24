@@ -6,18 +6,19 @@
 package android.support.v4.app;
 
 import androidx.core.app.RemoteActionCompat;
+import androidx.versionedparcelable.VersionedParcel;
+
 import java.lang.reflect.InvocationTargetException;
-import rikka.storageisolation.i1;
 
 /** Jetifier compatibility parcelizer retained for old support-library class names. */
 public final class RemoteActionCompatParcelizer
         extends androidx.core.app.RemoteActionCompatParcelizer {
 
-    public static RemoteActionCompat read(i1 parcel) {
+    public static RemoteActionCompat read(VersionedParcel parcel) {
         return androidx.core.app.RemoteActionCompatParcelizer.read(parcel);
     }
 
-    public static void write(RemoteActionCompat action, i1 parcel)
+    public static void write(RemoteActionCompat action, VersionedParcel parcel)
             throws IllegalAccessException, InvocationTargetException {
         androidx.core.app.RemoteActionCompatParcelizer.write(action, parcel);
     }

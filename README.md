@@ -15,8 +15,10 @@ module/           从源码汇总 DEX/四 ABI ELF 的确定性 Magisk ZIP 构建
 ```
 
 旧的 JADX、Smali、反汇编、历史源码镜像和取证脚本不属于正常工程源码，
-已经从当前项目树移除。`module/r8-v29-collection.map` 仅记录 R8 的发布版
-类名映射，用于把可读 Java 内部类恢复为原 DEX ABI 名称；它不包含指令或实现。
+已经从当前项目树移除。`inject` 内的文件、类型、字段和方法均使用真实职责命名，
+不再把 `a.java`、`a1.java` 一类发布版混淆名当作源码名。
+`module/r8-v29-release.map` 仅在 Release 构建时把这些语义名称映射回原 DEX ABI；
+它不包含字节码指令或实现逻辑。
 
 ## 构建
 

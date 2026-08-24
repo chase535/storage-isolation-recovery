@@ -3,8 +3,8 @@ package rikka.storageisolation;
 import java.util.Arrays;
 
 public class ManagerApplicationProcess {
-    public static void main(String[] strArr) {
-        m0.b = new m0("SRManager");
-        m0.a("main: %s", Arrays.toString(strArr));
+    public static void main(String[] arguments) {
+        Logger.INSTANCE = new Logger("SRManager");
+        Logger.debug("main: %s", Arrays.toString(arguments));
     }
 }

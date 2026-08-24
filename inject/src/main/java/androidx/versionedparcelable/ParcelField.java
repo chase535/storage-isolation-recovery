@@ -38,4 +38,3 @@ public @interface ParcelField {
      */
     String defaultValue() default "";
 }
-

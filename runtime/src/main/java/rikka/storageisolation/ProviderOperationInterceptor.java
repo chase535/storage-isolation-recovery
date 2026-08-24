@@ -2,7 +2,7 @@ package rikka.storageisolation;
 
 import android.os.RemoteException;
 
-/** Semantic names for the five callbacks in DEX interface {@code h}. */
+/** Intercepts the five mutable content-provider operations used by the runtime. */
 public interface ProviderOperationInterceptor {
     void onBulkInsert(BulkInsertRequest request) throws RemoteException;
 

@@ -33,8 +33,8 @@ public class ParcelableListSlice<T extends Parcelable>
     @Override
     public int describeContents() {
         int contents = 0;
-        for (T item : list) {
-            contents |= item.describeContents();
+        for (T element : list) {
+            contents |= element.describeContents();
         }
         return contents;
     }

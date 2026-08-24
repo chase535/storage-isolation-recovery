@@ -17,9 +17,11 @@ the Android Java bootclasspath and the latter resolves hidden framework
 interfaces. The compiler is the checksum-pinned original R8 4.0.52 in
 compatibility mode, resolved from its official release repository rather than
 the newer compiler bundled in Build Tools 35. It performs release tree-shaking
-and optimization while minification stays disabled to preserve native,
-Parcelable, Binder-reflection, and ART-layout contracts. JAR-content checks
-reject leaked `android.*` stubs.
+and optimization. Source identifiers stay semantic; the complete
+`r8-v29-release.map` applies the recovered v29 release names during minification,
+while explicit keep rules preserve native, Parcelable, Binder-reflection, and
+ART-layout contracts. A mapping verifier checks all 112 release class names
+against the DEX ABI oracle. JAR-content checks reject leaked `android.*` stubs.
 
 ## Source build graph
 
@@ -27,6 +29,7 @@ reject leaked `android.*` stubs.
 :inject:jar
       | strip optional MethodParameters metadata
       | R8 4.0.52 compatibility shrink + optimize
+      | apply semantic-source -> v29 release-name mapping
       v
          main.dex -------------------------+
                                             |

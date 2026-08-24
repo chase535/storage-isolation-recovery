@@ -3,13 +3,17 @@
 -allowaccessmodification
 -renamesourcefileattribute SourceFile
 
-# Reproduce the release names of the relocated AndroidX Collection classes.
-# Minification must be enabled for -applymapping to take effect. Freeze every
-# unrelated program name while still allowing R8 to shrink and optimize it.
--applymapping r8-v29-collection.map
--keepnames,allowoptimization class !rikka.storageisolation.c$**,**
--keepclassmembernames,allowoptimization class !rikka.storageisolation.c,!rikka.storageisolation.c$**,!rikka.storageisolation.l0,** {
-    *;
+# Reproduce all recovered v29 release names from readable semantic Java names.
+# Minification remains enabled because -applymapping is the compiler-level
+# bridge between maintainable source identifiers and the release DEX ABI.
+-applymapping r8-v29-release.map
+
+# Preserve exact one-character release members retained by canonical third-party
+# or generated compatibility sources. Project-owned Java identifiers remain
+# descriptive and are renamed only in the release output by the mapping file.
+-keepclassmembernames,allowoptimization class ** {
+    *** ?;
+    *** ?(...);
 }
 
 -keep class rikka.storageisolation.SystemProcess {
@@ -29,15 +33,15 @@
 # h1 discovers Binder transaction codes from these runtime annotations and
 # invokes the annotated methods by name.
 -keepattributes RuntimeVisibleAnnotations,AnnotationDefault,Signature,InnerClasses,EnclosingMethod
--keep @interface rikka.storageisolation.g1
--keepclassmembers,allowoptimization class * {
-    @rikka.storageisolation.g1 <methods>;
+-keep,allowobfuscation @interface rikka.storageisolation.InterceptTransaction
+-keepclassmembers,allowobfuscation,allowoptimization class * {
+    @rikka.storageisolation.InterceptTransaction <methods>;
 }
 
 # The feature-id update overload is deliberately not annotated, but it is
 # present in the original DEX. Preserve that Android 11 facade ABI even though
 # closed-world analysis cannot see a Java caller.
--keepclassmembers,allowoptimization class rikka.storageisolation.q {
+-keepclassmembers,allowoptimization class rikka.storageisolation.ContentProviderStubApi30 {
     public int update(java.lang.String, java.lang.String, android.net.Uri,
         android.content.ContentValues, android.os.Bundle);
 }
@@ -45,8 +49,10 @@
 # The framework invokes this facade through different hidden IContentProvider
 # method unions on Android 6 through 13. R8's closed-world analysis cannot see
 # those OS-version-dependent calls and would otherwise remove older overloads.
--keep,allowoptimization class rikka.storageisolation.n {
-    public <init>(android.content.IContentProvider, rikka.storageisolation.h);
+-keep,allowobfuscation,allowoptimization class rikka.storageisolation.ContentProviderFacade
+-keepclassmembers,allowoptimization class rikka.storageisolation.ContentProviderFacade {
+    public <init>(android.content.IContentProvider,
+        rikka.storageisolation.ProviderOperationInterceptor);
     public *** *(...);
 }
 
@@ -88,7 +94,7 @@
 }
 
 # VersionedParcelable was relocated to its recovered v29 binary name.
--keep class * implements rikka.storageisolation.k1
+-keep,allowobfuscation class * implements androidx.versionedparcelable.VersionedParcelable
 -keep public class android.support.**Parcelizer { *; }
 -keep public class androidx.**Parcelizer { *; }
 -keep public class androidx.versionedparcelable.ParcelImpl
@@ -106,75 +112,83 @@
 # Classes emitted as compatibility/API outlines or generic bridges in v29.
 # Keep only their recovered members so R8 can still remove Java constructors
 # that were absent from the release DEX.
--keepnames class androidx.core.graphics.drawable.IconCompat$a
--keepclassmembers,allowoptimization class androidx.core.graphics.drawable.IconCompat$a {
+-keepclassmembers,allowobfuscation class androidx.core.graphics.drawable.IconCompat$Api28Impl {
     public static *** *(...);
 }
--keep,allowoptimization interface rikka.storageisolation.f1$a
--keepnames class rikka.storageisolation.f
--keepclassmembers class rikka.storageisolation.f {
-    public static final int a;
+-keep,allowobfuscation,allowoptimization interface rikka.storageisolation.LazyServiceBinder$Factory
+-keepclassmembers,allowobfuscation,allowoptimization class rikka.storageisolation.RomUtils {
+    public static final int *;
     static <clinit>();
 }
--keepnames class rikka.storageisolation.i0$a
--keepclassmembers class rikka.storageisolation.i0$a {
-    public static final int a;
+-keepclassmembers,allowobfuscation,allowoptimization class rikka.storageisolation.CoreService$Stub {
+    public static final int *;
 }
--keepnames class rikka.storageisolation.e0
--keepclassmembers class rikka.storageisolation.e0 {
+-keepclassmembers,allowobfuscation class rikka.storageisolation.MethodHandlesApiModelOutline {
     public static *** *(...);
 }
--keepnames class rikka.storageisolation.k0
--keepclassmembers class rikka.storageisolation.k0 {
+-keepclassmembers,allowobfuscation class rikka.storageisolation.IconApiModelOutline {
     public static *** *(...);
 }
--keepnames class rikka.storageisolation.t0
--keepclassmembers,allowoptimization class rikka.storageisolation.t0 {
-    public static java.lang.reflect.Method a;
-    public static android.os.Parcel a(long);
+-keepclassmembers,allowobfuscation,allowoptimization class rikka.storageisolation.NativeParcelCompat {
+    public static java.lang.reflect.Method *;
+    public static android.os.Parcel *(long);
 }
 
 # Members used through optimized/relocated generated code. They are observable
 # in the recovered DEX even when closed-world analysis can inline their callers.
--keepclassmembers,allowoptimization class rikka.storageisolation.j1 {
-    public void u();
+-keepclassmembers,allowobfuscation,allowoptimization class androidx.versionedparcelable.VersionedParcelParcel {
+    public void closeField();
 }
--keepclassmembers,allowoptimization class rikka.storageisolation.v0 {
-    public static java.lang.Object a(rikka.storageisolation.p,
-        rikka.storageisolation.h1$a);
+-keepclassmembers,allowobfuscation class rikka.parcelablelist.BaseParcelableListSlice$RetrieverBinder {
+    rikka.parcelablelist.BaseParcelableListSlice this$0;
 }
--keepclassmembers class rikka.storageisolation.g {
-    public static final int[] a;
+-keepclassmembers,allowobfuscation,allowoptimization class rikka.storageisolation.PackageManagerAsInterfaceFactory {
+    public static java.lang.Object createContentProviderProxy(
+        rikka.storageisolation.ReflectiveContentProviderFactory,
+        rikka.storageisolation.BinderTransactionCodeResolver$RecordingBinder);
 }
--keepclassmembers class rikka.storageisolation.k {
-    public android.net.Uri e;
+-keepclassmembers,allowobfuscation class rikka.storageisolation.InsertRequest {
+    public android.net.Uri *;
 }
--keepclassmembers class rikka.storageisolation.m {
-    public android.os.Bundle d;
+-keepclassmembers,allowobfuscation class rikka.storageisolation.UpdateRequest {
+    public android.os.Bundle *;
 }
--keepclassmembers class rikka.storageisolation.u {
-    public final int a;
+-keepclassmembers,allowobfuscation class rikka.storageisolation.DownloadInsertEventReporter {
+    public final int *;
+}
+
+# R8 argument propagation would otherwise delete unused attribution/extras
+# parameters and remove the legacy QueryRequest constructor. Those constructor
+# descriptors are part of the recovered v29 DEX ABI.
+-keepclassmembers,allowobfuscation class rikka.storageisolation.*Request {
+    <init>(...);
 }
 
 # HiddenApiBypass treats these classes as mirrors of internal ART structures.
 # Their fields, declaration order, and stub methods must not be removed,
 # renamed, merged, or otherwise optimized.
--keep class org.lsposed.hiddenapibypass.a { *; }
--keepnames class rikka.storageisolation.f0
--keepclassmembers,allowoptimization class rikka.storageisolation.f0 {
-    public static final sun.misc.Unsafe a;
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    public static final long e;
-    public static java.lang.Object a(java.lang.Class, java.lang.Object,
+-keep,allowobfuscation class org.lsposed.hiddenapibypass.HiddenApiMethodHandleMirror { *; }
+-keepclassmembers,allowobfuscation class org.lsposed.hiddenapibypass.HiddenApiBypass {
+    public static final sun.misc.Unsafe *;
+    public static final long *;
+    public static java.lang.Object *(java.lang.Class, java.lang.Object,
         java.lang.String, java.lang.Object[]);
-    public static void b(java.lang.String[]);
+    public static void *(java.lang.String[]);
 }
--keep class rikka.storageisolation.x { *; }
--keep class rikka.storageisolation.y { *; }
--keep class rikka.storageisolation.z { *; }
--keep class rikka.storageisolation.a0 { *; }
--keep class rikka.storageisolation.b0 { *; }
--keep class rikka.storageisolation.c0 { *; }
--keep class rikka.storageisolation.d0 { *; }
+-keep,allowobfuscation class rikka.storageisolation.HiddenApiAccessibleObjectMirror { *; }
+-keep,allowobfuscation class rikka.storageisolation.HiddenApiClassMirror { *; }
+-keep,allowobfuscation class rikka.storageisolation.HiddenApiExecutableMirror { *; }
+-keep,allowobfuscation class rikka.storageisolation.HiddenApiHandleInfo { *; }
+-keep,allowobfuscation class rikka.storageisolation.HiddenApiInvokeStub { *; }
+-keep,allowobfuscation class rikka.storageisolation.HiddenApiMethodHandleImpl { *; }
+-keep,allowobfuscation class rikka.storageisolation.HiddenApiNeverCall { *; }
+
+# ART layout mirrors are renamed at class level by the release mapping, while
+# their reflected member names and declaration order remain exact.
+-keepclassmembernames class org.lsposed.hiddenapibypass.HiddenApiMethodHandleMirror { *; }
+-keepclassmembernames class rikka.storageisolation.HiddenApiAccessibleObjectMirror { *; }
+-keepclassmembernames class rikka.storageisolation.HiddenApiClassMirror { *; }
+-keepclassmembernames class rikka.storageisolation.HiddenApiExecutableMirror { *; }
+-keepclassmembernames class rikka.storageisolation.HiddenApiHandleInfo { *; }
+-keepclassmembernames class rikka.storageisolation.HiddenApiInvokeStub { *; }
+-keepclassmembernames class rikka.storageisolation.HiddenApiMethodHandleImpl { *; }

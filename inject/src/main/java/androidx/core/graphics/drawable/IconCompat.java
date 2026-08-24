@@ -74,32 +74,35 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.reflect.InvocationTargetException;
 import java.nio.charset.Charset;
-import rikka.storageisolation.k0;
+
+import rikka.storageisolation.IconApiModelOutline;
 
 /**
  * Helper for accessing features in {@link android.graphics.drawable.Icon}.
  */
-@SuppressWarnings("static")
 @VersionedParcelize(allowSerialization = true, ignoreParcelables = true, isCustom = true,
         jetifyAs = "android.support.v4.graphics.drawable.IconCompat")
 public class IconCompat extends CustomVersionedParcelable {
 
-    /** API 28 calls outlined by the original D8/R8 build. */
-    public static final class a {
-        public static int a(Object icon) {
-            return k0.a((Icon) icon);
+    /** API 28 calls outlined by the original Android build. */
+    public static final class Api28Impl {
+        private Api28Impl() {
         }
 
-        public static String b(Object icon) {
-            return k0.c((Icon) icon);
+        public static int getResId(Object icon) {
+            return IconApiModelOutline.getResId((Icon) icon);
         }
 
-        public static int c(Object icon) {
-            return k0.d((Icon) icon);
+        public static String getResPackage(Object icon) {
+            return IconApiModelOutline.getResPackage((Icon) icon);
         }
 
-        public static Uri d(Object icon) {
-            return k0.b((Icon) icon);
+        public static int getType(Object icon) {
+            return IconApiModelOutline.getType((Icon) icon);
+        }
+
+        public static Uri getUri(Object icon) {
+            return IconApiModelOutline.getUri((Icon) icon);
         }
     }
 
@@ -176,10 +179,10 @@ public class IconCompat extends CustomVersionedParcelable {
     @RestrictTo(LIBRARY_GROUP_PREFIX)
     @ParcelField(value = 1,
             defaultValue = "androidx.core.graphics.drawable.IconCompat.TYPE_UNKNOWN")
-    public int a = TYPE_UNKNOWN;
+    public int mType = TYPE_UNKNOWN;
 
     // To avoid adding unnecessary overhead, we have a few basic objects that get repurposed
-    // based on the value of a.
+    // based on the value of mType.
 
     // TYPE_BITMAP: Bitmap
     // TYPE_ADAPTIVE_BITMAP: Bitmap
@@ -187,20 +190,20 @@ public class IconCompat extends CustomVersionedParcelable {
     // TYPE_URI: String
     // TYPE_DATA: DataBytes
     @NonParcelField
-    public Object          b;
+    Object          mObj1;
 
     /**
      * @hide
      */
     @RestrictTo(LIBRARY)
     @ParcelField(value = 2, defaultValue = "null")
-    public byte[]          c = null;
+    public byte[]          mData = null;
     /**
      * @hide
      */
     @RestrictTo(LIBRARY)
     @ParcelField(value = 3, defaultValue = "null")
-    public Parcelable      d = null;
+    public Parcelable      mParcelable = null;
 
     // TYPE_RESOURCE: resId
     // TYPE_DATA: data offset
@@ -209,7 +212,7 @@ public class IconCompat extends CustomVersionedParcelable {
      */
     @RestrictTo(LIBRARY)
     @ParcelField(value = 4, defaultValue = "0")
-    public int             e = 0;
+    public int             mInt1 = 0;
 
     // TYPE_DATA: data length
     /**
@@ -217,31 +220,31 @@ public class IconCompat extends CustomVersionedParcelable {
      */
     @RestrictTo(LIBRARY)
     @ParcelField(value = 5, defaultValue = "0")
-    public int             f = 0;
+    public int             mInt2 = 0;
 
     /**
      * @hide
      */
     @RestrictTo(LIBRARY)
     @ParcelField(value = 6, defaultValue = "null")
-    public ColorStateList  g = null;
+    public ColorStateList  mTintList = null;
 
-    public static final PorterDuff.Mode k = PorterDuff.Mode.SRC_IN; // SRC_IN
+    static final PorterDuff.Mode DEFAULT_TINT_MODE = PorterDuff.Mode.SRC_IN; // SRC_IN
     @NonParcelField
-    public PorterDuff.Mode h = k;
+    PorterDuff.Mode mTintMode = DEFAULT_TINT_MODE;
     /**
      * @hide
      */
     @RestrictTo(LIBRARY)
     @ParcelField(value = 7, defaultValue = "null")
-    public String i = null;
+    public String mTintModeStr = null;
 
     /**
      * @hide
      */
     @RestrictTo(LIBRARY)
     @ParcelField(value = 8, defaultValue = "null")
-    public String j;
+    public String mString1;
 
     /**
      * Create an Icon pointing to a drawable resource.
@@ -269,17 +272,17 @@ public class IconCompat extends CustomVersionedParcelable {
             throw new IllegalArgumentException("Drawable resource ID must not be 0");
         }
         final IconCompat rep = new IconCompat(TYPE_RESOURCE);
-        rep.e = resId;
+        rep.mInt1 = resId;
         if (r != null) {
             try {
-                rep.b = r.getResourceName(resId);
+                rep.mObj1 = r.getResourceName(resId);
             } catch (Resources.NotFoundException e) {
                 throw new IllegalArgumentException("Icon resource cannot be found");
             }
         } else {
-            rep.b = pkg;
+            rep.mObj1 = pkg;
         }
-        rep.j = pkg;
+        rep.mString1 = pkg;
         return rep;
     }
 
@@ -293,7 +296,7 @@ public class IconCompat extends CustomVersionedParcelable {
             throw new IllegalArgumentException("Bitmap must not be null.");
         }
         final IconCompat rep = new IconCompat(TYPE_BITMAP);
-        rep.b = bits;
+        rep.mObj1 = bits;
         return rep;
     }
 
@@ -308,7 +311,7 @@ public class IconCompat extends CustomVersionedParcelable {
             throw new IllegalArgumentException("Bitmap must not be null.");
         }
         final IconCompat rep = new IconCompat(TYPE_ADAPTIVE_BITMAP);
-        rep.b = bits;
+        rep.mObj1 = bits;
         return rep;
     }
 
@@ -326,9 +329,9 @@ public class IconCompat extends CustomVersionedParcelable {
             throw new IllegalArgumentException("Data must not be null.");
         }
         final IconCompat rep = new IconCompat(TYPE_DATA);
-        rep.b = data;
-        rep.e = offset;
-        rep.f = length;
+        rep.mObj1 = data;
+        rep.mInt1 = offset;
+        rep.mInt2 = length;
         return rep;
     }
 
@@ -343,7 +346,7 @@ public class IconCompat extends CustomVersionedParcelable {
             throw new IllegalArgumentException("Uri must not be null.");
         }
         final IconCompat rep = new IconCompat(TYPE_URI);
-        rep.b = uri;
+        rep.mObj1 = uri;
         return rep;
     }
 
@@ -373,7 +376,7 @@ public class IconCompat extends CustomVersionedParcelable {
             throw new IllegalArgumentException("Uri must not be null.");
         }
         final IconCompat rep = new IconCompat(TYPE_URI_ADAPTIVE_BITMAP);
-        rep.b = uri;
+        rep.mObj1 = uri;
         return rep;
     }
 
@@ -400,8 +403,8 @@ public class IconCompat extends CustomVersionedParcelable {
     public IconCompat() {
     }
 
-    private IconCompat(int a) {
-        this.a = a;
+    private IconCompat(int mType) {
+        this.mType = mType;
     }
 
 
@@ -413,10 +416,10 @@ public class IconCompat extends CustomVersionedParcelable {
      */
     @IconType
     public int getType() {
-        if (a == TYPE_UNKNOWN && Build.VERSION.SDK_INT >= 23) {
-            return getType((Icon) b);
+        if (mType == TYPE_UNKNOWN && Build.VERSION.SDK_INT >= 23) {
+            return getType((Icon) mObj1);
         }
-        return a;
+        return mType;
     }
 
     /**
@@ -428,21 +431,21 @@ public class IconCompat extends CustomVersionedParcelable {
      */
     @NonNull
     public String getResPackage() {
-        if (a == TYPE_UNKNOWN && Build.VERSION.SDK_INT >= 23) {
-            return getResPackage((Icon) b);
+        if (mType == TYPE_UNKNOWN && Build.VERSION.SDK_INT >= 23) {
+            return getResPackage((Icon) mObj1);
         }
-        if (a != TYPE_RESOURCE) {
+        if (mType != TYPE_RESOURCE) {
             throw new IllegalStateException("called getResPackage() on " + this);
         }
-        // Before aosp/1307777, we don't put the package name to j. Try to get the
+        // Before aosp/1307777, we don't put the package name to mString1. Try to get the
         // package name from the full resource name string. Note that this is not always the same
         // as "the package used to create this icon" and this was what aosp/1307777 tried to fix.
-        if (TextUtils.isEmpty(j)) {
-            return ((String) b).split(":", -1)[0];
+        if (TextUtils.isEmpty(mString1)) {
+            return ((String) mObj1).split(":", -1)[0];
         }
         // The name of the getResPackage() API is a bit confusing. It actually returns
         // the app package name rather than the package name in the resource table.
-        return j;
+        return mString1;
     }
 
     /**
@@ -454,13 +457,13 @@ public class IconCompat extends CustomVersionedParcelable {
      */
     @IdRes
     public int getResId() {
-        if (a == TYPE_UNKNOWN && Build.VERSION.SDK_INT >= 23) {
-            return getResId((Icon) b);
+        if (mType == TYPE_UNKNOWN && Build.VERSION.SDK_INT >= 23) {
+            return getResId((Icon) mObj1);
         }
-        if (a != TYPE_RESOURCE) {
+        if (mType != TYPE_RESOURCE) {
             throw new IllegalStateException("called getResId() on " + this);
         }
-        return e;
+        return mInt1;
     }
 
     /**
@@ -475,16 +478,16 @@ public class IconCompat extends CustomVersionedParcelable {
     @RestrictTo(LIBRARY_GROUP_PREFIX)
     @Nullable
     public Bitmap getBitmap() {
-        if (a == TYPE_UNKNOWN && Build.VERSION.SDK_INT >= 23) {
-            if (b instanceof Bitmap) {
-                return (Bitmap) b;
+        if (mType == TYPE_UNKNOWN && Build.VERSION.SDK_INT >= 23) {
+            if (mObj1 instanceof Bitmap) {
+                return (Bitmap) mObj1;
             }
             return null;
         }
-        if (a == TYPE_BITMAP) {
-            return (Bitmap) b;
-        } else if (a == TYPE_ADAPTIVE_BITMAP) {
-            return createLegacyIconFromAdaptiveIcon((Bitmap) b, true);
+        if (mType == TYPE_BITMAP) {
+            return (Bitmap) mObj1;
+        } else if (mType == TYPE_ADAPTIVE_BITMAP) {
+            return createLegacyIconFromAdaptiveIcon((Bitmap) mObj1, true);
         } else {
             throw new IllegalStateException("called getBitmap() on " + this);
         }
@@ -499,13 +502,13 @@ public class IconCompat extends CustomVersionedParcelable {
      */
     @NonNull
     public Uri getUri() {
-        if (a == TYPE_UNKNOWN && Build.VERSION.SDK_INT >= 23) {
-            return getUri((Icon) b);
+        if (mType == TYPE_UNKNOWN && Build.VERSION.SDK_INT >= 23) {
+            return getUri((Icon) mObj1);
         }
-        if (a != TYPE_URI && a != TYPE_URI_ADAPTIVE_BITMAP) {
+        if (mType != TYPE_URI && mType != TYPE_URI_ADAPTIVE_BITMAP) {
             throw new IllegalStateException("called getUri() on " + this);
         }
-        return Uri.parse((String) b);
+        return Uri.parse((String) mObj1);
     }
 
     /**
@@ -525,7 +528,7 @@ public class IconCompat extends CustomVersionedParcelable {
      * @return this same object, for use in chained construction
      */
     public IconCompat setTintList(ColorStateList tintList) {
-        g = tintList;
+        mTintList = tintList;
         return this;
     }
 
@@ -536,7 +539,7 @@ public class IconCompat extends CustomVersionedParcelable {
      * @return this same object, for use in chained construction
      */
     public IconCompat setTintMode(PorterDuff.Mode mode) {
-        h = mode;
+        mTintMode = mode;
         return this;
     }
 
@@ -559,29 +562,29 @@ public class IconCompat extends CustomVersionedParcelable {
     @NonNull
     public Icon toIcon(@Nullable Context context) {
         Icon icon;
-        switch (a) {
+        switch (mType) {
             case TYPE_UNKNOWN:
                 // When type is unknown we are just wrapping an icon.
-                return (Icon) b;
+                return (Icon) mObj1;
             case TYPE_BITMAP:
-                icon = Icon.createWithBitmap((Bitmap) b);
+                icon = Icon.createWithBitmap((Bitmap) mObj1);
                 break;
             case TYPE_ADAPTIVE_BITMAP:
                 if (Build.VERSION.SDK_INT >= 26) {
-                    icon = Icon.createWithAdaptiveBitmap((Bitmap) b);
+                    icon = Icon.createWithAdaptiveBitmap((Bitmap) mObj1);
                 } else {
                     icon = Icon.createWithBitmap(
-                            createLegacyIconFromAdaptiveIcon((Bitmap) b, false));
+                            createLegacyIconFromAdaptiveIcon((Bitmap) mObj1, false));
                 }
                 break;
             case TYPE_RESOURCE:
-                icon = Icon.createWithResource(getResPackage(), e);
+                icon = Icon.createWithResource(getResPackage(), mInt1);
                 break;
             case TYPE_DATA:
-                icon = Icon.createWithData((byte[]) b, e, f);
+                icon = Icon.createWithData((byte[]) mObj1, mInt1, mInt2);
                 break;
             case TYPE_URI:
-                icon = Icon.createWithContentUri((String) b);
+                icon = Icon.createWithContentUri((String) mObj1);
                 break;
             case TYPE_URI_ADAPTIVE_BITMAP:
                 if (Build.VERSION.SDK_INT >= 30) {
@@ -607,11 +610,11 @@ public class IconCompat extends CustomVersionedParcelable {
             default:
                 throw new IllegalArgumentException("Unknown type");
         }
-        if (g != null) {
-            icon.setTintList(g);
+        if (mTintList != null) {
+            icon.setTintList(mTintList);
         }
-        if (h != k) {
-            icon.setTintMode(h);
+        if (mTintMode != DEFAULT_TINT_MODE) {
+            icon.setTintMode(mTintMode);
         }
         return icon;
     }
@@ -621,8 +624,8 @@ public class IconCompat extends CustomVersionedParcelable {
      */
     @RestrictTo(LIBRARY_GROUP_PREFIX)
     public void checkResource(@NonNull Context context) {
-        if (a == TYPE_RESOURCE && b != null) {
-            String fullResName = (String) b;
+        if (mType == TYPE_RESOURCE && mObj1 != null) {
+            String fullResName = (String) mObj1;
             if (!fullResName.contains(":")) {
                 return;
             }
@@ -640,9 +643,9 @@ public class IconCompat extends CustomVersionedParcelable {
             String appPackage = getResPackage();
             Resources res = getResources(context, appPackage);
             int id = res.getIdentifier(resName, resType, resPackage);
-            if (e != id) {
+            if (mInt1 != id) {
                 Log.i(TAG, "Id has changed for " + appPackage + " " + fullResName);
-                e = id;
+                mInt1 = id;
             }
         }
     }
@@ -662,10 +665,10 @@ public class IconCompat extends CustomVersionedParcelable {
             return toIcon(context).loadDrawable(context);
         }
         final Drawable result = loadDrawableInner(context);
-        if (result != null && (g != null || h != k)) {
+        if (result != null && (mTintList != null || mTintMode != DEFAULT_TINT_MODE)) {
             result.mutate();
-            DrawableCompat.setTintList(result, g);
-            DrawableCompat.setTintMode(result, h);
+            DrawableCompat.setTintList(result, mTintList);
+            DrawableCompat.setTintMode(result, mTintMode);
         }
         return result;
     }
@@ -674,12 +677,12 @@ public class IconCompat extends CustomVersionedParcelable {
      * Do the heavy lifting of loading the drawable, but stop short of applying any tint.
      */
     private Drawable loadDrawableInner(Context context) {
-        switch (a) {
+        switch (mType) {
             case TYPE_BITMAP:
-                return new BitmapDrawable(context.getResources(), (Bitmap) b);
+                return new BitmapDrawable(context.getResources(), (Bitmap) mObj1);
             case TYPE_ADAPTIVE_BITMAP:
                 return new BitmapDrawable(context.getResources(),
-                        createLegacyIconFromAdaptiveIcon((Bitmap) b, false));
+                        createLegacyIconFromAdaptiveIcon((Bitmap) mObj1, false));
             case TYPE_RESOURCE:
                 // figure out where to load resources from
                 String resPackage = getResPackage();
@@ -689,17 +692,17 @@ public class IconCompat extends CustomVersionedParcelable {
                 }
                 Resources res = getResources(context, resPackage);
                 try {
-                    return ResourcesCompat.getDrawable(res, e, context.getTheme());
+                    return ResourcesCompat.getDrawable(res, mInt1, context.getTheme());
                 } catch (RuntimeException e) {
                     Log.e(TAG, String.format("Unable to load resource 0x%08x from pkg=%s",
-                            this.e,
-                            this.b),
+                            mInt1,
+                            mObj1),
                             e);
                 }
                 break;
             case TYPE_DATA:
                 return new BitmapDrawable(context.getResources(),
-                        BitmapFactory.decodeByteArray((byte[]) b, e, f)
+                        BitmapFactory.decodeByteArray((byte[]) mObj1, mInt1, mInt2)
                 );
             case TYPE_URI:
                 InputStream is = getUriInputStream(context);
@@ -745,7 +748,7 @@ public class IconCompat extends CustomVersionedParcelable {
             }
         } else {
             try {
-                return new FileInputStream(new File((String) b));
+                return new FileInputStream(new File((String) mObj1));
             } catch (FileNotFoundException e) {
                 Log.w(TAG, "Unable to load image from path: " + uri, e);
             }
@@ -784,26 +787,26 @@ public class IconCompat extends CustomVersionedParcelable {
             @NonNull Context c) {
         checkResource(c);
         Bitmap icon;
-        switch (a) {
+        switch (mType) {
             case TYPE_BITMAP:
-                icon = (Bitmap) b;
+                icon = (Bitmap) mObj1;
                 if (badge != null) {
                     // Do not modify the original icon when applying a badge
                     icon = icon.copy(icon.getConfig(), true);
                 }
                 break;
             case TYPE_ADAPTIVE_BITMAP:
-                icon = createLegacyIconFromAdaptiveIcon((Bitmap) b, true);
+                icon = createLegacyIconFromAdaptiveIcon((Bitmap) mObj1, true);
                 break;
             case TYPE_RESOURCE:
                 try {
                     Context context = c.createPackageContext(getResPackage(), 0);
                     if (badge == null) {
                         outIntent.putExtra(Intent.EXTRA_SHORTCUT_ICON_RESOURCE,
-                                Intent.ShortcutIconResource.fromContext(context, e));
+                                Intent.ShortcutIconResource.fromContext(context, mInt1));
                         return;
                     } else {
-                        Drawable dr = ContextCompat.getDrawable(context, e);
+                        Drawable dr = ContextCompat.getDrawable(context, mInt1);
                         if (dr.getIntrinsicWidth() <= 0 || dr.getIntrinsicHeight() <= 0) {
                             int size = ((ActivityManager) context.getSystemService(
                                     Context.ACTIVITY_SERVICE)).getLauncherLargeIconSize();
@@ -817,7 +820,7 @@ public class IconCompat extends CustomVersionedParcelable {
                         dr.draw(new Canvas(icon));
                     }
                 } catch (PackageManager.NameNotFoundException e) {
-                    throw new IllegalArgumentException("Can't find package " + b, e);
+                    throw new IllegalArgumentException("Can't find package " + mObj1, e);
                 }
                 break;
             default:
@@ -840,35 +843,35 @@ public class IconCompat extends CustomVersionedParcelable {
     @NonNull
     public Bundle toBundle() {
         Bundle bundle = new Bundle();
-        switch (a) {
+        switch (mType) {
             case TYPE_BITMAP:
             case TYPE_ADAPTIVE_BITMAP:
-                bundle.putParcelable(EXTRA_OBJ, (Bitmap) b);
+                bundle.putParcelable(EXTRA_OBJ, (Bitmap) mObj1);
                 break;
             case TYPE_UNKNOWN:
                 // When unknown just wrapping an Icon.
-                bundle.putParcelable(EXTRA_OBJ, (Parcelable) b);
+                bundle.putParcelable(EXTRA_OBJ, (Parcelable) mObj1);
                 break;
             case TYPE_RESOURCE:
             case TYPE_URI:
             case TYPE_URI_ADAPTIVE_BITMAP:
-                bundle.putString(EXTRA_OBJ, (String) b);
+                bundle.putString(EXTRA_OBJ, (String) mObj1);
                 break;
             case TYPE_DATA:
-                bundle.putByteArray(EXTRA_OBJ, (byte[]) b);
+                bundle.putByteArray(EXTRA_OBJ, (byte[]) mObj1);
                 break;
             default:
                 throw new IllegalArgumentException("Invalid icon");
         }
-        bundle.putInt(EXTRA_TYPE, a);
-        bundle.putInt(EXTRA_INT1, e);
-        bundle.putInt(EXTRA_INT2, f);
-        bundle.putString(EXTRA_STRING1, j);
-        if (g != null) {
-            bundle.putParcelable(EXTRA_TINT_LIST, g);
+        bundle.putInt(EXTRA_TYPE, mType);
+        bundle.putInt(EXTRA_INT1, mInt1);
+        bundle.putInt(EXTRA_INT2, mInt2);
+        bundle.putString(EXTRA_STRING1, mString1);
+        if (mTintList != null) {
+            bundle.putParcelable(EXTRA_TINT_LIST, mTintList);
         }
-        if (h != k) {
-            bundle.putString(EXTRA_TINT_MODE, h.name());
+        if (mTintMode != DEFAULT_TINT_MODE) {
+            bundle.putString(EXTRA_TINT_MODE, mTintMode.name());
         }
         return bundle;
     }
@@ -876,41 +879,41 @@ public class IconCompat extends CustomVersionedParcelable {
     @NonNull
     @Override
     public String toString() {
-        if (a == TYPE_UNKNOWN) {
-            return String.valueOf(b);
+        if (mType == TYPE_UNKNOWN) {
+            return String.valueOf(mObj1);
         }
-        final StringBuilder sb = new StringBuilder("Icon(typ=").append(typeToString(a));
-        switch (a) {
+        final StringBuilder sb = new StringBuilder("Icon(typ=").append(typeToString(mType));
+        switch (mType) {
             case TYPE_BITMAP:
             case TYPE_ADAPTIVE_BITMAP:
                 sb.append(" size=")
-                        .append(((Bitmap) b).getWidth())
+                        .append(((Bitmap) mObj1).getWidth())
                         .append("x")
-                        .append(((Bitmap) b).getHeight());
+                        .append(((Bitmap) mObj1).getHeight());
                 break;
             case TYPE_RESOURCE:
                 sb.append(" pkg=")
-                        .append(j)
+                        .append(mString1)
                         .append(" id=")
                         .append(String.format("0x%08x", getResId()));
                 break;
             case TYPE_DATA:
-                sb.append(" len=").append(e);
-                if (f != 0) {
-                    sb.append(" off=").append(f);
+                sb.append(" len=").append(mInt1);
+                if (mInt2 != 0) {
+                    sb.append(" off=").append(mInt2);
                 }
                 break;
             case TYPE_URI:
             case TYPE_URI_ADAPTIVE_BITMAP:
-                sb.append(" uri=").append(b);
+                sb.append(" uri=").append(mObj1);
                 break;
         }
-        if (g != null) {
+        if (mTintList != null) {
             sb.append(" tint=");
-            sb.append(g);
+            sb.append(mTintList);
         }
-        if (h != k) {
-            sb.append(" mode=").append(h);
+        if (mTintMode != DEFAULT_TINT_MODE) {
+            sb.append(" mode=").append(mTintMode);
         }
         sb.append(")");
         return sb.toString();
@@ -918,80 +921,80 @@ public class IconCompat extends CustomVersionedParcelable {
 
     @Override
     public void onPreParceling(boolean isStream) {
-        i = h.name();
-        switch (a) {
+        mTintModeStr = mTintMode.name();
+        switch (mType) {
             case TYPE_UNKNOWN:
                 if (isStream) {
                     // We can't determine how to serialize this icon, so throw so the caller knows.
                     throw new IllegalArgumentException("Can't serialize Icon created with "
                             + "IconCompat#createFromIcon");
                 } else {
-                    d = (Parcelable) b;
+                    mParcelable = (Parcelable) mObj1;
                 }
                 break;
             case TYPE_ADAPTIVE_BITMAP:
             case TYPE_BITMAP:
                 if (isStream) {
-                    Bitmap bitmap = (Bitmap) b;
+                    Bitmap bitmap = (Bitmap) mObj1;
                     ByteArrayOutputStream data = new ByteArrayOutputStream();
                     bitmap.compress(Bitmap.CompressFormat.PNG, 90, data);
-                    c = data.toByteArray();
+                    mData = data.toByteArray();
                 } else {
-                    d = (Parcelable) b;
+                    mParcelable = (Parcelable) mObj1;
                 }
                 break;
             case TYPE_URI:
             case TYPE_URI_ADAPTIVE_BITMAP:
-                c = b.toString().getBytes(Charset.forName("UTF-16"));
+                mData = mObj1.toString().getBytes(Charset.forName("UTF-16"));
                 break;
             case TYPE_RESOURCE:
-                c = ((String) b).getBytes(Charset.forName("UTF-16"));
+                mData = ((String) mObj1).getBytes(Charset.forName("UTF-16"));
                 break;
             case TYPE_DATA:
-                c = (byte[]) b;
+                mData = (byte[]) mObj1;
                 break;
         }
     }
 
     @Override
     public void onPostParceling() {
-        h = PorterDuff.Mode.valueOf(i);
-        switch (a) {
+        mTintMode = PorterDuff.Mode.valueOf(mTintModeStr);
+        switch (mType) {
             case TYPE_UNKNOWN:
-                if (d != null) {
-                    b = d;
+                if (mParcelable != null) {
+                    mObj1 = mParcelable;
                 } else {
                     throw new IllegalArgumentException("Invalid icon");
                 }
                 break;
             case TYPE_ADAPTIVE_BITMAP:
             case TYPE_BITMAP:
-                if (d != null) {
-                    b = d;
+                if (mParcelable != null) {
+                    mObj1 = mParcelable;
                 } else {
                     // This is data now.
-                    b = c;
-                    a = TYPE_DATA;
-                    e = 0;
-                    f = c.length;
+                    mObj1 = mData;
+                    mType = TYPE_DATA;
+                    mInt1 = 0;
+                    mInt2 = mData.length;
                 }
                 break;
             case TYPE_URI:
             case TYPE_URI_ADAPTIVE_BITMAP:
             case TYPE_RESOURCE:
-                b = new String(c, Charset.forName("UTF-16"));
+                mObj1 = new String(mData, Charset.forName("UTF-16"));
                 // Slice, which may contain a IconCompat object, supports serialization to file.
                 // In the old format, we don't store the app package name separately. To keep
                 // the backward-compatibility, we have no choice but read the package name from the
                 // full resource name string.
-                if (a == TYPE_RESOURCE) {
-                    if (j == null) {
-                        j = ((String) b).split(":", -1)[0];
+                if (mType == TYPE_RESOURCE) {
+                    if (mString1 == null) {
+                        mString1 = ((String) mObj1).split(":", -1)[0];
                     }
                 }
                 break;
             case TYPE_DATA:
-                b = c;
+                mObj1 = mData;
                 break;
         }
     }
@@ -1014,29 +1017,29 @@ public class IconCompat extends CustomVersionedParcelable {
     public static @Nullable IconCompat createFromBundle(@NonNull Bundle bundle) {
         int type = bundle.getInt(EXTRA_TYPE);
         IconCompat icon = new IconCompat(type);
-        icon.e = bundle.getInt(EXTRA_INT1);
-        icon.f = bundle.getInt(EXTRA_INT2);
-        icon.j = bundle.getString(EXTRA_STRING1);
+        icon.mInt1 = bundle.getInt(EXTRA_INT1);
+        icon.mInt2 = bundle.getInt(EXTRA_INT2);
+        icon.mString1 = bundle.getString(EXTRA_STRING1);
         if (bundle.containsKey(EXTRA_TINT_LIST)) {
-            icon.g = bundle.getParcelable(EXTRA_TINT_LIST);
+            icon.mTintList = bundle.getParcelable(EXTRA_TINT_LIST);
         }
         if (bundle.containsKey(EXTRA_TINT_MODE)) {
-            icon.h = PorterDuff.Mode.valueOf(
+            icon.mTintMode = PorterDuff.Mode.valueOf(
                     bundle.getString(EXTRA_TINT_MODE));
         }
         switch (type) {
             case TYPE_BITMAP:
             case TYPE_ADAPTIVE_BITMAP:
             case TYPE_UNKNOWN:
-                icon.b = bundle.getParcelable(EXTRA_OBJ);
+                icon.mObj1 = bundle.getParcelable(EXTRA_OBJ);
                 break;
             case TYPE_RESOURCE:
             case TYPE_URI:
             case TYPE_URI_ADAPTIVE_BITMAP:
-                icon.b = bundle.getString(EXTRA_OBJ);
+                icon.mObj1 = bundle.getString(EXTRA_OBJ);
                 break;
             case TYPE_DATA:
-                icon.b = bundle.getByteArray(EXTRA_OBJ);
+                icon.mObj1 = bundle.getByteArray(EXTRA_OBJ);
                 break;
             default:
                 Log.w(TAG, "Unknown type " + type);
@@ -1067,7 +1070,7 @@ public class IconCompat extends CustomVersionedParcelable {
                 return createWithAdaptiveBitmapContentUri(getUri(icon));
         }
         IconCompat iconCompat = new IconCompat(TYPE_UNKNOWN);
-        iconCompat.b = icon;
+        iconCompat.mObj1 = icon;
         return iconCompat;
     }
 
@@ -1089,7 +1092,7 @@ public class IconCompat extends CustomVersionedParcelable {
                 return createWithAdaptiveBitmapContentUri(getUri(icon));
         }
         IconCompat iconCompat = new IconCompat(TYPE_UNKNOWN);
-        iconCompat.b = icon;
+        iconCompat.mObj1 = icon;
         return iconCompat;
     }
 
@@ -1119,7 +1122,7 @@ public class IconCompat extends CustomVersionedParcelable {
     @RequiresApi(23)
     private static int getType(@NonNull Icon icon) {
         if (Build.VERSION.SDK_INT >= 28) {
-            return ((IconCompat.a) null).c(icon);
+            return Api28Impl.getType(icon);
         }
         try {
             return (int) icon.getClass().getMethod("getType").invoke(icon);
@@ -1147,7 +1150,7 @@ public class IconCompat extends CustomVersionedParcelable {
     @RequiresApi(23)
     private static String getResPackage(@NonNull Icon icon) {
         if (Build.VERSION.SDK_INT >= 28) {
-            return ((IconCompat.a) null).b(icon);
+            return Api28Impl.getResPackage(icon);
         }
         try {
             return (String) icon.getClass().getMethod("getResPackage").invoke(icon);
@@ -1176,7 +1179,7 @@ public class IconCompat extends CustomVersionedParcelable {
     @DrawableRes
     private static int getResId(@NonNull Icon icon) {
         if (Build.VERSION.SDK_INT >= 28) {
-            return ((IconCompat.a) null).a(icon);
+            return Api28Impl.getResId(icon);
         }
         try {
             return (int) icon.getClass().getMethod("getResId").invoke(icon);
@@ -1204,7 +1207,7 @@ public class IconCompat extends CustomVersionedParcelable {
     @RequiresApi(23)
     private static Uri getUri(@NonNull Icon icon) {
         if (Build.VERSION.SDK_INT >= 28) {
-            return ((IconCompat.a) null).d(icon);
+            return Api28Impl.getUri(icon);
         }
         try {
             return (Uri) icon.getClass().getMethod("getUri").invoke(icon);

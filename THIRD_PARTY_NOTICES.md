@@ -4,9 +4,11 @@ The `rikka.parcelablelist` implementation in `runtime` is based on RikkaX
 ParcelableList and remains subject to its MIT license. A copy is available at
 [`licenses/ParcelableList-MIT.txt`](licenses/ParcelableList-MIT.txt).
 
-The hidden-API bridge in `inject` (`rikka.storageisolation.f0` and its ART
-layout helper classes), together with its compile-only `sun.misc.Unsafe` stub,
-is based on the LSPosed HiddenApiBypass 4.3 sources.
+The hidden-API bridge in `inject`
+(`org.lsposed.hiddenapibypass.HiddenApiBypass` and its semantically named ART
+layout mirror classes), together with its compile-only `sun.misc.Unsafe` stub,
+is based on the LSPosed HiddenApiBypass 4.3 sources. Its historical `f0` name
+exists only in the Release R8 mapping for DEX compatibility.
 Copyright (C) 2021 LSPosed; licensed under Apache License 2.0. A copy is
 available at
 [`licenses/HiddenApiBypass-Apache-2.0.txt`](licenses/HiddenApiBypass-Apache-2.0.txt).

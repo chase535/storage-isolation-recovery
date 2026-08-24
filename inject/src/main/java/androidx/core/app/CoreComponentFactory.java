@@ -31,7 +31,7 @@ import androidx.annotation.RestrictTo;
 
 /**
  * Instance of AppComponentFactory for support libraries.
- * @see a
+ * @see CompatWrapped
  * @hide
  */
 @RequiresApi(api = 28)
@@ -42,14 +42,14 @@ public class CoreComponentFactory extends AppComponentFactory {
     public Activity instantiateActivity(
             @NonNull ClassLoader cl, @NonNull String className, @Nullable Intent intent)
             throws InstantiationException, IllegalAccessException, ClassNotFoundException {
-        return a(super.instantiateActivity(cl, className, intent));
+        return checkCompatWrapper(super.instantiateActivity(cl, className, intent));
     }
 
     @NonNull
     @Override
     public Application instantiateApplication(@NonNull ClassLoader cl, @NonNull String className)
             throws InstantiationException, IllegalAccessException, ClassNotFoundException {
-        return a(super.instantiateApplication(cl, className));
+        return checkCompatWrapper(super.instantiateApplication(cl, className));
     }
 
     @NonNull
@@ -57,14 +57,14 @@ public class CoreComponentFactory extends AppComponentFactory {
     public BroadcastReceiver instantiateReceiver(@NonNull ClassLoader cl, @NonNull String className,
             @Nullable Intent intent)
             throws InstantiationException, IllegalAccessException, ClassNotFoundException {
-        return a(super.instantiateReceiver(cl, className, intent));
+        return checkCompatWrapper(super.instantiateReceiver(cl, className, intent));
     }
 
     @NonNull
     @Override
     public ContentProvider instantiateProvider(@NonNull ClassLoader cl, @NonNull String className)
             throws InstantiationException, IllegalAccessException, ClassNotFoundException {
-        return a(super.instantiateProvider(cl, className));
+        return checkCompatWrapper(super.instantiateProvider(cl, className));
     }
 
     @NonNull
@@ -72,13 +72,13 @@ public class CoreComponentFactory extends AppComponentFactory {
     public Service instantiateService(
             @NonNull ClassLoader cl, @NonNull String className, @Nullable Intent intent)
             throws InstantiationException, IllegalAccessException, ClassNotFoundException {
-        return a(super.instantiateService(cl, className, intent));
+        return checkCompatWrapper(super.instantiateService(cl, className, intent));
     }
 
     @SuppressWarnings("unchecked")
-    public static <T> T a(T obj) {
-        if (obj instanceof a) {
-            T wrapper = (T) ((a) obj).a();
+    static <T> T checkCompatWrapper(T obj) {
+        if (obj instanceof CompatWrapped) {
+            T wrapper = (T) ((CompatWrapped) obj).getWrapper();
             if (wrapper != null) {
                 return wrapper;
             }
@@ -92,7 +92,7 @@ public class CoreComponentFactory extends AppComponentFactory {
      * @hide
      */
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP_PREFIX)
-    public interface a {
+    public interface CompatWrapped {
         /**
          * Called while this class is being instantiated by the OS.
          *
@@ -102,10 +102,10 @@ public class CoreComponentFactory extends AppComponentFactory {
          * Example:
          * <pre class="prettyprint">
          * {@literal
-         * public AndroidXContentProvider extends ContentProvider implements a {
+         * public AndroidXContentProvider extends ContentProvider implements CompatWrapped {
          *     ...
          *
-         *     public Object a() {
+         *     public Object getWrapper() {
          *         if (SDK_INT >= 29) {
          *             return new AndroidXContentProviderV29(this);
          *         }
@@ -115,7 +115,7 @@ public class CoreComponentFactory extends AppComponentFactory {
          * }
          * </pre>
          */
-        Object a();
+        Object getWrapper();
     }
 
 }

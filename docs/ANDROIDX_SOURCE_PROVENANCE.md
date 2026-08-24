@@ -29,14 +29,15 @@ contains the verified VersionedParcelable 1.1.1 source snapshot and checksum
 audit.
 
 The v29 DEX oracle fixes the runtime identities that survived shrinking. The
-source adaptations are consequently limited to its observable ABI: relocated
-`VersionedParcel`, `VersionedParcelParcel`, and `VersionedParcelable` are
-referenced as `rikka.storageisolation.i1`, `j1`, and `k1`; R8-visible field and
-inner-class names are preserved where required; and the API-28 `Icon` calls use
-the recovered `k0` outline. Parcelizers contain the generated Java serialization
-logic for those relocated types. The Lifecycle support types are the complete
-2.3.0 Java dependency closure needed to compile the five Lifecycle classes
-present in the oracle; they remain eligible for R8 shrinking.
+source tree therefore keeps the canonical semantic types
+`VersionedParcel`, `VersionedParcelParcel`, and `VersionedParcelable`, while
+`module/r8-v29-release.map` restores their historical release identities
+`rikka.storageisolation.i1`, `j1`, and `k1` only in `main.dex`. The API-28
+`Icon` calls likewise use the semantic `IconApiModelOutline` source class and
+are mapped to the recovered `k0` release outline. Parcelizers contain the
+generated Java serialization logic for those types. The Lifecycle support
+types are the complete 2.3.0 Java dependency closure needed to compile the five
+Lifecycle classes present in the oracle; they remain eligible for R8 shrinking.
 
 The source-file hashes above authenticate the upstream inputs, not the adapted
 files. The adaptations are reviewable as ordinary Java diffs and are compiled

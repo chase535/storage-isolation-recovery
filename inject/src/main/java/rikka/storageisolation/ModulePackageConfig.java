@@ -4,87 +4,97 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.util.ArraySet;
 import android.util.Pair;
+
 import java.util.ArrayList;
-import java.util.Iterator;
 
+/** Package-specific isolation configuration transferred over Binder. */
 public class ModulePackageConfig implements Parcelable {
-    public static final Parcelable.Creator<ModulePackageConfig> CREATOR = new a();
-    public String a;
-    public int b;
-    public int c;
-    public int d;
-    public String e;
-    public ArrayList f;
-    public ArraySet g;
-    public ArraySet h;
+    public static final Creator<ModulePackageConfig> CREATOR =
+            new Creator<ModulePackageConfig>() {
+                @Override
+                public ModulePackageConfig createFromParcel(Parcel source) {
+                    return new ModulePackageConfig(source);
+                }
 
-    public static class a implements Parcelable.Creator<ModulePackageConfig> {
-        @Override // android.os.Parcelable.Creator
-        public final ModulePackageConfig createFromParcel(Parcel parcel) {
-            return new ModulePackageConfig(parcel);
-        }
+                @Override
+                public ModulePackageConfig[] newArray(int size) {
+                    return new ModulePackageConfig[size];
+                }
+            };
 
-        @Override // android.os.Parcelable.Creator
-        public final ModulePackageConfig[] newArray(int i) {
-            return new ModulePackageConfig[i];
-        }
+    public String packageName;
+    public int uid;
+    public int targetSdkVersion;
+    public int flags;
+    public String targetPath;
+    public ArrayList<String> accessibleFolders;
+    public ArraySet<Pair<String, String>> mounts;
+    public ArraySet<Pair<String, String>> observers;
+
+    public ModulePackageConfig(Parcel source) {
+        packageName = source.readString();
+        uid = source.readInt();
+        targetSdkVersion = source.readInt();
+        flags = source.readInt();
+        targetPath = source.readString();
+        accessibleFolders = source.createStringArrayList();
+        mounts = readPairSet(source);
+        observers = readPairSet(source);
     }
 
-    public ModulePackageConfig(Parcel parcel) {
-        this.a = parcel.readString();
-        this.b = parcel.readInt();
-        this.c = parcel.readInt();
-        this.d = parcel.readInt();
-        this.e = parcel.readString();
-        this.f = parcel.createStringArrayList();
-        this.g = a(parcel);
-        this.h = a(parcel);
-    }
-
-    public static ArraySet a(Parcel parcel) {
-        int i = parcel.readInt();
-        if (i == -1) {
+    public static ArraySet<Pair<String, String>> readPairSet(Parcel source) {
+        int size = source.readInt();
+        if (size == -1) {
             return null;
         }
-        ArraySet arraySet = new ArraySet();
-        for (int i2 = 0; i2 < i; i2++) {
-            arraySet.add(new Pair(parcel.readString(), parcel.readString()));
+
+        ArraySet<Pair<String, String>> result = new ArraySet<>();
+        for (int index = 0; index < size; index++) {
+            result.add(Pair.create(source.readString(), source.readString()));
         }
-        return arraySet;
+        return result;
     }
 
-    public static void b(Parcel parcel, ArraySet arraySet) {
-        if (arraySet == null) {
-            parcel.writeInt(-1);
+    public static void writePairSet(
+            Parcel destination, ArraySet<Pair<String, String>> pairs) {
+        if (pairs == null) {
+            destination.writeInt(-1);
             return;
         }
-        parcel.writeInt(arraySet.size());
-        Iterator it = arraySet.iterator();
-        while (it.hasNext()) {
-            Pair pair = (Pair) it.next();
-            parcel.writeString((String) pair.first);
-            parcel.writeString((String) pair.second);
+
+        destination.writeInt(pairs.size());
+        for (Pair<String, String> pair : pairs) {
+            destination.writeString(pair.first);
+            destination.writeString(pair.second);
         }
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
+    @Override
+    public int describeContents() {
         return 0;
     }
 
-    public final String toString() {
-        return "ModulePackageConfig{packageName='" + this.a + "', uid=" + this.b + ", flags=" + this.d + ", targetPath='" + this.e + "', accessibleFolders=" + this.f + ", mounts=" + this.g + ", observers=" + this.h + '}';
+    @Override
+    public void writeToParcel(Parcel destination, int parcelFlags) {
+        destination.writeString(packageName);
+        destination.writeInt(uid);
+        destination.writeInt(targetSdkVersion);
+        destination.writeInt(flags);
+        destination.writeString(targetPath);
+        destination.writeStringList(accessibleFolders);
+        writePairSet(destination, mounts);
+        writePairSet(destination, observers);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        parcel.writeInt(this.b);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d);
-        parcel.writeString(this.e);
-        parcel.writeStringList(this.f);
-        b(parcel, this.g);
-        b(parcel, this.h);
+    @Override
+    public String toString() {
+        return "ModulePackageConfig{packageName='" + packageName + '\''
+                + ", uid=" + uid
+                + ", flags=" + flags
+                + ", targetPath='" + targetPath + '\''
+                + ", accessibleFolders=" + accessibleFolders
+                + ", mounts=" + mounts
+                + ", observers=" + observers
+                + '}';
     }
 }
