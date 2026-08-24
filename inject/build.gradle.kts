@@ -40,7 +40,10 @@ val verifyJarContents = tasks.register("verifyJarContents") {
         val platformStubEntries = zipTree(tasks.jar.get().archiveFile.get().asFile)
             .matching {
                 include("android/**", "sun/**")
-                exclude("android/support/**")
+                exclude(
+                    "android/support/v4/app/RemoteActionCompatParcelizer.class",
+                    "android/support/v4/graphics/drawable/IconCompatParcelizer.class",
+                )
             }
             .files
         check(platformStubEntries.isEmpty()) {
