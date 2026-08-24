@@ -11,10 +11,22 @@ Copyright (C) 2021 LSPosed; licensed under Apache License 2.0. A copy is
 available at
 [`licenses/HiddenApiBypass-Apache-2.0.txt`](licenses/HiddenApiBypass-Apache-2.0.txt).
 
+The recovered AndroidX Collection, Core, Lifecycle, Annotation, and
+VersionedParcelable Java sources in `inject` are derived from their official
+Android Open Source Project releases and remain licensed under Apache License
+2.0. A copy is available at
+[`licenses/AndroidX-Apache-2.0.txt`](licenses/AndroidX-Apache-2.0.txt).
+
 `native/vendor/zygisk/zygisk.hpp` is the official Zygisk public API v2 header.
 Copyright 2022-2023 John "topjohnwu" Wu; licensed under the ISC license. A
 copy is available at [`licenses/Zygisk-ISC.txt`](licenses/Zygisk-ISC.txt).
 
-Build-only dependencies are downloaded from Maven Central and retain their own
-licenses. They are not vendored into this repository or bundled into the
-runtime JAR.
+`native/vendor/xhook` is the source of iQIYI xHook v1.2.0, restored because
+the original native hook used that exact source dependency. Most files are
+MIT licensed; `tree.h` and `queue.h` retain their BSD licenses. The complete
+upstream notice is available at
+[`licenses/xHook-LICENSE.txt`](licenses/xHook-LICENSE.txt).
+
+Build-only dependencies are downloaded from Maven Central or, for R8, its
+official Google Cloud Storage Maven repository. They retain their own licenses
+and are not vendored into this repository or bundled into the runtime JAR.

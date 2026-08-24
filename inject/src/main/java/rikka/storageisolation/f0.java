@@ -63,8 +63,9 @@ public final class f0 {
             Method second = d0.class.getDeclaredMethod("b");
             first.setAccessible(true);
             second.setAccessible(true);
-            MethodHandle firstHandle = MethodHandles.lookup().unreflect(first);
-            MethodHandle secondHandle = MethodHandles.lookup().unreflect(second);
+            MethodHandles.Lookup lookup = e0.c();
+            MethodHandle firstHandle = e0.b(lookup, first);
+            MethodHandle secondHandle = e0.b(lookup, second);
             long firstAddress = unsafe.getLong(firstHandle, artOffset);
             long secondAddress = unsafe.getLong(secondHandle, artOffset);
             long methodsAddress = unsafe.getLong(d0.class, methodsOffset);
@@ -75,8 +76,8 @@ public final class f0 {
             Field secondField = d0.class.getDeclaredField("j");
             firstField.setAccessible(true);
             secondField.setAccessible(true);
-            MethodHandle firstGetter = MethodHandles.lookup().unreflectGetter(firstField);
-            MethodHandle secondGetter = MethodHandles.lookup().unreflectGetter(secondField);
+            MethodHandle firstGetter = e0.a(lookup, firstField);
+            MethodHandle secondGetter = e0.a(lookup, secondField);
             unsafe.getLong(firstGetter, artOffset);
             unsafe.getLong(secondGetter, artOffset);
             unsafe.getLong(d0.class, instanceFieldsOffset);
@@ -89,7 +90,8 @@ public final class f0 {
     private f0() {
     }
 
-    public static Object a(Class<?> owner, Object receiver, String name, Object... args)
+    @SuppressWarnings("rawtypes")
+    public static Object a(Class owner, Object receiver, String name, Object... args)
             throws ReflectiveOperationException {
         if (receiver != null && !owner.isInstance(receiver)) {
             throw new IllegalArgumentException(

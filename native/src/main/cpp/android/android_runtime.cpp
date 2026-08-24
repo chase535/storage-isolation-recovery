@@ -3,17 +3,18 @@
 #include "logging.hpp"
 #include "storage_isolation/paths.hpp"
 
-#include <android/api-level.h>
 #include <dlfcn.h>
 #include <elf.h>
 #include <fcntl.h>
 #include <link.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
+#include <sys/system_properties.h>
 #include <unistd.h>
 
 #include <cerrno>
 #include <cstddef>
+#include <cstdlib>
 #include <cstdio>
 #include <cstring>
 
@@ -337,15 +338,19 @@ bool DexRuntime::invoke(JNIEnv* env, const char* class_name,
 }
 
 int android_api_level() {
-    return android_get_device_api_level();
+    static int api_level = 0;
+    if (api_level != 0) return api_level;
+    char value[PROP_VALUE_MAX + 1]{};
+    if (__system_property_get("ro.build.version.sdk", value) > 0) {
+        api_level = std::atoi(value);
+    }
+    return api_level;
 }
 
 bool clear_pending_exception(JNIEnv* env, const char* operation) {
     if (!env->ExceptionCheck()) return false;
     SI_LOGE("%s failed with Java exception", operation);
-#if !defined(NDEBUG)
     env->ExceptionDescribe();
-#endif
     env->ExceptionClear();
     return true;
 }

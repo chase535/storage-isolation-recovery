@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(storage_isolation_native LANGUAGES CXX)
+project(storage_isolation_native LANGUAGES C CXX)
 
 add_library(storage_isolation_native_core STATIC
     src/main/cpp/arguments.cpp
@@ -21,6 +21,26 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
 endif()
 
 if(ANDROID)
+    # v29 used xHook 1.2.0 directly. Building its pinned source restores that
+    # PLT hook path without depending on optional Zygisk PLT callbacks that may
+    # be absent.
+    add_library(xhook STATIC
+        vendor/xhook/xhook.c
+        vendor/xhook/xh_core.c
+        vendor/xhook/xh_elf.c
+        vendor/xhook/xh_jni.c
+        vendor/xhook/xh_log.c
+        vendor/xhook/xh_util.c
+        vendor/xhook/xh_version.c
+    )
+    target_include_directories(xhook PUBLIC vendor/xhook)
+    target_compile_features(xhook PRIVATE c_std_11)
+    target_compile_options(xhook PRIVATE
+        -Wall -Wextra -fvisibility=hidden
+    )
+    target_link_libraries(xhook PRIVATE log)
+    set_target_properties(xhook PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
     add_library(storage-isolation SHARED
         src/main/cpp/android/android_runtime.cpp
         src/main/cpp/android/binder_hook.cpp
@@ -35,7 +55,7 @@ if(ANDROID)
     )
     target_link_libraries(storage-isolation PRIVATE
         storage_isolation_native_core
-        android
+        xhook
         log
         dl
     )

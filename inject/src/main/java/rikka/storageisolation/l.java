@@ -10,7 +10,7 @@ import android.os.ICancellationSignal;
 import android.os.RemoteException;
 
 public final class l {
-    public AttributionSource a;
+    public final AttributionSource a;
     public final String b;
     public final String c;
     public final Uri d;
@@ -24,9 +24,16 @@ public final class l {
     public Cursor l;
 
     public l(IContentProvider iContentProvider, AttributionSource attributionSource, Uri uri, String[] strArr, Bundle bundle, ICancellationSignal iCancellationSignal) {
-        this(iContentProvider, attributionSource.getPackageName(), attributionSource.getAttributionTag(), uri, strArr, bundle != null ? bundle.getString("android:query-arg-sql-selection") : null, bundle != null ? bundle.getStringArray("android:query-arg-sql-selection-args") : null, bundle != null ? bundle.getString("android:query-arg-sql-sort-order") : null, iCancellationSignal);
+        this.j = iContentProvider;
         this.a = attributionSource;
+        this.b = attributionSource.getPackageName();
+        this.c = attributionSource.getAttributionTag();
+        this.d = uri;
+        this.e = strArr;
+        this.f = bundle != null ? bundle.getString("android:query-arg-sql-selection") : null;
+        this.g = bundle != null ? bundle.getStringArray("android:query-arg-sql-selection-args") : null;
         this.h = bundle;
+        this.i = iCancellationSignal;
     }
 
     public final Cursor a() throws RemoteException {
@@ -52,6 +59,7 @@ public final class l {
 
     public l(IContentProvider iContentProvider, String str, String str2, Uri uri, String[] strArr, String str3, String[] strArr2, String str4, ICancellationSignal iCancellationSignal) {
         this.j = iContentProvider;
+        this.a = null;
         this.b = str;
         this.c = str2;
         this.d = uri;

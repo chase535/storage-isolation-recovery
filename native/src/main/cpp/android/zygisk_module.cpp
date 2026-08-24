@@ -14,6 +14,7 @@
 #include <sys/system_properties.h>
 #include <unistd.h>
 
+#include <algorithm>
 #include <array>
 #include <cstdio>
 #include <memory>
@@ -37,19 +38,10 @@ struct DexHandle {
     DexSize size = 0;
 };
 
-bool request_dex(zygisk::Api* api, DexHandle& result) {
-    const int socket = api ? api->connectCompanion() : -1;
-    if (socket < 0) return false;
-    const auto command = encode_wire_int32(
-        static_cast<std::int32_t>(CompanionCommand::get_dex));
-    if (!write_exact(socket, command)) {
-        ::close(socket);
-        return false;
-    }
+bool receive_dex(int socket, DexHandle& result) {
     result.descriptor = receive_file_descriptor(socket);
     std::array<std::byte, kWireInt32Size> size{};
     const bool ok = result.descriptor >= 0 && read_exact(socket, size);
-    ::close(socket);
     if (!ok) {
         if (result.descriptor >= 0) ::close(result.descriptor);
         result.descriptor = -1;
@@ -59,19 +51,43 @@ bool request_dex(zygisk::Api* api, DexHandle& result) {
     return result.size > 0;
 }
 
-bool request_uid_enabled(zygisk::Api* api, std::uint32_t uid) {
+void finish_companion_session(int socket) {
+    const auto finish = encode_wire_int32(
+        static_cast<std::int32_t>(CompanionCommand::finish));
+    (void) write_exact(socket, finish);
+}
+
+bool request_dex(zygisk::Api* api, DexHandle& result) {
     const int socket = api ? api->connectCompanion() : -1;
     if (socket < 0) return false;
-    const auto command = encode_wire_int32(static_cast<std::int32_t>(
+    const auto command = encode_wire_int32(
+        static_cast<std::int32_t>(CompanionCommand::get_dex));
+    const bool ok = write_exact(socket, command) && receive_dex(socket, result);
+    finish_companion_session(socket);
+    ::close(socket);
+    return ok;
+}
+
+bool request_app_state(zygisk::Api* api, std::uint32_t uid,
+                       DexHandle& dex, bool& enabled) {
+    enabled = false;
+    const int socket = api ? api->connectCompanion() : -1;
+    if (socket < 0) return false;
+    const auto get_dex = encode_wire_int32(static_cast<std::int32_t>(
+        CompanionCommand::get_dex));
+    const auto check_uid = encode_wire_int32(static_cast<std::int32_t>(
         CompanionCommand::check_enabled_for_uid));
     const auto request = encode_wire_int32(static_cast<std::int32_t>(uid));
     std::array<std::byte, kWireInt32Size> reply{};
-    const bool enabled = write_exact(socket, command) &&
-                         write_exact(socket, request) &&
-                         read_exact(socket, reply) &&
-                         decode_enabled_response(reply);
+    const bool dex_ok = write_exact(socket, get_dex) &&
+                        receive_dex(socket, dex);
+    const bool enabled_ok = dex_ok && write_exact(socket, check_uid) &&
+                            write_exact(socket, request) &&
+                            read_exact(socket, reply);
+    if (enabled_ok) enabled = decode_enabled_response(reply);
+    finish_companion_session(socket);
     ::close(socket);
-    return enabled;
+    return dex_ok;
 }
 
 std::string read_java_string(JNIEnv* env, jstring value) {
@@ -83,28 +99,52 @@ std::string read_java_string(JNIEnv* env, jstring value) {
     return result;
 }
 
-bool contains(std::string_view value, std::string_view needle) {
-    return value.find(needle) != std::string_view::npos;
+std::vector<std::string> system_arguments() {
+    return {"--version-code=89", "--version-name=v29.0.1",
+            "--variant=zygisk"};
 }
 
-enum class ProcessKind { ordinary, media_provider, download_provider };
-
-ProcessKind identify_process(std::string_view package,
-                             std::string_view process) {
-    if (contains(package, "providers.media") ||
-        contains(process, "providers.media")) {
-        return ProcessKind::media_provider;
-    }
-    if (contains(package, "providers.downloads") ||
-        contains(process, "providers.downloads")) {
-        return ProcessKind::download_provider;
-    }
-    return ProcessKind::ordinary;
+std::vector<std::string> provider_arguments() {
+    return {"--version-code=89"};
 }
 
-std::vector<std::string> module_arguments() {
-    return {"--variant=zygisk", "--version-name=v29.0.1",
-            "--version-code=89"};
+void add_ext_data_rw_gid(JNIEnv* env, jintArray& gids) {
+    constexpr jint kExtDataRw = 1078;
+    if (android_runtime::android_api_level() <= 29) return;
+
+    const jsize count = gids == nullptr ? 0 : env->GetArrayLength(gids);
+    if (env->ExceptionCheck()) {
+        android_runtime::clear_pending_exception(env, "read supplemental GIDs");
+        return;
+    }
+    std::vector<jint> values(static_cast<std::size_t>(count));
+    if (count != 0) {
+        env->GetIntArrayRegion(gids, 0, count, values.data());
+        if (android_runtime::clear_pending_exception(
+                env, "copy supplemental GIDs")) {
+            return;
+        }
+        if (std::find(values.begin(), values.end(), kExtDataRw) !=
+            values.end()) {
+            return;
+        }
+    }
+    values.push_back(kExtDataRw);
+    jintArray replacement = env->NewIntArray(
+        static_cast<jsize>(values.size()));
+    if (replacement == nullptr || env->ExceptionCheck()) {
+        android_runtime::clear_pending_exception(
+            env, "allocate supplemental GIDs");
+        return;
+    }
+    env->SetIntArrayRegion(replacement, 0,
+                           static_cast<jsize>(values.size()), values.data());
+    if (android_runtime::clear_pending_exception(
+            env, "write supplemental GIDs")) {
+        env->DeleteLocalRef(replacement);
+        return;
+    }
+    gids = replacement;
 }
 
 jclass system_class = nullptr;
@@ -130,7 +170,7 @@ bool handle_system_transaction(jboolean* result, JNIEnv* env, jobject,
 }
 
 bool install_system_runtime(JNIEnv* env, android_runtime::DexRuntime& dex) {
-    if (!dex.invoke(env, kSystemClass, module_arguments())) return false;
+    if (!dex.invoke(env, kSystemClass, system_arguments())) return false;
     jclass local = dex.find_class(env, kSystemClass);
     if (!local) return false;
     system_exec_transact =
@@ -176,24 +216,22 @@ public:
         process_name_ = read_java_string(env_, args->nice_name);
         const std::string app_data = read_java_string(env_, args->app_data_dir);
         const auto location = parse_app_data_path(app_data);
-        package_name_ = location ? location->package_name : process_name_;
-        kind_ = identify_process(package_name_, process_name_);
-        enabled_ = uid_ >= 0 &&
-                   request_uid_enabled(api_, static_cast<std::uint32_t>(uid_));
+        package_name_ = location ? location->package_name : std::string{};
 
-        if (enabled_ || kind_ != ProcessKind::ordinary) {
-            prepare_dex();
-        } else {
-            // postAppSpecialize has the matching ordinary-process early
-            // return below. Keep these predicates paired: once dlclose is
-            // requested no callback may be installed from this library.
-            api_->setOption(zygisk::DLCLOSE_MODULE_LIBRARY);
+        DexHandle handle;
+        bool enabled = false;
+        if (uid_ >= 0 && request_app_state(
+                api_, static_cast<std::uint32_t>(uid_), handle, enabled)) {
+            map_dex(handle);
+        }
+        if (enabled) {
+            add_ext_data_rw_gid(env_, args->gids);
         }
     }
 
     void postAppSpecialize(const zygisk::AppSpecializeArgs*) override {
-        if ((!enabled_ && kind_ == ProcessKind::ordinary) || child_zygote_ ||
-            mount_external_ == 0) {
+        if (child_zygote_ || mount_external_ == 0) {
+            api_->setOption(zygisk::DLCLOSE_MODULE_LIBRARY);
             return;
         }
 
@@ -204,30 +242,29 @@ public:
         option_views.reserve(option_strings.size());
         for (const auto& option : option_strings) option_views.emplace_back(option);
         FeatureOptions features = parse_feature_options(option_views);
-        if (enabled_ && option_strings.empty()) features.isolation = true;
 
         JavaVM* vm = nullptr;
         env_->GetJavaVM(&vm);
         process_hooks::install_file_hooks(
-            api_, {features.file_monitor, features.fix_rename}, package_name_,
+            api_, {features.file_monitor, features.fix_rename,
+                   features.isolation}, package_name_,
             vm);
 
-        if (!dex_) return;
-        if (kind_ == ProcessKind::media_provider &&
-            (features.media_provider_hook ||
-             features.media_provider_file_monitor || enabled_)) {
-            if (dex_->invoke(env_, kMediaClass, module_arguments())) {
-                jclass type = dex_->find_class(env_, kMediaClass);
-                if (type) {
-                    process_hooks::install_media_provider_hooks(
-                        api_, env_, type,
-                        features.media_provider_file_monitor);
-                    env_->DeleteLocalRef(type);
-                }
+        if (features.media_provider_hook) {
+            if (features.media_provider_file_monitor) {
+                process_hooks::install_media_provider_hooks(
+                    api_, env_, vm, true);
             }
-        } else if (kind_ == ProcessKind::download_provider &&
-                   (features.download_provider_hook || enabled_)) {
-            dex_->invoke(env_, kDownloadClass, module_arguments());
+            if (dex_) dex_->invoke(env_, kMediaClass, provider_arguments());
+        }
+        if (dex_ && features.download_provider_hook) {
+            dex_->invoke(env_, kDownloadClass, provider_arguments());
+        }
+
+        if (!features.file_monitor && !features.fix_rename &&
+            !features.media_provider_hook &&
+            !features.download_provider_hook) {
+            api_->setOption(zygisk::DLCLOSE_MODULE_LIBRARY);
         }
     }
 
@@ -243,16 +280,21 @@ public:
     }
 
 private:
+    void map_dex(DexHandle& handle) {
+        auto runtime = std::make_unique<android_runtime::DexRuntime>();
+        const bool mapped = runtime->map(handle.descriptor, handle.size);
+        ::close(handle.descriptor);
+        handle.descriptor = -1;
+        if (mapped) dex_ = std::move(runtime);
+    }
+
     void prepare_dex() {
         DexHandle handle;
         if (!request_dex(api_, handle)) {
             SI_LOGE("failed to receive runtime DEX from companion");
             return;
         }
-        auto runtime = std::make_unique<android_runtime::DexRuntime>();
-        const bool mapped = runtime->map(handle.descriptor, handle.size);
-        ::close(handle.descriptor);
-        if (mapped) dex_ = std::move(runtime);
+        map_dex(handle);
     }
 
     zygisk::Api* api_ = nullptr;
@@ -260,8 +302,6 @@ private:
     jint uid_ = -1;
     jint mount_external_ = 0;
     bool child_zygote_ = false;
-    bool enabled_ = false;
-    ProcessKind kind_ = ProcessKind::ordinary;
     std::string process_name_;
     std::string package_name_;
     std::unique_ptr<android_runtime::DexRuntime> dex_;

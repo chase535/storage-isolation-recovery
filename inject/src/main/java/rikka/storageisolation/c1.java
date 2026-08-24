@@ -2,6 +2,7 @@ package rikka.storageisolation;
 
 import android.os.Handler;
 import android.os.IBinder;
+import android.util.Log;
 import rikka.storageisolation.d1;
 
 public final class c1 implements IBinder.DeathRecipient {
@@ -14,7 +15,8 @@ public final class c1 implements IBinder.DeathRecipient {
     @Override // android.os.IBinder.DeathRecipient
     public final void binderDied() {
         this.a.unlinkToDeath(this, 0);
-        Handler handler = d1.handler();
+        Log.v(m0.b.a, "Storage Isolation stopped");
+        Handler handler = d1$c.a;
         if (handler != null) {
             handler.postDelayed(d1.c, 1000L);
         }

@@ -3,18 +3,23 @@
 #include "android_runtime.hpp"
 #include "bridge_client.hpp"
 #include "logging.hpp"
+#include "storage_isolation/file_hook_policy.hpp"
 
-#include <dlfcn.h>
+#include <xhook.h>
+
 #include <fcntl.h>
 #include <sys/sendfile.h>
 #include <sys/stat.h>
+#include <sys/syscall.h>
 #include <unistd.h>
 
 #include <cerrno>
 #include <cstdarg>
+#include <cstdio>
 #include <cstring>
 #include <optional>
 #include <string>
+#include <string_view>
 
 namespace storage_isolation::process_hooks {
 namespace {
@@ -24,6 +29,7 @@ std::string package;
 bool monitor_files = false;
 bool monitor_media_files = false;
 bool repair_cross_device_rename = false;
+bool isolation_enabled = false;
 
 using Open = int (*)(const char*, int, ...);
 using OpenAt = int (*)(int, const char*, int, ...);
@@ -52,29 +58,16 @@ bool needs_mode(int flags) {
         ;
 }
 
-struct PreserveErrno {
-    int value = errno;
-    ~PreserveErrno() { errno = value; }
-};
-
 void log_access(const char* operation, const char* path, int result,
-                bool record_already_exists = false) {
+                int open_flags, bool record_already_exists) {
     const PreserveErrno saved_errno;
     if (!monitor_files || path == nullptr ||
         std::strncmp(path, "/storage", 8) != 0) {
         return;
     }
-    // v29 uses an event bitmask, not the raw O_* flags. The recovered common
-    // values are success=1, failure=2 and an EEXIST bit at 0x20 for creation
-    // operations. Other private bits are intentionally left unset.
-    jint event_flags = result < 0 ? 2 : 1;
-    if (result < 0 && record_already_exists && saved_errno.value == EEXIST) {
-        event_flags |= 0x20;
-    }
-    // v29 sent this event to the Java-side core service. Keep logging useful
-    // even when that service is temporarily unavailable.
-    SI_LOGI("file access package=%s operation=%s path=%s", package.c_str(),
-            operation, path);
+    const jint event_flags = file_event_flags(
+        result, saved_errno.value(), open_flags, record_already_exists,
+        isolation_enabled);
     if (!java_vm) return;
     JNIEnv* env = nullptr;
     bool attached = false;
@@ -91,6 +84,31 @@ void log_access(const char* operation, const char* path, int result,
     if (attached) java_vm->DetachCurrentThread();
 }
 
+template <typename Function>
+Function original_or_libc(Function original, Function libc_function,
+                          const char* symbol) {
+    if (original != nullptr) return original;
+    SI_LOGW("%s is null", symbol);
+    return libc_function;
+}
+
+int raw_openat(int directory, const char* path, int flags, mode_t mode) {
+    // v29's common open* implementation invokes SYS_openat directly. This is
+    // intentional: it avoids recursion through a patched libc PLT entry.
+    return static_cast<int>(
+        ::syscall(SYS_openat, directory, path, flags, mode));
+}
+
+bool retry_exclusive_download(int result, int error_number, int flags,
+                              const char* path) {
+    const bool retry = path != nullptr && should_retry_oplus_download(
+        result, error_number, flags, std::string_view(path));
+    if (retry) {
+        SI_LOGW("OnePlus (OPPO) download manager? Retry without O_EXCL");
+    }
+    return retry;
+}
+
 int hooked_open(const char* path, int flags, ...) {
     mode_t mode = 0;
     if (needs_mode(flags)) {
@@ -99,13 +117,14 @@ int hooked_open(const char* path, int flags, ...) {
         mode = static_cast<mode_t>(va_arg(args, int));
         va_end(args);
     }
-    if (!old_open) {
-        errno = ENOSYS;
-        return -1;
+    int result = raw_openat(AT_FDCWD, path, flags, mode);
+    const int error_number = errno;
+    if (retry_exclusive_download(result, error_number, flags, path)) {
+        result = raw_openat(AT_FDCWD, path, flags & ~O_EXCL, mode);
+    } else if (result < 0) {
+        errno = error_number;
     }
-    const int result = needs_mode(flags) ? old_open(path, flags, mode)
-                                         : old_open(path, flags);
-    log_access("open", path, result);
+    log_access("open", path, result, flags, false);
     return result;
 }
 
@@ -117,17 +136,14 @@ int hooked_open64(const char* path, int flags, ...) {
         mode = static_cast<mode_t>(va_arg(args, int));
         va_end(args);
     }
-    if (!old_open64) {
-        errno = ENOSYS;
-        return -1;
+    int result = raw_openat(AT_FDCWD, path, flags, mode);
+    const int error_number = errno;
+    if (retry_exclusive_download(result, error_number, flags, path)) {
+        result = raw_openat(AT_FDCWD, path, flags & ~O_EXCL, mode);
+    } else if (result < 0) {
+        errno = error_number;
     }
-    int result = needs_mode(flags) ? old_open64(path, flags, mode)
-                                    : old_open64(path, flags);
-    if (result < 0 && errno == EEXIST && (flags & O_EXCL) != 0 && path &&
-        std::strstr(path, ".oplusdownload") != nullptr) {
-        result = old_open64(path, flags & ~O_EXCL, mode);
-    }
-    log_access("open64", path, result);
+    log_access("open64", path, result, flags, false);
     return result;
 }
 
@@ -139,14 +155,16 @@ int hooked_openat(int directory, const char* path, int flags, ...) {
         mode = static_cast<mode_t>(va_arg(args, int));
         va_end(args);
     }
-    if (!old_openat) {
-        errno = ENOSYS;
-        return -1;
+    int result = raw_openat(directory, path, flags, mode);
+    const int error_number = errno;
+    if (retry_exclusive_download(result, error_number, flags, path)) {
+        // v29 deliberately resets the retry directory to AT_FDCWD, including
+        // for openat/openat64. Keep this quirk for 1:1 behavioral parity.
+        result = raw_openat(AT_FDCWD, path, flags & ~O_EXCL, mode);
+    } else if (result < 0) {
+        errno = error_number;
     }
-    const int result = needs_mode(flags)
-        ? old_openat(directory, path, flags, mode)
-        : old_openat(directory, path, flags);
-    log_access("openat", path, result);
+    log_access("openat", path, result, flags, false);
     return result;
 }
 
@@ -158,39 +176,44 @@ int hooked_openat64(int directory, const char* path, int flags, ...) {
         mode = static_cast<mode_t>(va_arg(args, int));
         va_end(args);
     }
-    if (!old_openat64) {
-        errno = ENOSYS;
-        return -1;
+    int result = raw_openat(directory, path, flags, mode);
+    const int error_number = errno;
+    if (retry_exclusive_download(result, error_number, flags, path)) {
+        // See hooked_openat: this AT_FDCWD retry is recovered v29 behavior.
+        result = raw_openat(AT_FDCWD, path, flags & ~O_EXCL, mode);
+    } else if (result < 0) {
+        errno = error_number;
     }
-    const int result = needs_mode(flags)
-        ? old_openat64(directory, path, flags, mode)
-        : old_openat64(directory, path, flags);
-    log_access("openat64", path, result);
+    log_access("openat64", path, result, flags, false);
     return result;
 }
 
 int hooked_creat(const char* path, mode_t mode) {
-    if (!old_creat) { errno = ENOSYS; return -1; }
-    const int result = old_creat(path, mode);
-    log_access("creat", path, result, true);
+    const Creat function = original_or_libc(
+        old_creat, static_cast<Creat>(::creat), "creat");
+    const int result = function(path, mode);
+    log_access("creat", path, result, 0, true);
     return result;
 }
 int hooked_creat64(const char* path, mode_t mode) {
-    if (!old_creat64) { errno = ENOSYS; return -1; }
-    const int result = old_creat64(path, mode);
-    log_access("creat64", path, result, true);
+    const Creat function = original_or_libc(
+        old_creat64, static_cast<Creat>(::creat64), "creat64");
+    const int result = function(path, mode);
+    log_access("creat64", path, result, 0, true);
     return result;
 }
 int hooked_mkdir(const char* path, mode_t mode) {
-    if (!old_mkdir) { errno = ENOSYS; return -1; }
-    const int result = old_mkdir(path, mode);
-    log_access("mkdir", path, result, true);
+    const Mkdir function = original_or_libc(
+        old_mkdir, static_cast<Mkdir>(::mkdir), "mkdir");
+    const int result = function(path, mode);
+    log_access("mkdir", path, result, 0, true);
     return result;
 }
 int hooked_mkdirat(int directory, const char* path, mode_t mode) {
-    if (!old_mkdirat) { errno = ENOSYS; return -1; }
-    const int result = old_mkdirat(directory, path, mode);
-    log_access("mkdirat", path, result, true);
+    const MkdirAt function = original_or_libc(
+        old_mkdirat, static_cast<MkdirAt>(::mkdirat), "mkdirat");
+    const int result = function(directory, path, mode);
+    log_access("mkdirat", path, result, 0, true);
     return result;
 }
 
@@ -232,36 +255,34 @@ bool emulated_destination(const char* path) {
 }
 
 int hooked_rename(const char* old_path, const char* new_path) {
-    if (!old_rename) { errno = ENOSYS; return -1; }
-    int result = old_rename(old_path, new_path);
+    const Rename function = original_or_libc(
+        old_rename, static_cast<Rename>(::rename), "rename");
+    int result = function(old_path, new_path);
     if (result < 0 && errno == EXDEV && repair_cross_device_rename &&
         emulated_destination(new_path) &&
         copy_file(AT_FDCWD, old_path, AT_FDCWD, new_path)) {
         result = ::unlink(old_path);
         if (result == 0) errno = 0;
     }
-    log_access("rename", new_path, result);
+    log_access("rename", new_path, result, 0, false);
     return result;
 }
 
 int hooked_renameat(int old_directory, const char* old_path,
                     int new_directory, const char* new_path) {
-    if (!old_renameat) { errno = ENOSYS; return -1; }
-    int result = old_renameat(old_directory, old_path, new_directory, new_path);
+    const RenameAt function = original_or_libc(
+        old_renameat, static_cast<RenameAt>(::renameat), "renameat");
+    int result = function(old_directory, old_path, new_directory, new_path);
     if (result < 0 && errno == EXDEV && repair_cross_device_rename &&
         emulated_destination(new_path) &&
         copy_file(old_directory, old_path, new_directory, new_path)) {
         result = ::unlinkat(old_directory, old_path, 0);
         if (result == 0) errno = 0;
     }
-    log_access("renameat", new_path, result);
+    log_access("renameat", new_path, result, 0, false);
     return result;
 }
 
-jclass media_runtime_class = nullptr;
-jmethodID fuse_insert_bridge = nullptr;
-jmethodID fuse_open_legacy_bridge = nullptr;
-jmethodID fuse_open_bridge = nullptr;
 jmethodID platform_fuse_insert = nullptr;
 jmethodID platform_fuse_open_legacy = nullptr;
 jmethodID platform_fuse_open = nullptr;
@@ -271,14 +292,18 @@ using RegisterNatives = jint (*)(JNIEnv*, jclass, const JNINativeMethod*, jint);
 using CallIntMethodV = jint (*)(JNIEnv*, jobject, jmethodID, va_list);
 using CallObjectMethodV = jobject (*)(JNIEnv*, jobject, jmethodID, va_list);
 using NativeNew = jlong (*)(JNIEnv*, jobject, jobject);
-using SetTableOverride = void (*)(const JNINativeInterface*);
+using GetEnv = jint (*)(JavaVM*, void**, jint);
+using AttachCurrentThread = jint (*)(JavaVM*, void**, void*);
 
 GetMethodId original_get_method_id = nullptr;
 RegisterNatives original_register_natives = nullptr;
 CallIntMethodV original_call_int_method = nullptr;
 CallObjectMethodV original_call_object_method = nullptr;
 NativeNew original_native_new = nullptr;
-JNINativeInterface* media_jni_table = nullptr;
+GetEnv original_get_env = nullptr;
+AttachCurrentThread original_attach_current_thread = nullptr;
+JNINativeInterface media_jni_table{};
+JNIInvokeInterface media_vm_table{};
 
 struct FuseResultMetadata {
     jint status;
@@ -367,20 +392,6 @@ jint hooked_call_int_method(JNIEnv* env, jobject object, jmethodID method,
     auto path = va_arg(inspect, jstring);
     const jint uid = va_arg(inspect, jint);
     va_end(inspect);
-    if (!media_runtime_class) return platform;
-    const jmethodID bridge = method == platform_fuse_open_legacy
-        ? fuse_open_legacy_bridge
-        : fuse_insert_bridge;
-    if (!bridge) return platform;
-    const jint result = method == platform_fuse_open_legacy
-        ? env->CallStaticIntMethod(media_runtime_class, bridge, path, uid,
-                                   platform)
-        : env->CallStaticIntMethod(media_runtime_class, bridge, path, uid,
-                                   platform);
-    if (android_runtime::clear_pending_exception(env,
-                                                 "FUSE integer bridge")) {
-        return platform;
-    }
     if (monitor_media_files && path) {
         const char* chars = env->GetStringUTFChars(path, nullptr);
         if (chars) {
@@ -390,12 +401,12 @@ jint hooked_call_int_method(JNIEnv* env, jobject object, jmethodID method,
                 env, uid,
                 method == platform_fuse_open_legacy ? "open" : "creat",
                 reported_path.c_str(),
-                event_flags_for_status(result));
+                event_flags_for_status(platform));
         }
         android_runtime::clear_pending_exception(env,
                                                  "FUSE monitor report");
     }
-    return result;
+    return platform;
 }
 
 jobject hooked_call_object_method(JNIEnv* env, jobject object,
@@ -405,32 +416,23 @@ jobject hooked_call_object_method(JNIEnv* env, jobject object,
     jobject platform = original_call_object_method(
         env, object, method, platform_arguments);
     va_end(platform_arguments);
-    if (method != platform_fuse_open || platform == nullptr ||
-        !media_runtime_class ||
-        !fuse_open_bridge) {
+    if (method != platform_fuse_open || platform == nullptr) {
         return platform;
     }
     if (env->ExceptionCheck()) return platform;
     va_list inspect;
     va_copy(inspect, arguments);
     auto path = va_arg(inspect, jstring);
-    auto io_path = va_arg(inspect, jstring);
-    const jint uid = va_arg(inspect, jint);
-    const jint tid = va_arg(inspect, jint);
-    const jint reason = va_arg(inspect, jint);
-    const auto write = static_cast<jboolean>(va_arg(inspect, int));
-    const auto redact = static_cast<jboolean>(va_arg(inspect, int));
-    const auto log_metrics = static_cast<jboolean>(va_arg(inspect, int));
+    (void) va_arg(inspect, jstring);
+    (void) va_arg(inspect, jint);
+    (void) va_arg(inspect, jint);
+    (void) va_arg(inspect, jint);
+    (void) va_arg(inspect, int);
+    (void) va_arg(inspect, int);
+    (void) va_arg(inspect, int);
     va_end(inspect);
-    jobject result = env->CallStaticObjectMethod(
-        media_runtime_class, fuse_open_bridge, path, io_path, uid, tid, reason,
-        write, redact, log_metrics, platform);
-    if (android_runtime::clear_pending_exception(env, "FUSE open bridge")) {
-        return platform;
-    }
-    if (result == nullptr) return platform;
     if (monitor_media_files && path) {
-        const auto metadata = read_fuse_result_metadata(env, result);
+        const auto metadata = read_fuse_result_metadata(env, platform);
         if (metadata) {
             const char* chars = env->GetStringUTFChars(path, nullptr);
             if (chars) {
@@ -444,12 +446,11 @@ jobject hooked_call_object_method(JNIEnv* env, jobject object,
                 env, "FUSE monitor report");
         }
     }
-    if (platform && result != platform) env->DeleteLocalRef(platform);
-    return result;
+    return platform;
 }
 
 jlong hooked_native_new(JNIEnv* env, jobject object, jobject provider) {
-    env->functions = media_jni_table;
+    env->functions = &media_jni_table;
     return original_native_new ? original_native_new(env, object, provider) : 0;
 }
 
@@ -479,25 +480,42 @@ jint hooked_register_natives(JNIEnv* env, jclass type,
     return result;
 }
 
-bool install_media_jni_table(JNIEnv* env) {
-    media_jni_table = new JNINativeInterface(*env->functions);
+void apply_media_jni_table(void* raw_env) {
+    if (raw_env != nullptr) {
+        static_cast<JNIEnv*>(raw_env)->functions = &media_jni_table;
+    }
+}
+
+jint hooked_get_env(JavaVM* vm, void** env, jint version) {
+    const jint result = original_get_env(vm, env, version);
+    if (result == JNI_OK && env != nullptr) apply_media_jni_table(*env);
+    return result;
+}
+
+jint hooked_attach_current_thread(JavaVM* vm, void** env, void* arguments) {
+    const jint result = original_attach_current_thread(vm, env, arguments);
+    if (result == JNI_OK && env != nullptr) apply_media_jni_table(*env);
+    return result;
+}
+
+bool install_media_jni_table(JNIEnv* env, JavaVM* vm) {
+    if (env == nullptr || vm == nullptr) return false;
+    media_jni_table = *env->functions;
+    media_vm_table = *vm->functions;
     original_get_method_id = env->functions->GetMethodID;
     original_register_natives = env->functions->RegisterNatives;
     original_call_int_method = env->functions->CallIntMethodV;
     original_call_object_method = env->functions->CallObjectMethodV;
-    media_jni_table->GetMethodID = hooked_get_method_id;
-    media_jni_table->RegisterNatives = hooked_register_natives;
-    media_jni_table->CallIntMethodV = hooked_call_int_method;
-    media_jni_table->CallObjectMethodV = hooked_call_object_method;
-
-    auto setter = reinterpret_cast<SetTableOverride>(
-        android_runtime::find_loaded_symbol(
-            "_ZN3art9JNIEnvExt16SetTableOverrideEPK18JNINativeInterface"));
-    if (setter) {
-        setter(media_jni_table);
-        return true;
-    }
-    env->functions = media_jni_table;
+    original_get_env = vm->functions->GetEnv;
+    original_attach_current_thread = vm->functions->AttachCurrentThread;
+    media_jni_table.GetMethodID = hooked_get_method_id;
+    media_jni_table.RegisterNatives = hooked_register_natives;
+    media_jni_table.CallIntMethodV = hooked_call_int_method;
+    media_jni_table.CallObjectMethodV = hooked_call_object_method;
+    media_vm_table.GetEnv = hooked_get_env;
+    media_vm_table.AttachCurrentThread = hooked_attach_current_thread;
+    env->functions = &media_jni_table;
+    vm->functions = &media_vm_table;
     return true;
 }
 
@@ -505,21 +523,27 @@ bool install_media_jni_table(JNIEnv* env) {
 
 void install_file_hooks(zygisk::Api* api, const FileHookOptions& options,
                         std::string package_name, JavaVM* vm) {
-    if (api == nullptr) return;
+    (void) api;
     java_vm = vm;
     package = std::move(package_name);
     monitor_files = options.monitor;
     repair_cross_device_rename = options.fix_rename;
+    isolation_enabled = options.isolation;
     if (!options.monitor && !options.fix_rename) return;
     // Android 7+ routes java.io/libcore operations through libopenjdk. Android
     // 6 needs the original broad fallback because that PLT boundary does not
     // exist there.
     const char* libraries = android_runtime::android_api_level() >= 24
-        ? ".*/libopenjdk\\.so$"
+        ? ".*\\libopenjdk.so$"
         : ".*\\.so$";
-#define SI_HOOK(symbol, function, original) \
-    api->pltHookRegister(libraries, symbol, reinterpret_cast<void*>(function), \
-                         reinterpret_cast<void**>(&(original)))
+#define SI_HOOK(symbol, function, original)                                \
+    do {                                                                   \
+        if (xhook_register(libraries, symbol,                              \
+                           reinterpret_cast<void*>(function),             \
+                           reinterpret_cast<void**>(&(original))) != 0) {  \
+            SI_LOGE("failed to register hook %s.", symbol);               \
+        }                                                                  \
+    } while (false)
     SI_HOOK("open", hooked_open, old_open);
     SI_HOOK("open64", hooked_open64, old_open64);
     SI_HOOK("openat", hooked_openat, old_openat);
@@ -531,44 +555,22 @@ void install_file_hooks(zygisk::Api* api, const FileHookOptions& options,
     SI_HOOK("rename", hooked_rename, old_rename);
     SI_HOOK("renameat", hooked_renameat, old_renameat);
 #undef SI_HOOK
-    api->pltHookExclude(".*/linker$", nullptr);
-    api->pltHookExclude(".*/linker64$", nullptr);
-    api->pltHookExclude(".*/libwebviewchromium.so$", nullptr);
-    if (!api->pltHookCommit()) SI_LOGE("failed to commit libc hooks");
+    xhook_ignore(".*/linker$", nullptr);
+    xhook_ignore(".*/linker64$", nullptr);
+    xhook_ignore(".*/libwebviewchromium.so$", nullptr);
+    if (xhook_refresh(0) == 0) {
+        xhook_clear();
+    } else {
+        SI_LOGE("failed to refresh hook");
+    }
 }
 
-void install_media_provider_hooks(zygisk::Api* api, JNIEnv* env,
-                                  jclass runtime_class,
+void install_media_provider_hooks(zygisk::Api* api, JNIEnv* env, JavaVM* vm,
                                   bool monitor_file_access) {
-    if (api == nullptr || env == nullptr || runtime_class == nullptr) return;
+    if (api == nullptr || env == nullptr || vm == nullptr) return;
     monitor_media_files = monitor_file_access;
-    media_runtime_class =
-        static_cast<jclass>(env->NewGlobalRef(runtime_class));
-    if (media_runtime_class != nullptr) {
-        fuse_insert_bridge = env->GetStaticMethodID(
-            media_runtime_class, "onFuseInsert", "(Ljava/lang/String;II)I");
-    }
-    if (!env->ExceptionCheck() && media_runtime_class != nullptr) {
-        fuse_open_legacy_bridge = env->GetStaticMethodID(
-            media_runtime_class, "onFuseOpenLegacy",
-            "(Ljava/lang/String;II)I");
-    }
-    if (!env->ExceptionCheck() && media_runtime_class != nullptr) {
-        fuse_open_bridge = env->GetStaticMethodID(
-            media_runtime_class, "onFuseOpen",
-            "(Ljava/lang/String;Ljava/lang/String;IIIZZZLjava/lang/Object;)"
-            "Ljava/lang/Object;");
-    }
-    if (android_runtime::clear_pending_exception(env,
-                                                 "resolve FUSE Java bridge")) {
-        if (media_runtime_class != nullptr) {
-            env->DeleteGlobalRef(media_runtime_class);
-            media_runtime_class = nullptr;
-        }
-        return;
-    }
     (void) api;
-    if (!install_media_jni_table(env)) {
+    if (!install_media_jni_table(env, vm)) {
         SI_LOGE("failed to install MediaProvider JNI table hook");
     }
 }

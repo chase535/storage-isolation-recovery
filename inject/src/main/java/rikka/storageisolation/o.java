@@ -61,7 +61,6 @@ public final class o extends ContentProviderNative implements g0<IContentProvide
         return lVar.a();
     }
 
-    @g1
     public final int update(String str, Uri uri, ContentValues contentValues,
                             String str2, String[] strArr)
             throws android.os.RemoteException {

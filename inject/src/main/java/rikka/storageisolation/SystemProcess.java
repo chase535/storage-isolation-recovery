@@ -1,6 +1,7 @@
 package rikka.storageisolation;
 
 import android.app.ActivityThread;
+import android.app.ContextImpl;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.IntentFilter;
@@ -13,6 +14,7 @@ import android.os.Parcel;
 import android.os.UserHandle;
 import android.util.Log;
 import java.util.ArrayList;
+import java.util.Arrays;
 import rikka.storageisolation.s0;
 
 public final class SystemProcess extends u0 {
@@ -65,6 +67,7 @@ public final class SystemProcess extends u0 {
 
     public static void main(String[] strArr) {
         m0.b = new m0("SRSystemServer");
+        m0.a("main: %s", Arrays.toString(strArr));
         if (strArr != null) {
             for (String str : strArr) {
                 if (str.startsWith("--version-code=")) {
@@ -79,8 +82,13 @@ public final class SystemProcess extends u0 {
                 }
             }
         }
+        m0 m0Var = m0.b;
+        Object[] objArr = {g.d, g.e, Integer.valueOf(g.c)};
+        m0Var.getClass();
+        m0.a("Module %s %s %d", objArr);
         try {
             new SystemProcess().install();
+            Log.i(m0.b.a, "install");
         } catch (Throwable th) {
             m0.b.d(th, "install failed", new Object[0]);
         }
@@ -96,10 +104,17 @@ public final class SystemProcess extends u0 {
             this.b.add(str);
             if (this.b.containsAll(arrayList)) {
                 this.b = null;
+                Log.v(m0.b.a, "waiting for service...");
                 int i = 20;
                 while (i > 0) {
                     if (a1.c != null && a1.b.get()) {
+                        Log.i(m0.b.a, "service is ready");
                         return;
+                    }
+                    if (a1.c != null) {
+                        m0.b.c("service is not ready, %d retries left...", Integer.valueOf(i));
+                    } else {
+                        m0.b.c("service is not started, %d retries left...", Integer.valueOf(i));
                     }
                     i--;
                     try {
@@ -114,40 +129,11 @@ public final class SystemProcess extends u0 {
 
     @Override // rikka.storageisolation.u0
     public final IBinder b(String str, IBinder iBinder) {
+        m0.b.getClass();
+        m0.a("add service %s", str);
         if ("activity".equals(str)) {
             try {
-                new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: rikka.storageisolation.e1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        s0.a aVar = s0.a;
-                        ActivityThread activityThreadCurrentActivityThread = ActivityThread.currentActivityThread();
-                        if (activityThreadCurrentActivityThread == null) {
-                            m0.b.b("ActivityThread is null");
-                            return;
-                        }
-                        Context systemContext = activityThreadCurrentActivityThread.getSystemContext();
-                        if (systemContext == null) {
-                            m0.b.b("context is null");
-                            return;
-                        }
-                        try {
-                            UserHandle userHandle = (UserHandle) UserHandle.class.getDeclaredField("ALL").get(null);
-                            IntentFilter intentFilter = new IntentFilter();
-                            intentFilter.addAction("android.intent.action.PACKAGE_ADDED");
-                            intentFilter.addAction("android.intent.action.PACKAGE_REMOVED");
-                            intentFilter.addDataScheme("package");
-                            HandlerThread handlerThread = new HandlerThread("sr-PackageReceiver");
-                            handlerThread.start();
-                            try {
-                                Context.class.getDeclaredMethod("registerReceiverAsUser", BroadcastReceiver.class, UserHandle.class, IntentFilter.class, String.class, Handler.class).invoke(systemContext, s0.a, userHandle, intentFilter, null, new Handler(handlerThread.getLooper()));
-                            } catch (Throwable th) {
-                                Log.w(m0.b.a, "registerReceiver failed", th);
-                            }
-                        } catch (Throwable th2) {
-                            Log.w(m0.b.a, "UserHandle.ALL", th2);
-                        }
-                    }
-                });
+                new Handler(Looper.getMainLooper()).post(new e1());
             } catch (Throwable th) {
                 Log.w(m0.b.a, "post", th);
             }
@@ -160,6 +146,8 @@ public final class SystemProcess extends u0 {
         if (!"vold".equals(str)) {
             return iBinder;
         }
+        m0.b.getClass();
+        m0.a("getService %s %s", str, iBinder);
         return new m1(iBinder);
     }
 }

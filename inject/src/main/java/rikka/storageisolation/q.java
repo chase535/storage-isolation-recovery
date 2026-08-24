@@ -19,7 +19,7 @@ public final class q extends ContentProviderNative implements g0<IContentProvide
         try {
             hashSet = new h1(new p(0)).b(q.class, "IContentProvider");
         } catch (Throwable th) {
-            m0.b.d(th, "resolve IContentProvider transaction codes", new Object[0]);
+            th.printStackTrace();
             hashSet = new HashSet();
         }
         c = hashSet;
@@ -73,7 +73,6 @@ public final class q extends ContentProviderNative implements g0<IContentProvide
         return lVar.a();
     }
 
-    @g1
     public final int update(String str, String str2, Uri uri, ContentValues contentValues,
                             Bundle bundle) throws android.os.RemoteException {
         m mVar = new m(str, str2, uri, contentValues, bundle);

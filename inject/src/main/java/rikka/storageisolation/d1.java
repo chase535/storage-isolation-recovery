@@ -3,7 +3,6 @@ package rikka.storageisolation;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.IInterface;
-import android.os.Looper;
 import android.os.Parcel;
 import android.os.ServiceManager;
 import android.util.Log;
@@ -27,15 +26,12 @@ public final class d1 {
     private d1() {
     }
 
-    public static Handler handler() {
-        return HandlerHolder.INSTANCE;
-    }
-
     public static final class a implements Runnable {
         @Override
         public void run() {
             IBinder bridge = requestBridgeBinder();
             if (bridge == null) {
+                Log.v(m0.b.a, "Storage Isolation not started, wait 1s");
                 scheduleRetry();
                 return;
             }
@@ -45,7 +41,7 @@ public final class d1 {
                 IInterface local = bridge.queryLocalInterface(
                         "moe.shizuku.redirectstorage.IService");
                 i0 service = local instanceof i0
-                        ? (i0) local : new i0.a.C0001a(bridge);
+                        ? (i0) local : new i0$a$a(bridge);
                 d1.b = service;
                 service.a(d1.d);
             } catch (Throwable error) {
@@ -65,13 +61,11 @@ public final class d1 {
             try {
                 data.writeInterfaceToken("android.app.IActivityManager");
                 data.writeInt(ACTION_GET_BINDER);
-                if (!activity.transact(ACTIVITY_MANAGER_BRIDGE_TRANSACTION, data, reply, 0)) {
-                    return null;
-                }
+                activity.transact(ACTIVITY_MANAGER_BRIDGE_TRANSACTION, data, reply, 0);
                 reply.readException();
                 return reply.readStrongBinder();
             } catch (Throwable error) {
-                Log.w(m0.b.a, "request bridge binder", error);
+                Log.e(m0.b.a, Log.getStackTraceString(error));
                 return null;
             } finally {
                 data.recycle();
@@ -80,28 +74,14 @@ public final class d1 {
         }
 
         private void scheduleRetry() {
-            Handler handler = d1.handler();
+            Handler handler = d1$c.a;
             if (handler != null) {
-                handler.removeCallbacks(this);
                 handler.postDelayed(this, RETRY_DELAY_MILLIS);
             }
         }
     }
 
     public static final class b extends y0 {
-    }
-
-    private static final class HandlerHolder {
-        private static final Handler INSTANCE = create();
-
-        private static Handler create() {
-            Looper looper = Looper.getMainLooper();
-            if (looper == null) {
-                m0.b.b("HandlerHolder: main looper is null");
-                return null;
-            }
-            return new Handler(looper);
-        }
     }
 
     public interface d {
@@ -114,20 +94,14 @@ public final class d1 {
     }
 
     public static String b(int uid) {
-        return Integer.toString(uid);
+        return "" + uid;
     }
 
     public static void c(final d callback) {
-        Handler handler = handler();
+        Handler handler = d1$c.a;
         if (handler == null) {
             return;
         }
-        handler.post(() -> {
-            try {
-                callback.a(d1.b);
-            } catch (Throwable error) {
-                Log.w(m0.b.a, "service callback", error);
-            }
-        });
+        handler.post(new b1(callback));
     }
 }

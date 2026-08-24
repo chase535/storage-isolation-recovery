@@ -1,5 +1,6 @@
 package rikka.storageisolation;
 
+import android.annotation.SuppressLint;
 import android.content.ContentValues;
 import android.content.UriMatcher;
 import android.database.CrossProcessCursor;
@@ -8,6 +9,8 @@ import android.net.Uri;
 import android.os.Binder;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.os.RemoteException;
 import android.text.TextUtils;
 import android.util.ArraySet;
 import android.util.Log;
@@ -19,40 +22,26 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import rikka.storageisolation.core.provider.ProviderPolicy;
-
-/** MediaProvider policy reconstructed from the v29 DEX and the v24 source. */
+/** MediaProvider hook recovered directly from the v29 DEX control flow. */
 public final class q0 implements h {
-    private static final int IMAGES_MEDIA = 1;
-    private static final int IMAGES_MEDIA_ID = 2;
-    private static final int AUDIO_MEDIA = 100;
-    private static final int AUDIO_MEDIA_ID = 101;
-    private static final int VIDEO_MEDIA = 200;
-    private static final int VIDEO_MEDIA_ID = 201;
-    private static final int FILES = 700;
-    private static final int FILES_ID = 701;
-    private static final int DOWNLOADS = 800;
-    private static final int DOWNLOADS_ID = 801;
-
-    private static final int EVENT_DENIED = 8;
-    private static final int EVENT_EXPORT = 64;
-
     public static final q0 a = new q0();
     public static final Pattern b = Pattern.compile("\\)\\s*group\\s+by");
-    public static final UriMatcher c = createMatcher();
+    public static final UriMatcher c;
 
-    private static UriMatcher createMatcher() {
+    static {
         UriMatcher matcher = new UriMatcher(UriMatcher.NO_MATCH);
-        matcher.addURI("media", "*/images/media", IMAGES_MEDIA);
-        matcher.addURI("media", "*/images/media/#", IMAGES_MEDIA_ID);
+        c = matcher;
+        matcher.addURI("media", "*/images/media", 1);
+        matcher.addURI("media", "*/images/media/#", 2);
         matcher.addURI("media", "*/images/thumbnails", 3);
         matcher.addURI("media", "*/images/thumbnails/#", 4);
-        matcher.addURI("media", "*/audio/media", AUDIO_MEDIA);
-        matcher.addURI("media", "*/audio/media/#", AUDIO_MEDIA_ID);
+        matcher.addURI("media", "*/audio/media", 100);
+        matcher.addURI("media", "*/audio/media/#", 101);
         matcher.addURI("media", "*/audio/media/#/genres", 102);
         matcher.addURI("media", "*/audio/media/#/genres/#", 103);
         matcher.addURI("media", "*/audio/media/#/playlists", 104);
@@ -73,8 +62,8 @@ public final class q0 implements h {
         matcher.addURI("media", "*/audio/albumart", 119);
         matcher.addURI("media", "*/audio/albumart/#", 120);
         matcher.addURI("media", "*/audio/media/#/albumart", 121);
-        matcher.addURI("media", "*/video/media", VIDEO_MEDIA);
-        matcher.addURI("media", "*/video/media/#", VIDEO_MEDIA_ID);
+        matcher.addURI("media", "*/video/media", 200);
+        matcher.addURI("media", "*/video/media/#", 201);
         matcher.addURI("media", "*/video/thumbnails", 202);
         matcher.addURI("media", "*/video/thumbnails/#", 203);
         matcher.addURI("media", "*/media_scanner", 500);
@@ -83,256 +72,435 @@ public final class q0 implements h {
         matcher.addURI("media", "*/mtp_connected", 705);
         matcher.addURI("media", "*", 301);
         matcher.addURI("media", null, 300);
-        matcher.addURI("media", "*/file", FILES);
-        matcher.addURI("media", "*/file/#", FILES_ID);
+        matcher.addURI("media", "*/file", 700);
+        matcher.addURI("media", "*/file/#", 701);
         matcher.addURI("media", "*/object", 702);
         matcher.addURI("media", "*/object/#", 703);
         matcher.addURI("media", "*/object/#/references", 704);
         matcher.addURI("media", "*/dir", 706);
-        matcher.addURI("media", "*/downloads", DOWNLOADS);
-        matcher.addURI("media", "*/downloads/#", DOWNLOADS_ID);
+        matcher.addURI("media", "*/downloads", 800);
+        matcher.addURI("media", "*/downloads/#", 801);
         matcher.addURI("media", "*/audio/search_suggest_query", 400);
         matcher.addURI("media", "*/audio/search_suggest_query/*", 400);
         matcher.addURI("media", "*/audio/search/search_suggest_query", 401);
         matcher.addURI("media", "*/audio/search/search_suggest_query/*", 401);
         matcher.addURI("media", "*/audio/search/fancy", 402);
         matcher.addURI("media", "*/audio/search/fancy/*", 402);
-        return matcher;
+    }
+
+    public static final class a extends t {
+        public final int b;
+        public final Set c;
+        public final int d;
+
+        public a(Cursor cursor, int column, ArraySet observers, int userId) {
+            super(cursor);
+            this.b = column;
+            this.c = observers;
+            this.d = userId;
+        }
+
+        @Override
+        public final String getString(int column) {
+            if (this.b != column) {
+                return super.getString(column);
+            }
+            String path = super.getString(column);
+            m0.b.getClass();
+            m0.a("query: getString %s", path);
+            for (Object item : this.c) {
+                Pair pair = (Pair) item;
+                String source = (String) pair.first;
+                String exported = (String) pair.second;
+                Locale locale = Locale.ENGLISH;
+                if (path.toLowerCase(locale).startsWith(
+                        "/storage/emulated/" + this.d + "/"
+                                + exported.toLowerCase(locale) + "/")) {
+                    String rewritten = "/storage/emulated/" + this.d + "/" + source
+                            + "/" + new File(path).getName();
+                    m0.b.getClass();
+                    m0.a("query: %s in export folder %s, modify to %s",
+                            path, exported, rewritten);
+                    return rewritten;
+                }
+            }
+            return path;
+        }
     }
 
     public static String f(Uri uri) {
-        if (uri == null) {
+        List<String> segments = uri.getPathSegments();
+        if (segments == null || segments.size() <= 0) {
             return null;
         }
-        List<String> segments = uri.getPathSegments();
-        return segments == null || segments.isEmpty() ? null : segments.get(0);
+        return segments.get(0);
     }
 
-    /**
-     * Validates and, for an export rule, rewrites a media mutation. The method
-     * signature is retained because it is part of the recovered v29 class ABI.
-     */
-    public static boolean g(String operation, String callingPackage, int uid,
+    @SuppressLint("SdCardPath")
+    public static boolean g(String operation, String callingPackage, int callingUid,
                             ModulePackageConfig config, Uri uri, int match,
                             ContentValues values) {
-        if (values == null) {
-            return true;
-        }
-
-        ProviderPolicy.MediaValues mediaValues = new ProviderPolicy.MediaValues(
-                values.getAsString("volume_name"),
-                values.getAsString("relative_path"),
-                values.getAsString("_data"),
-                values.getAsString("_display_name"));
-        ProviderPolicy.MediaWriteResult result = ProviderPolicy.evaluateMediaWrite(
-                operation, callingPackage, uid, toPolicyConfig(config), match, mediaValues,
-                Build.VERSION.SDK_INT);
-        if (result.writesRelativePath) {
-            values.put("relative_path", result.relativePath);
-        }
-        if (result.writesData) {
-            values.put("_data", result.data);
-        }
-        if (result.event != null) {
-            notifyEvent(result.event.callingPackage, result.event.path,
-                    result.event.operation, result.event.flags);
-        }
-        return result.allowed;
-    }
-
-    private static boolean isExternalMutationVolume(Uri uri) {
-        String volume = f(uri);
-        return "external".equals(volume) || "external_primary".equals(volume);
-    }
-
-    private static String readRelativePath(ContentValues values, int match, int userId) {
-        String relative = values.getAsString("relative_path");
-        String displayName = values.getAsString("_display_name");
-        if (relative != null) {
-            return relative + (displayName == null ? "" : displayName);
-        }
-
-        String fullPath = values.getAsString("_data");
-        if (fullPath != null) {
-            String prefix = "/storage/emulated/" + userId + "/";
-            if (g.c(fullPath, prefix)) {
-                return fullPath.substring(prefix.length());
-            }
-            if (g.c(fullPath, "/sdcard/")) {
-                return fullPath.substring("/sdcard/".length());
-            }
-            return fullPath;
-        }
-
-        String defaultDirectory = defaultDirectory(match);
-        return displayName == null ? defaultDirectory : defaultDirectory + displayName;
-    }
-
-    private static String defaultDirectory(int match) {
-        switch (match) {
-            case IMAGES_MEDIA:
-            case IMAGES_MEDIA_ID:
-                return "Pictures/";
-            case AUDIO_MEDIA:
-            case AUDIO_MEDIA_ID:
-                return "Music/";
-            case VIDEO_MEDIA:
-            case VIDEO_MEDIA_ID:
-                return "Movies/";
-            case DOWNLOADS:
-            case DOWNLOADS_ID:
-                return "Download/";
-            default:
-                return "";
-        }
-    }
-
-    private static String canonicalRelative(String path) {
-        String result = path.replace('\\', '/');
-        while (result.startsWith("/")) {
-            result = result.substring(1);
-        }
-        return result.replaceAll("/{2,}", "/");
-    }
-
-    private static void writeRelativePath(ContentValues values, String rewritten, int userId) {
-        int slash = rewritten.lastIndexOf('/');
-        if (Build.VERSION.SDK_INT >= 29) {
-            if (slash >= 0) {
-                values.put("relative_path", rewritten.substring(0, slash + 1));
-                values.put("_display_name", rewritten.substring(slash + 1));
-            } else {
-                values.put("relative_path", "");
-                values.put("_display_name", rewritten);
-            }
-        }
-        if (values.containsKey("_data") || Build.VERSION.SDK_INT < 29) {
-            values.put("_data", absolutePath(userId, rewritten));
-        }
-    }
-
-    private static boolean isAccessible(ArrayList folders, String relative) {
-        if (folders == null || folders.isEmpty()) {
-            return false;
-        }
-        for (Object item : folders) {
-            String folder = (String) item;
-            if (folder != null && startsWithComponent(relative, folder)) {
+        String event = "media_".concat(operation);
+        int sdk = Build.VERSION.SDK_INT;
+        if (sdk >= 29) {
+            String volume = values.getAsString("volume_name");
+            if (!TextUtils.isEmpty(volume)
+                    && !"external".equals(volume)
+                    && !"external_primary".equals(volume)) {
                 return true;
             }
         }
-        return false;
-    }
 
-    private static Pair<String, String> findPrefix(ArraySet pairs, String relative,
-                                                    boolean sourceFirst) {
-        if (pairs == null) {
-            return null;
+        int userId = callingUid / 100000;
+        int targetSdk = config != null ? config.c : 0;
+        String directory = Environment.DIRECTORY_DOWNLOADS;
+        String child = null;
+        switch (match) {
+            case 1:
+            case 2:
+                directory = Environment.DIRECTORY_PICTURES;
+                Arrays.asList(Environment.DIRECTORY_DCIM, Environment.DIRECTORY_PICTURES);
+                break;
+            case 3:
+            case 4:
+                directory = Environment.DIRECTORY_PICTURES;
+                Collections.singletonList(directory);
+                child = ".thumbnails";
+                break;
+            case 100:
+            case 101:
+                directory = Environment.DIRECTORY_MUSIC;
+                Arrays.asList(Environment.DIRECTORY_ALARMS, "Audiobooks",
+                        Environment.DIRECTORY_MUSIC, Environment.DIRECTORY_NOTIFICATIONS,
+                        Environment.DIRECTORY_PODCASTS, Environment.DIRECTORY_RINGTONES);
+                break;
+            case 110:
+            case 111:
+                directory = Environment.DIRECTORY_MUSIC;
+                Arrays.asList(directory, Environment.DIRECTORY_MOVIES);
+                break;
+            case 119:
+            case 120:
+                directory = Environment.DIRECTORY_MUSIC;
+                Collections.singletonList(directory);
+                child = ".thumbnails";
+                break;
+            case 200:
+            case 201:
+                directory = Environment.DIRECTORY_MOVIES;
+                Arrays.asList(Environment.DIRECTORY_DCIM, Environment.DIRECTORY_MOVIES,
+                        Environment.DIRECTORY_PICTURES);
+                break;
+            case 202:
+            case 203:
+                directory = Environment.DIRECTORY_MOVIES;
+                Collections.singletonList(directory);
+                child = ".thumbnails";
+                break;
+            case 800:
+            case 801:
+                directory = Environment.DIRECTORY_DOWNLOADS;
+                Collections.singletonList(directory);
+                break;
+            case 700:
+            case 701:
+                break;
+            default:
+                m0.b.getClass();
+                Objects.toString(uri);
+                break;
         }
-        for (Object item : pairs) {
-            Pair pair = (Pair) item;
-            String prefix = (String) (sourceFirst ? pair.first : pair.second);
-            if (prefix != null && pair.first != null && pair.second != null
-                    && startsWithComponent(relative, prefix)) {
-                return pair;
+
+        String relativePath;
+        boolean enforceRelativePath;
+        if (sdk >= 29) {
+            relativePath = values.getAsString("relative_path");
+            if (TextUtils.isEmpty(relativePath)) {
+                if ("update".equals(operation)) {
+                    return true;
+                }
+                m0.b.getClass();
+                m0.a("%s: no relative path", operation);
+                relativePath = child != null
+                        ? directory + '/' + child + '/'
+                        : directory + '/';
+                enforceRelativePath = targetSdk >= 30;
+            } else {
+                if (!relativePath.endsWith("/")) {
+                    relativePath = relativePath.concat("/");
+                }
+                enforceRelativePath = true;
+            }
+        } else {
+            relativePath = null;
+            enforceRelativePath = false;
+        }
+
+        String fullPath = sdk >= 29 && targetSdk > 29
+                ? null : values.getAsString("_data");
+        if (TextUtils.isEmpty(fullPath) && TextUtils.isEmpty(relativePath)) {
+            if ("update".equals(operation)) {
+                return true;
+            }
+            m0.b.c("%s: no path", operation);
+            return true;
+        }
+        if (fullPath != null
+                && fullPath.toLowerCase(Locale.ENGLISH).startsWith("/sdcard/")) {
+            fullPath = "/storage/emulated/" + userId + "/" + fullPath.substring(8);
+        }
+        if (fullPath != null
+                && !fullPath.toLowerCase(Locale.ENGLISH).startsWith("/storage/emulated/")) {
+            return true;
+        }
+
+        m0.b.getClass();
+        m0.a("%s: relativePath=%s", operation, relativePath);
+        m0.b.getClass();
+        m0.a("%s: fullPath=%s", operation, fullPath);
+
+        String displayName = null;
+        String objectPath = null;
+        if (sdk >= 29) {
+            String originalDisplayName = values.getAsString("_display_name");
+            String[] sanitized = new String[2];
+            String originalRelativePath = values.getAsString("relative_path");
+            if (TextUtils.isEmpty(originalRelativePath)) {
+                sanitized[0] = null;
+            } else {
+                String[] components = originalRelativePath.split("/");
+                for (int i = 0; i < components.length; i++) {
+                    components[i] = w.a(components[i]);
+                }
+                StringBuilder builder = new StringBuilder();
+                if (components.length > 0) {
+                    builder.append(components[0]);
+                    for (int i = 1; i < components.length; i++) {
+                        builder.append('/').append(components[i]);
+                    }
+                }
+                sanitized[0] = builder.append('/').toString();
+            }
+            String valueDisplayName = values.getAsString("_display_name");
+            sanitized[1] = TextUtils.isEmpty(valueDisplayName)
+                    ? null : w.a(valueDisplayName);
+            if (enforceRelativePath && sanitized[0] != null
+                    && !sanitized[0].equals(relativePath)) {
+                m0.b.getClass();
+                m0.a("%s: relativePath=%s -> %s",
+                        operation, relativePath, sanitized[0]);
+                relativePath = sanitized[0];
+            }
+            displayName = originalDisplayName;
+            if (sanitized[1] != null && !sanitized[1].equals(originalDisplayName)) {
+                m0.b.getClass();
+                m0.a("%s: displayName=%s -> %s",
+                        operation, originalDisplayName, sanitized[1]);
+                displayName = sanitized[1];
+            }
+            objectPath = relativePath + displayName;
+        }
+
+        if (config != null) {
+            ArrayList accessibleFolders = config.f;
+            ArraySet observers = config.h;
+            if (Build.VERSION.SDK_INT >= 29 && (enforceRelativePath || fullPath == null)) {
+                for (Object item : accessibleFolders) {
+                    String folder = (String) item;
+                    Locale locale = Locale.ENGLISH;
+                    if (relativePath.toLowerCase(locale).startsWith(
+                            folder.toLowerCase(locale) + "/")) {
+                        m0.b.getClass();
+                        m0.a("%s: %s is inside accessible folder %s",
+                                operation, relativePath, folder);
+                        d1.c(new n0(callingPackage, objectPath, event, 0));
+                        return true;
+                    }
+                }
+                for (Object item : observers) {
+                    Pair pair = (Pair) item;
+                    String source = (String) pair.first;
+                    String target = (String) pair.second;
+                    Locale locale = Locale.ENGLISH;
+                    if (relativePath.toLowerCase(locale).startsWith(
+                            source.toLowerCase(locale) + "/")) {
+                        String redirected = target + "/" + relativePath.substring(
+                                (source.toLowerCase(locale) + "/").length());
+                        if (redirected.endsWith("/")) {
+                            redirected = redirected.substring(0, redirected.length() - 1);
+                        }
+                        m0.b.getClass();
+                        m0.a("%s: %s in export folder %s, modify to %s",
+                                operation, relativePath, source, redirected);
+                        values.put("relative_path", redirected);
+                        d1.c(new o0(callingPackage, objectPath, redirected,
+                                displayName, event));
+                        return true;
+                    }
+                }
+                m0.b.c("Don't insert since %s is not in accessible folders", relativePath);
+                d1.c(new n0(callingPackage, objectPath, event, 1));
+                return false;
+            }
+
+            if (fullPath != null) {
+                if (targetSdk < 30) {
+                    for (Object item : observers) {
+                        Pair pair = (Pair) item;
+                        String source = (String) pair.first;
+                        String target = (String) pair.second;
+                        Locale locale = Locale.ENGLISH;
+                        String prefix = "/storage/emulated/" + userId + "/"
+                                + source.toLowerCase(locale) + "/";
+                        if (fullPath.toLowerCase(locale).startsWith(prefix)) {
+                            String redirected = "/storage/emulated/" + userId + "/" + target
+                                    + "/" + new File(fullPath).getName();
+                            m0.b.getClass();
+                            m0.a("%s: %s in export folder %s, modify to %s",
+                                    operation, fullPath, source, redirected);
+                            values.put("_data", redirected);
+                            d1.c(new p0(callingPackage, fullPath, redirected, event, 0));
+                            return true;
+                        }
+                    }
+                }
+                for (Object item : accessibleFolders) {
+                    String folder = (String) item;
+                    Locale locale = Locale.ENGLISH;
+                    String prefix = "/storage/emulated/" + userId + "/"
+                            + folder.toLowerCase(locale) + "/";
+                    if (fullPath.toLowerCase(locale).startsWith(prefix)) {
+                        m0.b.getClass();
+                        m0.a("%s: %s inside accessible folder %s",
+                                operation, fullPath, folder);
+                        d1.c(new n0(callingPackage, fullPath, event, 2));
+                        return true;
+                    }
+                }
+                m0.b.c("Don't insert since %s is not in accessible folders", fullPath);
+                d1.c(new n0(callingPackage, fullPath, event, 3));
+                return false;
             }
         }
-        return null;
+
+        d1.c(new p0(callingPackage, fullPath, objectPath, event, 1));
+        return true;
     }
 
-    private static boolean startsWithComponent(String path, String folder) {
-        return g.c(path + "/", canonicalRelative(folder) + "/");
-    }
-
-    private static String absolutePath(int userId, String relative) {
-        return relative == null ? null : "/storage/emulated/" + userId + "/" + relative;
-    }
-
-    private static void notifyEvent(String pkg, String path, String operation, int flags) {
-        d1.c(service -> {
-            if (service != null) {
-                service.c(pkg, path, operation, flags);
-            }
-        });
-    }
-
-    /** Appends the SQL restriction used for collection queries and deletes. */
     public static void h(ModulePackageConfig config, String callingPackage, int userId,
-                         String selection, String[] selectionArgs, StringBuilder outSelection,
-                         ArrayList outArgs) {
-        ProviderPolicy.QueryRewrite rewrite = ProviderPolicy.rewriteMediaSelection(
-                toPolicyConfig(config), callingPackage, userId, selection, selectionArgs,
-                Build.VERSION.SDK_INT);
-        outSelection.append(rewrite.selection);
-        Collections.addAll(outArgs, rewrite.selectionArgs);
-        if (rewrite.groupByInjectionObserved) {
-            m0.b.b("The app " + callingPackage
-                    + " abuses 'WHERE' by injecting 'GROUP BY', selection=" + selection);
-        }
-    }
-
-    private static ProviderPolicy.Config toPolicyConfig(ModulePackageConfig config) {
-        if (config == null) {
-            return null;
-        }
-        List<String> accessible = config.f == null
-                ? Collections.emptyList() : new ArrayList<>(config.f);
-        return new ProviderPolicy.Config(config.c, config.e, accessible,
-                toPathPairs(config.g), toPathPairs(config.h));
-    }
-
-    private static List<ProviderPolicy.PathPair> toPathPairs(ArraySet pairs) {
-        if (pairs == null) {
-            return Collections.emptyList();
-        }
-        ArrayList<ProviderPolicy.PathPair> result = new ArrayList<>();
-        for (Object item : pairs) {
-            Pair pair = (Pair) item;
-            result.add(new ProviderPolicy.PathPair(
-                    (String) pair.first, (String) pair.second));
-        }
-        return result;
-    }
-
-    private static ArrayList<String> sanitizedFolders(ArrayList folders) {
-        ArrayList<String> result = new ArrayList<>();
-        if (folders == null) {
-            return result;
-        }
-        for (Object item : folders) {
-            String folder = (String) item;
-            if (folder == null || "Android".equalsIgnoreCase(folder)) {
-                continue;
+                         String selection, String[] selectionArgs,
+                         StringBuilder outSelection, ArrayList outArgs) {
+        boolean emptySelection = TextUtils.isEmpty(selection);
+        int groupByStart = -1;
+        if (!emptySelection) {
+            Matcher matcher = b.matcher(selection.toLowerCase());
+            if (matcher.find()) {
+                m0.b.b("The app " + callingPackage
+                        + " abuses 'WHERE' by injecting 'GROUP BY', selection=" + selection);
+                groupByStart = matcher.start();
             }
-            String lower = folder.toLowerCase(Locale.ENGLISH);
-            if (!lower.startsWith("android/data") && !lower.startsWith("android/obb")) {
-                result.add(canonicalRelative(folder));
+            if (groupByStart != -1) {
+                outSelection.append(selection.substring(0, groupByStart));
+            } else {
+                outSelection.append('(').append(selection).append(')');
             }
         }
-        return result;
+        if (selectionArgs != null && selectionArgs.length > 0) {
+            Collections.addAll(outArgs, selectionArgs);
+        }
+
+        ArrayList<String> visibleFolders = new ArrayList<>();
+        if (config.f != null) {
+            for (Object item : config.f) {
+                String folder = (String) item;
+                if (folder == null || "Android".equalsIgnoreCase(folder)) {
+                    continue;
+                }
+                Locale locale = Locale.ENGLISH;
+                if (folder.toLowerCase(locale).startsWith(
+                        "Android/data".toLowerCase(locale))) {
+                    continue;
+                }
+                if (folder.toLowerCase(locale).startsWith(
+                        "Android/obb".toLowerCase(locale))) {
+                    continue;
+                }
+                visibleFolders.add(folder);
+            }
+        }
+
+        if (!emptySelection) {
+            outSelection.append(" AND (");
+        }
+        if (Build.VERSION.SDK_INT >= 29) {
+            outSelection.append("volume_name != ? OR (volume_name = ?");
+            outArgs.add("external_primary");
+            outArgs.add("external_primary");
+        } else {
+            outSelection.append("_data NOT LIKE ? OR (_data LIKE ?");
+            outArgs.add("/storage/emulated/%");
+            outArgs.add("/storage/emulated/%");
+        }
+        if (visibleFolders.size() > 0) {
+            outSelection.append(" AND (");
+            for (int i = 0; i < visibleFolders.size(); i++) {
+                String folder = visibleFolders.get(i);
+                if (Build.VERSION.SDK_INT >= 29) {
+                    outSelection.append("relative_path LIKE ?");
+                    outArgs.add(folder + "/%");
+                } else {
+                    outSelection.append("_data LIKE ?");
+                    outArgs.add("/storage/emulated/" + userId + "/" + folder + "/%");
+                }
+                if (i < visibleFolders.size() - 1) {
+                    outSelection.append(" OR ");
+                }
+            }
+            outSelection.append(')');
+        }
+        outSelection.append(')');
+        if (!emptySelection) {
+            outSelection.append(')');
+        }
+        if (groupByStart != -1) {
+            outSelection.append(selection.substring(groupByStart));
+        }
     }
 
     @Override
-    public void a(i request) {
+    public final void a(i request) {
+        ContentValues[] values = request.c;
         int uid = Binder.getCallingUid();
-        int match = c.match(request.b);
-        if (uid == r0.a || !isCollection(match)
-                || !isExternalMutationVolume(request.b)) {
+        if (r0.a == uid) {
             return;
         }
-        if (request.a == null) {
+        m0.b.getClass();
+        Uri uri = request.b;
+        Objects.toString(uri);
+        Arrays.toString(values);
+        int match = c.match(uri);
+        if (match != 1 && match != 100 && match != 200 && match != 700 && match != 800) {
+            return;
+        }
+        String volume = f(uri);
+        if (!"external".equals(volume) && !"external_primary".equals(volume)) {
+            return;
+        }
+        String callingPackage = request.a;
+        if (callingPackage == null) {
             m0.b.b("insert: callingPkg is null");
             return;
         }
+        int userId = uid / 100000;
         ModulePackageConfig config = d1.a(uid);
-        if (config == null || request.c == null) {
+        if (config == null) {
             return;
         }
         ArrayList<ContentValues> accepted = new ArrayList<>();
         boolean rejected = false;
-        for (ContentValues values : request.c) {
-            if (g("insert", request.a, uid, config, request.b, match, values)) {
-                accepted.add(values);
+        for (ContentValues value : values) {
+            if (g("insert", callingPackage, uid, config, uri, match, value)) {
+                accepted.add(value);
             } else {
                 rejected = true;
             }
@@ -343,56 +511,124 @@ public final class q0 implements h {
     }
 
     @Override
-    public void b(m request) {
+    public final void b(m request) {
+        ContentValues values = request.c;
         int uid = Binder.getCallingUid();
-        if (uid == r0.a) {
+        if (r0.a == uid) {
             return;
         }
-        if (request.a == null) {
+        m0.b.getClass();
+        Uri uri = request.b;
+        Objects.toString(uri);
+        Objects.toString(values);
+        String callingPackage = request.a;
+        if (callingPackage == null) {
             m0.b.b("update: callingPkg is null");
             return;
         }
-        int match = c.match(request.b);
-        if (isItem(match) && isExternalMutationVolume(request.b)) {
-            g("update", request.a, uid, d1.a(uid), request.b, match, request.c);
+        int match = c.match(uri);
+        if (match != 2 && match != 101 && match != 201 && match != 701 && match != 801) {
+            return;
         }
+        String volume = f(uri);
+        if (!"external".equals(volume) && !"external_primary".equals(volume)) {
+            return;
+        }
+        ModulePackageConfig config = d1.a(uid);
+        g("update", callingPackage, uid, config, uri, match, values);
     }
 
     @Override
-    public void c(k request) {
+    public final void c(k request) {
+        ContentValues values = request.c;
         int uid = Binder.getCallingUid();
-        if (uid == r0.a) {
+        if (r0.a == uid) {
             return;
         }
-        if (request.a == null) {
+        m0.b.getClass();
+        Uri uri = request.b;
+        Objects.toString(uri);
+        Objects.toString(values);
+        String callingPackage = request.a;
+        if (callingPackage == null) {
             m0.b.b("insert: callingPkg is null");
             return;
         }
-        int match = c.match(request.b);
-        if (isCollection(match) && isExternalMutationVolume(request.b)
-                && !g("insert", request.a, uid, d1.a(uid), request.b, match, request.c)) {
+        int match = c.match(uri);
+        if (match != 1 && match != 100 && match != 200 && match != 700 && match != 800) {
+            return;
+        }
+        String volume = f(uri);
+        if (!"external".equals(volume) && !"external_primary".equals(volume)) {
+            return;
+        }
+        ModulePackageConfig config = d1.a(uid);
+        if (!g("insert", callingPackage, uid, config, uri, match, values)) {
             request.d = true;
             request.e = null;
         }
     }
 
     @Override
-    public void d(l request) {
+    public final void d(l request) {
         int uid = Binder.getCallingUid();
-        int match = c.match(request.d);
-        if (uid == r0.a || request.b == null || !"external".equals(f(request.d))
-                || !isMutation(match)) {
+        if (r0.a == uid) {
             return;
         }
+        String selection = request.f;
+        String[] selectionArgs = request.g;
+        Uri uri = request.d;
+        if (!"external".equals(f(uri))) {
+            return;
+        }
+        String callingPackage = request.b;
+        if (callingPackage == null) {
+            m0.b.b("query: callingPkg is null");
+            return;
+        }
+        m0.b.getClass();
+        uri.toString();
+        if (request.e != null) {
+            Arrays.toString(request.e);
+        }
+        if (selectionArgs != null) {
+            Arrays.toString(selectionArgs);
+        }
+        int match = c.match(uri);
+        boolean item;
+        if (match == 1 || match == 100 || match == 200 || match == 700 || match == 800) {
+            item = false;
+        } else if (match == 2 || match == 101 || match == 201
+                || match == 701 || match == 801) {
+            item = true;
+        } else {
+            return;
+        }
+        int userId = uid / 100000;
         ModulePackageConfig config = d1.a(uid);
         if (config == null) {
             return;
         }
-
-        if (isCollection(match)) {
-            applySelection(config, request.b, uid / 100000, request);
+        int targetSdk = config.c;
+        ArraySet observers = config.h;
+        if (!item) {
+            StringBuilder rewrittenSelection = new StringBuilder();
+            ArrayList rewrittenArgs = new ArrayList();
+            h(config, callingPackage, userId, selection, selectionArgs,
+                    rewrittenSelection, rewrittenArgs);
+            m0.b.getClass();
+            Arrays.toString(rewrittenArgs.toArray());
+            String rewritten = rewrittenSelection.toString();
+            String[] args = (String[]) rewrittenArgs.toArray(new String[0]);
+            request.f = rewritten;
+            request.g = args;
+            if (request.h == null) {
+                request.h = new Bundle();
+            }
+            request.h.putString("android:query-arg-sql-selection", rewritten);
+            request.h.putStringArray("android:query-arg-sql-selection-args", args);
         }
-        if (config.c >= 30 || config.h == null || config.h.isEmpty()) {
+        if (targetSdk >= 30 || observers.isEmpty()) {
             return;
         }
         try {
@@ -401,91 +637,63 @@ public final class q0 implements h {
                 Log.e(m0.b.a, "query: result is not CrossProcessCursor");
                 return;
             }
-            int pathColumn = cursor.getColumnIndex("_data");
-            if (pathColumn >= 0) {
-                request.l = new ExportPathCursor(cursor, pathColumn, config.h, uid / 100000);
+            int dataColumn = cursor.getColumnIndex("_data");
+            if (dataColumn == -1) {
+                m0.b.getClass();
+                return;
             }
-        } catch (android.os.RemoteException error) {
-            Log.e(m0.b.a, "query", error);
+            m0.b.getClass();
+            request.l = new a(cursor, dataColumn, observers, userId);
+        } catch (RemoteException exception) {
+            m0 logger = m0.b;
+            logger.getClass();
+            Log.e(logger.a, String.format(Locale.ENGLISH, "query"), exception);
         }
-    }
-
-    private static void applySelection(ModulePackageConfig config, String pkg, int userId,
-                                       l request) {
-        StringBuilder selection = new StringBuilder();
-        ArrayList<String> args = new ArrayList<>();
-        h(config, pkg, userId, request.f, request.g, selection, args);
-        request.f = selection.toString();
-        request.g = args.toArray(new String[0]);
-        if (request.h == null) {
-            request.h = new Bundle();
-        }
-        request.h.putString("android:query-arg-sql-selection", request.f);
-        request.h.putStringArray("android:query-arg-sql-selection-args", request.g);
     }
 
     @Override
-    public void e(j request) {
+    public final void e(j request) {
         int uid = Binder.getCallingUid();
-        int match = c.match(request.b);
-        if (uid == r0.a || request.a == null || !"external".equals(f(request.b))
-                || !isCollection(match)) {
+        if (r0.a == uid) {
             return;
         }
+        String selection = request.c;
+        String[] selectionArgs = request.d;
+        Uri uri = request.b;
+        if (!"external".equals(f(uri))) {
+            return;
+        }
+        String callingPackage = request.a;
+        if (callingPackage == null) {
+            m0.b.b("query: callingPkg is null");
+            return;
+        }
+        m0.b.getClass();
+        uri.toString();
+        Arrays.toString(selectionArgs);
+        int match = c.match(uri);
+        if (match != 1 && match != 100 && match != 200 && match != 700 && match != 800) {
+            return;
+        }
+        int userId = uid / 100000;
         ModulePackageConfig config = d1.a(uid);
         if (config == null) {
             return;
         }
-        StringBuilder selection = new StringBuilder();
-        ArrayList<String> args = new ArrayList<>();
-        h(config, request.a, uid / 100000, request.c, request.d, selection, args);
-        request.c = selection.toString();
-        request.d = args.toArray(new String[0]);
+        StringBuilder rewrittenSelection = new StringBuilder();
+        ArrayList rewrittenArgs = new ArrayList();
+        h(config, callingPackage, userId, selection, selectionArgs,
+                rewrittenSelection, rewrittenArgs);
+        m0.b.getClass();
+        Arrays.toString(rewrittenArgs.toArray());
+        String rewritten = rewrittenSelection.toString();
+        String[] args = (String[]) rewrittenArgs.toArray(new String[0]);
+        request.c = rewritten;
+        request.d = args;
         if (request.e == null) {
             request.e = new Bundle();
         }
-        request.e.putString("android:query-arg-sql-selection", request.c);
-        request.e.putStringArray("android:query-arg-sql-selection-args", request.d);
-    }
-
-    private static boolean isCollection(int match) {
-        return match == IMAGES_MEDIA || match == AUDIO_MEDIA || match == VIDEO_MEDIA
-                || match == FILES || match == DOWNLOADS;
-    }
-
-    private static boolean isMutation(int match) {
-        return isCollection(match) || isItem(match);
-    }
-
-    private static boolean isItem(int match) {
-        return match == IMAGES_MEDIA_ID || match == AUDIO_MEDIA_ID
-                || match == VIDEO_MEDIA_ID || match == FILES_ID || match == DOWNLOADS_ID;
-    }
-
-    private static final class ExportPathCursor extends t {
-        private final int pathColumn;
-        private final Set exports;
-        private final int userId;
-
-        private ExportPathCursor(Cursor cursor, int pathColumn, Set exports, int userId) {
-            super(cursor);
-            this.pathColumn = pathColumn;
-            this.exports = exports;
-            this.userId = userId;
-        }
-
-        @Override
-        public String getString(int column) {
-            String value = super.getString(column);
-            if (column != pathColumn || value == null) {
-                return value;
-            }
-            String prefix = "/storage/emulated/" + userId + "/";
-            if (!g.c(value, prefix)) {
-                return value;
-            }
-            return ProviderPolicy.rewriteLegacyObservedCursorPath(
-                    value, userId, toPathPairs((ArraySet) exports));
-        }
+        request.e.putString("android:query-arg-sql-selection", rewritten);
+        request.e.putStringArray("android:query-arg-sql-selection-args", args);
     }
 }

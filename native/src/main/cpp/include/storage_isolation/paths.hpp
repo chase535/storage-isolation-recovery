@@ -28,8 +28,8 @@ struct DaemonCandidate {
     std::string_view file_name;
 };
 
-// The starter accepts daemon names in the form daemon-v%d. Parsing remains
-// strict: trailing characters and non-positive versions are rejected.
+// The starter accepts the same prefix conversion as sscanf("daemon-v%d"):
+// trailing characters are ignored, while non-positive versions cannot win.
 std::optional<DaemonCandidate> parse_daemon_candidate(std::string_view name);
 
 // Returns the complete path for the highest valid version. Ties keep the first

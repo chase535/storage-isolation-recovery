@@ -1,7 +1,6 @@
 package rikka.storageisolation;
 
 import android.content.AttributionSource;
-import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.IContentProvider;
 import android.database.Cursor;
@@ -9,9 +8,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.os.ICancellationSignal;
-import android.os.RemoteException;
 
-/** IContentProvider facade whose Binder routes selected transactions through the interceptor. */
 public final class n implements IContentProvider {
     public final s a;
 
@@ -24,102 +21,102 @@ public final class n implements IContentProvider {
         return a;
     }
 
-    private IContentProvider proxy() {
-        return a.b == null ? null : (IContentProvider) a.b;
+    /*
+     * The original Android build generated these forwarding slots while
+     * desugaring the compile-only IContentProvider union. Keeping them as Java
+     * makes the same Android 6-13 facade ABI explicit in this standalone build.
+     * Calls are not expected to reach these slots: the holder is marshalled
+     * through asBinder(), where s intercepts the provider transaction.
+     */
+    @Override
+    public final int bulkInsert(AttributionSource source, Uri uri, ContentValues[] values) {
+        throw new RuntimeException();
     }
 
     @Override
-    public int bulkInsert(String pkg, Uri uri, ContentValues[] values) throws RemoteException {
-        return proxy().bulkInsert(pkg, uri, values);
+    public final int bulkInsert(String packageName, Uri uri, ContentValues[] values) {
+        throw new RuntimeException();
     }
 
     @Override
-    public int bulkInsert(String pkg, String featureId, Uri uri, ContentValues[] values)
-            throws RemoteException {
-        return proxy().bulkInsert(pkg, featureId, uri, values);
+    public final int bulkInsert(String packageName, String featureId, Uri uri,
+                                ContentValues[] values) {
+        throw new RuntimeException();
     }
 
     @Override
-    public int bulkInsert(AttributionSource source, Uri uri, ContentValues[] values)
-            throws RemoteException {
-        return proxy().bulkInsert(source, uri, values);
+    public final int delete(AttributionSource source, Uri uri, Bundle extras) {
+        throw new RuntimeException();
     }
 
     @Override
-    public int delete(String pkg, Uri uri, String selection, String[] selectionArgs)
-            throws RemoteException {
-        return proxy().delete(pkg, uri, selection, selectionArgs);
+    public final int delete(String packageName, Uri uri, String selection,
+                            String[] selectionArgs) {
+        throw new RuntimeException();
     }
 
     @Override
-    public int delete(String pkg, String featureId, Uri uri, Bundle extras)
-            throws RemoteException {
-        return proxy().delete(pkg, featureId, uri, extras);
+    public final int delete(String packageName, String featureId, Uri uri, Bundle extras) {
+        throw new RuntimeException();
     }
 
     @Override
-    public int delete(AttributionSource source, Uri uri, Bundle extras) throws RemoteException {
-        return proxy().delete(source, uri, extras);
+    public final Uri insert(AttributionSource source, Uri uri, ContentValues values,
+                            Bundle extras) {
+        throw new RuntimeException();
     }
 
     @Override
-    public Uri insert(String pkg, Uri uri, ContentValues values) throws RemoteException {
-        return proxy().insert(pkg, uri, values);
+    public final Uri insert(String packageName, Uri uri, ContentValues values) {
+        throw new RuntimeException();
     }
 
     @Override
-    public Uri insert(String pkg, String featureId, Uri uri, ContentValues values, Bundle extras)
-            throws RemoteException {
-        return proxy().insert(pkg, featureId, uri, values, extras);
+    public final Uri insert(String packageName, String featureId, Uri uri,
+                            ContentValues values, Bundle extras) {
+        throw new RuntimeException();
     }
 
     @Override
-    public Uri insert(AttributionSource source, Uri uri, ContentValues values, Bundle extras)
-            throws RemoteException {
-        return proxy().insert(source, uri, values, extras);
+    public final Cursor query(AttributionSource source, Uri uri, String[] projection,
+                              Bundle queryArgs, ICancellationSignal cancellationSignal) {
+        throw new RuntimeException();
     }
 
     @Override
-    public Cursor query(String pkg, Uri uri, String[] projection, Bundle args,
-                        ICancellationSignal signal) throws RemoteException {
-        return proxy().query(pkg, uri, projection, args, signal);
+    public final Cursor query(String packageName, Uri uri, String[] projection, Bundle queryArgs,
+                              ICancellationSignal cancellationSignal) {
+        throw new RuntimeException();
     }
 
     @Override
-    public Cursor query(String pkg, String featureId, Uri uri, String[] projection, Bundle args,
-                        ICancellationSignal signal) throws RemoteException {
-        return proxy().query(pkg, featureId, uri, projection, args, signal);
+    public final Cursor query(String packageName, Uri uri, String[] projection, String selection,
+                              String[] selectionArgs, String sortOrder,
+                              ICancellationSignal cancellationSignal) {
+        throw new RuntimeException();
     }
 
     @Override
-    public Cursor query(AttributionSource source, Uri uri, String[] projection, Bundle args,
-                        ICancellationSignal signal) throws RemoteException {
-        return proxy().query(source, uri, projection, args, signal);
+    public final Cursor query(String packageName, String featureId, Uri uri, String[] projection,
+                              Bundle queryArgs, ICancellationSignal cancellationSignal) {
+        throw new RuntimeException();
     }
 
     @Override
-    public Cursor query(String pkg, Uri uri, String[] projection, String selection,
-                        String[] selectionArgs, String sortOrder, ICancellationSignal signal)
-            throws RemoteException {
-        Bundle args = ContentResolver.createSqlQueryBundle(selection, selectionArgs, sortOrder);
-        return proxy().query(pkg, uri, projection, args, signal);
+    public final int update(AttributionSource source, Uri uri, ContentValues values,
+                            Bundle extras) {
+        throw new RuntimeException();
     }
 
     @Override
-    public int update(String pkg, Uri uri, ContentValues values, String selection,
-                      String[] selectionArgs) throws RemoteException {
-        return proxy().update(pkg, uri, values, selection, selectionArgs);
+    public final int update(String packageName, Uri uri, ContentValues values, String selection,
+                            String[] selectionArgs) {
+        throw new RuntimeException();
     }
 
     @Override
-    public int update(String pkg, String featureId, Uri uri, ContentValues values, Bundle extras)
-            throws RemoteException {
-        return proxy().update(pkg, featureId, uri, values, extras);
-    }
-
-    @Override
-    public int update(AttributionSource source, Uri uri, ContentValues values, Bundle extras)
-            throws RemoteException {
-        return proxy().update(source, uri, values, extras);
+    public final int update(String packageName, String featureId, Uri uri, ContentValues values,
+                            Bundle extras) {
+        throw new RuntimeException();
     }
 }

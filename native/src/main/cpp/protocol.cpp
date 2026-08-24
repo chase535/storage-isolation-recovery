@@ -27,6 +27,8 @@ std::int32_t decode_wire_int32(
 std::optional<CompanionCommand> decode_companion_command(
     std::span<const std::byte, kWireInt32Size> bytes) {
     switch (decode_wire_int32(bytes)) {
+        case static_cast<std::int32_t>(CompanionCommand::finish):
+            return CompanionCommand::finish;
         case static_cast<std::int32_t>(CompanionCommand::get_dex):
             return CompanionCommand::get_dex;
         case static_cast<std::int32_t>(

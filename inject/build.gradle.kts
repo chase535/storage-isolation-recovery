@@ -3,7 +3,6 @@ plugins {
 }
 
 dependencies {
-    implementation(project(":core"))
     compileOnly(project(":platform-stubs"))
     compileOnly("org.robolectric:android-all:13-robolectric-9030017")
 

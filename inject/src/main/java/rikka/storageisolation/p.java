@@ -6,7 +6,8 @@ import java.lang.reflect.Constructor;
 import java.util.function.Function;
 
 /** Creates the platform's hidden ContentProviderProxy for transaction discovery. */
-public final class p implements Function<IBinder, Object> {
+@SuppressWarnings("rawtypes")
+public final class p implements Function {
     public final int a;
 
     public p(int variant) {
@@ -14,14 +15,18 @@ public final class p implements Function<IBinder, Object> {
     }
 
     @Override
-    public Object apply(IBinder binder) {
+    public Object apply(Object value) {
+        IBinder binder = (IBinder) value;
+        if (this.a != 0) {
+            Object ignored = r.c;
+        }
         try {
             Constructor<?> constructor = Class.forName("android.content.ContentProviderProxy")
                     .getConstructor(IBinder.class);
             constructor.setAccessible(true);
             return constructor.newInstance(binder);
-        } catch (ReflectiveOperationException error) {
-            throw new IllegalStateException("Cannot create ContentProviderProxy", error);
+        } catch (Throwable error) {
+            throw new RuntimeException(error);
         }
     }
 }

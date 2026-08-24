@@ -1,0 +1,1116 @@
+# source-dex-sha256=a407674bba778267bac3d50bbdf528fa72fc219f46ef0463ad91bc58a56e82b9
+schema dex-abi-manifest-v1
+counts classes=112 fields=231 methods=446 annotations=166
+class "Landroid/support/v4/app/RemoteActionCompatParcelizer;" access=0x00000011 super="Landroidx/core/app/RemoteActionCompatParcelizer;" source="SourceFile"
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=direct name="read" proto="(Lrikka/storageisolation/i1;)Landroidx/core/app/RemoteActionCompat;" access=0x00000009
+  method kind=direct name="write" proto="(Landroidx/core/app/RemoteActionCompat;Lrikka/storageisolation/i1;)V" access=0x00000009
+end-class
+class "Landroid/support/v4/graphics/drawable/IconCompatParcelizer;" access=0x00000011 super="Landroidx/core/graphics/drawable/IconCompatParcelizer;" source="SourceFile"
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=direct name="read" proto="(Lrikka/storageisolation/i1;)Landroidx/core/graphics/drawable/IconCompat;" access=0x00000009
+  method kind=direct name="write" proto="(Landroidx/core/graphics/drawable/IconCompat;Lrikka/storageisolation/i1;)V" access=0x00000009
+end-class
+class "Landroidx/annotation/Keep;" access=0x00002601 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Ljava/lang/annotation/Annotation;"
+  annotation visibility=runtime type="Ljava/lang/annotation/Retention;" elements={"value":enum("Ljava/lang/annotation/RetentionPolicy;->CLASS:Ljava/lang/annotation/RetentionPolicy;")}
+  annotation visibility=runtime type="Ljava/lang/annotation/Target;" elements={"value":array[enum("Ljava/lang/annotation/ElementType;->PACKAGE:Ljava/lang/annotation/ElementType;"),enum("Ljava/lang/annotation/ElementType;->TYPE:Ljava/lang/annotation/ElementType;"),enum("Ljava/lang/annotation/ElementType;->ANNOTATION_TYPE:Ljava/lang/annotation/ElementType;"),enum("Ljava/lang/annotation/ElementType;->CONSTRUCTOR:Ljava/lang/annotation/ElementType;"),enum("Ljava/lang/annotation/ElementType;->METHOD:Ljava/lang/annotation/ElementType;"),enum("Ljava/lang/annotation/ElementType;->FIELD:Ljava/lang/annotation/ElementType;")]}
+end-class
+class "Landroidx/core/app/CoreComponentFactory$a;" access=0x00000601 super="Ljava/lang/Object;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Landroidx/core/app/CoreComponentFactory;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(1545),"name":string("a")}
+  method kind=virtual name="a" proto="()Ljava/lang/Object;" access=0x00000401
+end-class
+class "Landroidx/core/app/CoreComponentFactory;" access=0x00000001 super="Landroid/app/AppComponentFactory;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/MemberClasses;" elements={"value":array[type("Landroidx/core/app/CoreComponentFactory$a;")]}
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=direct name="a" proto="(Ljava/lang/Object;)Ljava/lang/Object;" access=0x00000009
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("<T:"),string("Ljava/lang/Object;"),string(">(TT;)TT;")]}
+  method kind=virtual name="instantiateActivity" proto="(Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Intent;)Landroid/app/Activity;" access=0x00000011
+  method kind=virtual name="instantiateApplication" proto="(Ljava/lang/ClassLoader;Ljava/lang/String;)Landroid/app/Application;" access=0x00000011
+  method kind=virtual name="instantiateProvider" proto="(Ljava/lang/ClassLoader;Ljava/lang/String;)Landroid/content/ContentProvider;" access=0x00000011
+  method kind=virtual name="instantiateReceiver" proto="(Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Intent;)Landroid/content/BroadcastReceiver;" access=0x00000011
+  method kind=virtual name="instantiateService" proto="(Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Intent;)Landroid/app/Service;" access=0x00000011
+end-class
+class "Landroidx/core/app/RemoteActionCompat;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Lrikka/storageisolation/k1;"
+  field kind=instance name="a" type="Landroidx/core/graphics/drawable/IconCompat;" access=0x00000001
+  field kind=instance name="b" type="Ljava/lang/CharSequence;" access=0x00000001
+  field kind=instance name="c" type="Ljava/lang/CharSequence;" access=0x00000001
+  field kind=instance name="d" type="Landroid/app/PendingIntent;" access=0x00000001
+  field kind=instance name="e" type="Z" access=0x00000001
+  field kind=instance name="f" type="Z" access=0x00000001
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+end-class
+class "Landroidx/core/app/RemoteActionCompatParcelizer;" access=0x00000001 super="Ljava/lang/Object;" source="SourceFile"
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=direct name="read" proto="(Lrikka/storageisolation/i1;)Landroidx/core/app/RemoteActionCompat;" access=0x00000009
+  method kind=direct name="write" proto="(Landroidx/core/app/RemoteActionCompat;Lrikka/storageisolation/i1;)V" access=0x00000009
+end-class
+class "Landroidx/core/graphics/drawable/IconCompat$a;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Landroidx/core/graphics/drawable/IconCompat;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(9),"name":string("a")}
+  method kind=direct name="a" proto="(Ljava/lang/Object;)I" access=0x00000009
+  method kind=direct name="b" proto="(Ljava/lang/Object;)Ljava/lang/String;" access=0x00000009
+  method kind=direct name="c" proto="(Ljava/lang/Object;)I" access=0x00000009
+  method kind=direct name="d" proto="(Ljava/lang/Object;)Landroid/net/Uri;" access=0x00000009
+end-class
+class "Landroidx/core/graphics/drawable/IconCompat;" access=0x00000001 super="Landroidx/versionedparcelable/CustomVersionedParcelable;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/MemberClasses;" elements={"value":array[type("Landroidx/core/graphics/drawable/IconCompat$a;")]}
+  field kind=instance name="a" type="I" access=0x00000001
+  field kind=instance name="b" type="Ljava/lang/Object;" access=0x00000001
+  field kind=instance name="c" type="[B" access=0x00000001
+  field kind=instance name="d" type="Landroid/os/Parcelable;" access=0x00000001
+  field kind=instance name="e" type="I" access=0x00000001
+  field kind=instance name="f" type="I" access=0x00000001
+  field kind=instance name="g" type="Landroid/content/res/ColorStateList;" access=0x00000001
+  field kind=instance name="h" type="Landroid/graphics/PorterDuff$Mode;" access=0x00000001
+  field kind=instance name="i" type="Ljava/lang/String;" access=0x00000001
+  field kind=instance name="j" type="Ljava/lang/String;" access=0x00000001
+  field kind=static name="k" type="Landroid/graphics/PorterDuff$Mode;" access=0x00000019 value=null
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=virtual name="toString" proto="()Ljava/lang/String;" access=0x00000011
+end-class
+class "Landroidx/core/graphics/drawable/IconCompatParcelizer;" access=0x00000001 super="Ljava/lang/Object;" source="SourceFile"
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=direct name="read" proto="(Lrikka/storageisolation/i1;)Landroidx/core/graphics/drawable/IconCompat;" access=0x00000009
+  method kind=direct name="write" proto="(Landroidx/core/graphics/drawable/IconCompat;Lrikka/storageisolation/i1;)V" access=0x00000009
+end-class
+class "Landroidx/lifecycle/CompositeGeneratedAdaptersObserver;" access=0x00000000 super="Ljava/lang/Object;" source="SourceFile"
+end-class
+class "Landroidx/lifecycle/FullLifecycleObserverAdapter;" access=0x00000000 super="Ljava/lang/Object;" source="SourceFile"
+end-class
+class "Landroidx/lifecycle/Lifecycling$1;" access=0x00000000 super="Ljava/lang/Object;" source="SourceFile"
+end-class
+class "Landroidx/lifecycle/ReflectiveGenericLifecycleObserver;" access=0x00000000 super="Ljava/lang/Object;" source="SourceFile"
+end-class
+class "Landroidx/lifecycle/SingleGeneratedAdapterObserver;" access=0x00000000 super="Ljava/lang/Object;" source="SourceFile"
+end-class
+class "Landroidx/versionedparcelable/CustomVersionedParcelable;" access=0x00000401 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Lrikka/storageisolation/k1;"
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+end-class
+class "Landroidx/versionedparcelable/ParcelImpl$a;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Landroid/os/Parcelable$Creator;"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Landroidx/versionedparcelable/ParcelImpl;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(9),"name":null}
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Ljava/lang/Object;"),string("Landroid/os/Parcelable$Creator<"),string("Landroidx/versionedparcelable/ParcelImpl;"),string(">;")]}
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=virtual name="createFromParcel" proto="(Landroid/os/Parcel;)Ljava/lang/Object;" access=0x00000011
+  method kind=virtual name="newArray" proto="(I)[Ljava/lang/Object;" access=0x00000011
+end-class
+class "Landroidx/versionedparcelable/ParcelImpl;" access=0x00000001 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Landroid/os/Parcelable;"
+  annotation visibility=build type="Landroid/annotation/SuppressLint;" elements={"value":array[string("BanParcelableUsage")]}
+  field kind=static name="CREATOR" type="Landroid/os/Parcelable$Creator;" access=0x00000019 value=null
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Landroid/os/Parcelable$Creator<"),string("Landroidx/versionedparcelable/ParcelImpl;"),string(">;")]}
+  field kind=instance name="a" type="Lrikka/storageisolation/k1;" access=0x00000011
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="<init>" proto="(Landroid/os/Parcel;)V" access=0x00010001
+  method kind=virtual name="describeContents" proto="()I" access=0x00000011
+  method kind=virtual name="writeToParcel" proto="(Landroid/os/Parcel;I)V" access=0x00000011
+end-class
+class "Lorg/lsposed/hiddenapibypass/a;" access=0x00000001 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=instance name="artFieldOrMethod" type="J" access=0x00000014
+  field kind=instance name="cachedSpreadInvoker" type="Lorg/lsposed/hiddenapibypass/a;" access=0x00000002
+  field kind=instance name="handleKind" type="I" access=0x00000014
+  field kind=instance name="nominalType" type="Ljava/lang/invoke/MethodType;" access=0x00000002
+  field kind=instance name="type" type="Ljava/lang/invoke/MethodType;" access=0x00000012
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+end-class
+class "Lrikka/parcelablelist/ParcelableListSlice$a;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Landroid/os/Parcelable$Creator;"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Lrikka/parcelablelist/ParcelableListSlice;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(1),"name":null}
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Ljava/lang/Object;"),string("Landroid/os/Parcelable$Creator<"),string("Lrikka/parcelablelist/ParcelableListSlice;"),string(">;")]}
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=virtual name="createFromParcel" proto="(Landroid/os/Parcel;)Ljava/lang/Object;" access=0x00000011
+  method kind=virtual name="newArray" proto="(I)[Ljava/lang/Object;" access=0x00000011
+end-class
+class "Lrikka/parcelablelist/ParcelableListSlice;" access=0x00000001 super="Lrikka/storageisolation/d;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("<T::"),string("Landroid/os/Parcelable;"),string(">"),string("Lrikka/storageisolation/d<"),string("TT;>;")]}
+  field kind=static name="CREATOR" type="Landroid/os/Parcelable$Creator;" access=0x00000019 value=null
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Landroid/os/Parcelable$Creator<"),string("Lrikka/parcelablelist/ParcelableListSlice;"),string(">;")]}
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="<init>" proto="(Landroid/os/Parcel;)V" access=0x00010001
+  method kind=direct name="<init>" proto="(Ljava/util/List;)V" access=0x00010001
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Ljava/util/List<"),string("TT;>;)V")]}
+  method kind=virtual name="describeContents" proto="()I" access=0x00000011
+end-class
+class "Lrikka/storageisolation/DownloadProviderProcess$a;" access=0x00000011 super="Lrikka/storageisolation/b;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingMethod;" elements={"value":method("Lrikka/storageisolation/DownloadProviderProcess;->c(Ljava/lang/String;Landroid/os/IBinder;)Landroid/os/IBinder;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(1),"name":null}
+  method kind=direct name="<init>" proto="(Landroid/os/IBinder;)V" access=0x00010001
+  method kind=virtual name="a" proto="(Landroid/app/ContentProviderHolder;)V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/DownloadProviderProcess;" access=0x00000011 super="Lrikka/storageisolation/u0;" source="SourceFile"
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=virtual name="c" proto="(Ljava/lang/String;Landroid/os/IBinder;)Landroid/os/IBinder;" access=0x00000011
+  method kind=direct name="main" proto="([Ljava/lang/String;)V" access=0x00000009
+end-class
+class "Lrikka/storageisolation/ManagerApplicationProcess;" access=0x00000001 super="Ljava/lang/Object;" source="SourceFile"
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=direct name="main" proto="([Ljava/lang/String;)V" access=0x00000009
+end-class
+class "Lrikka/storageisolation/MediaProviderProcess$a;" access=0x00000011 super="Lrikka/storageisolation/b;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingMethod;" elements={"value":method("Lrikka/storageisolation/MediaProviderProcess;->c(Ljava/lang/String;Landroid/os/IBinder;)Landroid/os/IBinder;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(1),"name":null}
+  method kind=direct name="<init>" proto="(Landroid/os/IBinder;)V" access=0x00010001
+  method kind=virtual name="a" proto="(Landroid/app/ContentProviderHolder;)V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/MediaProviderProcess;" access=0x00000011 super="Lrikka/storageisolation/u0;" source="SourceFile"
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=virtual name="c" proto="(Ljava/lang/String;Landroid/os/IBinder;)Landroid/os/IBinder;" access=0x00000011
+  method kind=direct name="main" proto="([Ljava/lang/String;)V" access=0x00000009
+end-class
+class "Lrikka/storageisolation/ModulePackageConfig$a;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Landroid/os/Parcelable$Creator;"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Lrikka/storageisolation/ModulePackageConfig;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(1),"name":null}
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Ljava/lang/Object;"),string("Landroid/os/Parcelable$Creator<"),string("Lrikka/storageisolation/ModulePackageConfig;"),string(">;")]}
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=virtual name="createFromParcel" proto="(Landroid/os/Parcel;)Ljava/lang/Object;" access=0x00000011
+  method kind=virtual name="newArray" proto="(I)[Ljava/lang/Object;" access=0x00000011
+end-class
+class "Lrikka/storageisolation/ModulePackageConfig;" access=0x00000001 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Landroid/os/Parcelable;"
+  field kind=static name="CREATOR" type="Landroid/os/Parcelable$Creator;" access=0x00000019 value=null
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Landroid/os/Parcelable$Creator<"),string("Lrikka/storageisolation/ModulePackageConfig;"),string(">;")]}
+  field kind=instance name="a" type="Ljava/lang/String;" access=0x00000001
+  field kind=instance name="b" type="I" access=0x00000001
+  field kind=instance name="c" type="I" access=0x00000001
+  field kind=instance name="d" type="I" access=0x00000001
+  field kind=instance name="e" type="Ljava/lang/String;" access=0x00000001
+  field kind=instance name="f" type="Ljava/util/ArrayList;" access=0x00000001
+  field kind=instance name="g" type="Landroid/util/ArraySet;" access=0x00000001
+  field kind=instance name="h" type="Landroid/util/ArraySet;" access=0x00000001
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="<init>" proto="(Landroid/os/Parcel;)V" access=0x00010001
+  method kind=direct name="a" proto="(Landroid/os/Parcel;)Landroid/util/ArraySet;" access=0x00000009
+  method kind=direct name="b" proto="(Landroid/os/Parcel;Landroid/util/ArraySet;)V" access=0x00000009
+  method kind=virtual name="describeContents" proto="()I" access=0x00000011
+  method kind=virtual name="toString" proto="()Ljava/lang/String;" access=0x00000011
+  method kind=virtual name="writeToParcel" proto="(Landroid/os/Parcel;I)V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/SystemProcess;" access=0x00000011 super="Lrikka/storageisolation/u0;" source="SourceFile"
+  field kind=instance name="b" type="Ljava/util/ArrayList;" access=0x00000001
+  field kind=static name="c" type="Lrikka/storageisolation/a1;" access=0x00000019 value=null
+  field kind=static name="d" type="Ljava/util/ArrayList;" access=0x00000019 value=null
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=virtual name="a" proto="(Ljava/lang/String;)V" access=0x00000011
+  method kind=virtual name="b" proto="(Ljava/lang/String;Landroid/os/IBinder;)Landroid/os/IBinder;" access=0x00000011
+  method kind=virtual name="c" proto="(Ljava/lang/String;Landroid/os/IBinder;)Landroid/os/IBinder;" access=0x00000011
+  method kind=direct name="execTransact" proto="(IJJI)Z" access=0x00000009
+  method kind=direct name="main" proto="([Ljava/lang/String;)V" access=0x00000009
+end-class
+class "Lrikka/storageisolation/a0;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=instance name="handle" type="Lorg/lsposed/hiddenapibypass/a;" access=0x00000012
+  field kind=instance name="member" type="Ljava/lang/reflect/Member;" access=0x00000012
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+end-class
+class "Lrikka/storageisolation/a1;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=static name="a" type="Ljava/util/Set;" access=0x00000019 value=null
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Ljava/util/Set<"),string("Ljava/lang/Integer;"),string(">;")]}
+  field kind=static name="b" type="Ljava/util/concurrent/atomic/AtomicBoolean;" access=0x00000019 value=null
+  field kind=static name="c" type="Landroid/os/IBinder;" access=0x00000009 value=null
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=direct name="a" proto="(Landroid/os/Parcel;Landroid/os/Parcel;)Z" access=0x00000009
+end-class
+class "Lrikka/storageisolation/a;" access=0x00000011 super="Landroid/app/IActivityManager$Stub;" source="SourceFile"
+  interface index=0 type="Lrikka/storageisolation/g0;"
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Landroid/app/IActivityManager$Stub;"),string("Lrikka/storageisolation/g0<"),string("Landroid/app/IActivityManager;"),string(">;")]}
+  field kind=instance name="a" type="Landroid/app/IActivityManager;" access=0x00000011
+  field kind=instance name="b" type="Lrikka/storageisolation/b;" access=0x00000011
+  field kind=static name="c" type="Ljava/util/HashSet;" access=0x00000019 value=null
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="<init>" proto="(Landroid/app/IActivityManager;Lrikka/storageisolation/b;)V" access=0x00010001
+  method kind=virtual name="b" proto="(I)Z" access=0x00000011
+  method kind=virtual name="publishContentProviders" proto="(Landroid/app/IApplicationThread;Ljava/util/List;)V" access=0x00000011
+    annotation visibility=runtime type="Lrikka/storageisolation/g1;" elements={}
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Landroid/app/IApplicationThread;"),string("Ljava/util/List<"),string("Landroid/app/ContentProviderHolder;"),string(">;)V")]}
+end-class
+class "Lrikka/storageisolation/b0;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  method kind=direct name="<init>" proto="([Ljava/lang/Object;)V" access=0x00010082
+  method kind=direct name="invoke" proto="([Ljava/lang/Object;)Ljava/lang/Object;" access=0x0000008a
+end-class
+class "Lrikka/storageisolation/b1;" access=0x00001011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Ljava/lang/Runnable;"
+  field kind=instance name="a" type="Lrikka/storageisolation/d1$d;" access=0x00001011
+  method kind=direct name="<init>" proto="(Lrikka/storageisolation/d1$d;)V" access=0x00011001
+  method kind=virtual name="run" proto="()V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/b;" access=0x00000401 super="Lrikka/storageisolation/h0;" source="SourceFile"
+  field kind=instance name="b" type="Lrikka/storageisolation/a;" access=0x00000011
+  method kind=direct name="<init>" proto="(Landroid/os/IBinder;)V" access=0x00010001
+  method kind=virtual name="a" proto="(Landroid/app/ContentProviderHolder;)V" access=0x00000401
+  method kind=virtual name="transact" proto="(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z" access=0x00000011
+end-class
+class "Lrikka/storageisolation/c$a;" access=0x00000011 super="Ljava/util/AbstractSet;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Lrikka/storageisolation/c;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(17),"name":string("a")}
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Ljava/util/AbstractSet<"),string("Ljava/util/Map$Entry<"),string("TK;TV;>;>;")]}
+  field kind=instance name="a" type="Lrikka/storageisolation/c;" access=0x00001011
+  method kind=direct name="<init>" proto="(Lrikka/storageisolation/c;)V" access=0x00010001
+  method kind=virtual name="iterator" proto="()Ljava/util/Iterator;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("()"),string("Ljava/util/Iterator<"),string("Ljava/util/Map$Entry<"),string("TK;TV;>;>;")]}
+  method kind=virtual name="size" proto="()I" access=0x00000011
+end-class
+class "Lrikka/storageisolation/c$b;" access=0x00000011 super="Lrikka/storageisolation/l0;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Lrikka/storageisolation/c;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(17),"name":string("b")}
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Lrikka/storageisolation/l0<"),string("TK;>;")]}
+  field kind=instance name="d" type="Lrikka/storageisolation/c;" access=0x00001011
+  method kind=direct name="<init>" proto="(Lrikka/storageisolation/c;)V" access=0x00010001
+  method kind=virtual name="a" proto="(I)Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("(I)TK;")]}
+  method kind=virtual name="b" proto="(I)V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/c$c;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Ljava/util/Set;"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Lrikka/storageisolation/c;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(17),"name":string("c")}
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Ljava/lang/Object;"),string("Ljava/util/Set<"),string("TK;>;")]}
+  field kind=instance name="a" type="Lrikka/storageisolation/c;" access=0x00001011
+  method kind=direct name="<init>" proto="(Lrikka/storageisolation/c;)V" access=0x00010001
+  method kind=virtual name="add" proto="(Ljava/lang/Object;)Z" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("(TK;)Z")]}
+  method kind=virtual name="addAll" proto="(Ljava/util/Collection;)Z" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Ljava/util/Collection<"),string("+TK;>;)Z")]}
+  method kind=virtual name="clear" proto="()V" access=0x00000011
+  method kind=virtual name="contains" proto="(Ljava/lang/Object;)Z" access=0x00000011
+  method kind=virtual name="containsAll" proto="(Ljava/util/Collection;)Z" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Ljava/util/Collection<"),string("*>;)Z")]}
+  method kind=virtual name="equals" proto="(Ljava/lang/Object;)Z" access=0x00000011
+  method kind=virtual name="hashCode" proto="()I" access=0x00000011
+  method kind=virtual name="isEmpty" proto="()Z" access=0x00000011
+  method kind=virtual name="iterator" proto="()Ljava/util/Iterator;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("()"),string("Ljava/util/Iterator<"),string("TK;>;")]}
+  method kind=virtual name="remove" proto="(Ljava/lang/Object;)Z" access=0x00000011
+  method kind=virtual name="removeAll" proto="(Ljava/util/Collection;)Z" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Ljava/util/Collection<"),string("*>;)Z")]}
+  method kind=virtual name="retainAll" proto="(Ljava/util/Collection;)Z" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Ljava/util/Collection<"),string("*>;)Z")]}
+  method kind=virtual name="size" proto="()I" access=0x00000011
+  method kind=virtual name="toArray" proto="()[Ljava/lang/Object;" access=0x00000011
+  method kind=virtual name="toArray" proto="([Ljava/lang/Object;)[Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("<T:"),string("Ljava/lang/Object;"),string(">([TT;)[TT;")]}
+end-class
+class "Lrikka/storageisolation/c$d;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Ljava/util/Iterator;"
+  interface index=1 type="Ljava/util/Map$Entry;"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Lrikka/storageisolation/c;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(17),"name":string("d")}
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Ljava/lang/Object;"),string("Ljava/util/Iterator<"),string("Ljava/util/Map$Entry<"),string("TK;TV;>;>;"),string("Ljava/util/Map$Entry<"),string("TK;TV;>;")]}
+  field kind=instance name="a" type="I" access=0x00000001
+  field kind=instance name="b" type="I" access=0x00000001
+  field kind=instance name="c" type="Z" access=0x00000001
+  field kind=instance name="d" type="Lrikka/storageisolation/c;" access=0x00001011
+  method kind=direct name="<init>" proto="(Lrikka/storageisolation/c;)V" access=0x00010001
+  method kind=virtual name="equals" proto="(Ljava/lang/Object;)Z" access=0x00000011
+  method kind=virtual name="getKey" proto="()Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("()TK;")]}
+  method kind=virtual name="getValue" proto="()Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("()TV;")]}
+  method kind=virtual name="hasNext" proto="()Z" access=0x00000011
+  method kind=virtual name="hashCode" proto="()I" access=0x00000011
+  method kind=virtual name="next" proto="()Ljava/lang/Object;" access=0x00000011
+  method kind=virtual name="remove" proto="()V" access=0x00000011
+  method kind=virtual name="setValue" proto="(Ljava/lang/Object;)Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("(TV;)TV;")]}
+  method kind=virtual name="toString" proto="()Ljava/lang/String;" access=0x00000011
+end-class
+class "Lrikka/storageisolation/c$e;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Ljava/util/Collection;"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Lrikka/storageisolation/c;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(17),"name":string("e")}
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Ljava/lang/Object;"),string("Ljava/util/Collection<"),string("TV;>;")]}
+  field kind=instance name="a" type="Lrikka/storageisolation/c;" access=0x00001011
+  method kind=direct name="<init>" proto="(Lrikka/storageisolation/c;)V" access=0x00010001
+  method kind=virtual name="add" proto="(Ljava/lang/Object;)Z" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("(TV;)Z")]}
+  method kind=virtual name="addAll" proto="(Ljava/util/Collection;)Z" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Ljava/util/Collection<"),string("+TV;>;)Z")]}
+  method kind=virtual name="clear" proto="()V" access=0x00000011
+  method kind=virtual name="contains" proto="(Ljava/lang/Object;)Z" access=0x00000011
+  method kind=virtual name="containsAll" proto="(Ljava/util/Collection;)Z" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Ljava/util/Collection<"),string("*>;)Z")]}
+  method kind=virtual name="isEmpty" proto="()Z" access=0x00000011
+  method kind=virtual name="iterator" proto="()Ljava/util/Iterator;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("()"),string("Ljava/util/Iterator<"),string("TV;>;")]}
+  method kind=virtual name="remove" proto="(Ljava/lang/Object;)Z" access=0x00000011
+  method kind=virtual name="removeAll" proto="(Ljava/util/Collection;)Z" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Ljava/util/Collection<"),string("*>;)Z")]}
+  method kind=virtual name="retainAll" proto="(Ljava/util/Collection;)Z" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Ljava/util/Collection<"),string("*>;)Z")]}
+  method kind=virtual name="size" proto="()I" access=0x00000011
+  method kind=virtual name="toArray" proto="()[Ljava/lang/Object;" access=0x00000011
+  method kind=virtual name="toArray" proto="([Ljava/lang/Object;)[Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("<T:"),string("Ljava/lang/Object;"),string(">([TT;)[TT;")]}
+end-class
+class "Lrikka/storageisolation/c$f;" access=0x00000011 super="Lrikka/storageisolation/l0;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Lrikka/storageisolation/c;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(17),"name":string("f")}
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Lrikka/storageisolation/l0<"),string("TV;>;")]}
+  field kind=instance name="d" type="Lrikka/storageisolation/c;" access=0x00001011
+  method kind=direct name="<init>" proto="(Lrikka/storageisolation/c;)V" access=0x00010001
+  method kind=virtual name="a" proto="(I)Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("(I)TV;")]}
+  method kind=virtual name="b" proto="(I)V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/c0;" access=0x00000011 super="Lorg/lsposed/hiddenapibypass/a;" source="SourceFile"
+  field kind=instance name="info" type="Ljava/lang/invoke/MethodHandleInfo;" access=0x00000012
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+end-class
+class "Lrikka/storageisolation/c1;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Landroid/os/IBinder$DeathRecipient;"
+  field kind=instance name="a" type="Landroid/os/IBinder;" access=0x00001011
+  method kind=direct name="<init>" proto="(Landroid/os/IBinder;)V" access=0x00010001
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("()V")]}
+  method kind=virtual name="binderDied" proto="()V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/c;" access=0x00000011 super="Lrikka/storageisolation/x0;" source="SourceFile"
+  interface index=0 type="Ljava/util/Map;"
+  annotation visibility=system type="Ldalvik/annotation/MemberClasses;" elements={"value":array[type("Lrikka/storageisolation/c$d;"),type("Lrikka/storageisolation/c$f;"),type("Lrikka/storageisolation/c$b;"),type("Lrikka/storageisolation/c$e;"),type("Lrikka/storageisolation/c$c;"),type("Lrikka/storageisolation/c$a;")]}
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("<K:"),string("Ljava/lang/Object;"),string("V:"),string("Ljava/lang/Object;"),string(">"),string("Lrikka/storageisolation/x0<"),string("TK;TV;>;"),string("Ljava/util/Map<"),string("TK;TV;>;")]}
+  field kind=instance name="h" type="Lrikka/storageisolation/c$a;" access=0x00000001
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Lrikka/storageisolation/c<"),string("TK;TV;>.a;")]}
+  field kind=instance name="i" type="Lrikka/storageisolation/c$c;" access=0x00000001
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Lrikka/storageisolation/c<"),string("TK;TV;>.c;")]}
+  field kind=instance name="j" type="Lrikka/storageisolation/c$e;" access=0x00000001
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Lrikka/storageisolation/c<"),string("TK;TV;>.e;")]}
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=virtual name="entrySet" proto="()Ljava/util/Set;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("()"),string("Ljava/util/Set<"),string("Ljava/util/Map$Entry<"),string("TK;TV;>;>;")]}
+  method kind=virtual name="k" proto="([Ljava/lang/Object;I)[Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("<T:"),string("Ljava/lang/Object;"),string(">([TT;I)[TT;")]}
+  method kind=virtual name="keySet" proto="()Ljava/util/Set;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("()"),string("Ljava/util/Set<"),string("TK;>;")]}
+  method kind=virtual name="putAll" proto="(Ljava/util/Map;)V" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Ljava/util/Map<"),string("+TK;+TV;>;)V")]}
+  method kind=virtual name="values" proto="()Ljava/util/Collection;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("()"),string("Ljava/util/Collection<"),string("TV;>;")]}
+end-class
+class "Lrikka/storageisolation/d$a;" access=0x00000011 super="Landroid/os/Binder;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingMethod;" elements={"value":method("Lrikka/storageisolation/d;->writeToParcel(Landroid/os/Parcel;I)V")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(1),"name":null}
+  field kind=instance name="a" type="Ljava/util/Iterator;" access=0x00001011
+  field kind=instance name="b" type="I" access=0x00001011
+  field kind=instance name="c" type="Lrikka/storageisolation/d;" access=0x00001011
+  method kind=direct name="<init>" proto="(Lrikka/storageisolation/d;Ljava/util/Iterator;I)V" access=0x00010001
+  method kind=virtual name="onTransact" proto="(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z" access=0x00000011
+end-class
+class "Lrikka/storageisolation/d0;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=instance name="i" type="I" access=0x00000002
+  field kind=instance name="j" type="I" access=0x00000002
+  field kind=static name="s" type="I" access=0x0000000a value=int(0)
+  field kind=static name="t" type="I" access=0x0000000a value=int(0)
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=direct name="a" proto="()V" access=0x0000000a
+  method kind=direct name="b" proto="()V" access=0x0000000a
+end-class
+class "Lrikka/storageisolation/d1$a;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Ljava/lang/Runnable;"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Lrikka/storageisolation/d1;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(1),"name":null}
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=virtual name="run" proto="()V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/d1$b;" access=0x00000011 super="Lrikka/storageisolation/y0;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Lrikka/storageisolation/d1;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(1),"name":null}
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+end-class
+class "Lrikka/storageisolation/d1$c;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Lrikka/storageisolation/d1;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(9),"name":string("c")}
+  field kind=static name="a" type="Landroid/os/Handler;" access=0x00000019 value=null
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+end-class
+class "Lrikka/storageisolation/d1$d;" access=0x00000601 super="Ljava/lang/Object;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Lrikka/storageisolation/d1;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(1545),"name":string("d")}
+  method kind=virtual name="a" proto="(Lrikka/storageisolation/i0;)V" access=0x00000401
+end-class
+class "Lrikka/storageisolation/d1;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/MemberClasses;" elements={"value":array[type("Lrikka/storageisolation/d1$c;"),type("Lrikka/storageisolation/d1$d;")]}
+  field kind=static name="a" type="Ljava/util/Map;" access=0x00000019 value=null
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Ljava/util/Map<"),string("Ljava/lang/String;"),string("Lrikka/storageisolation/ModulePackageConfig;"),string(">;")]}
+  field kind=static name="b" type="Lrikka/storageisolation/i0;" access=0x00000009 value=null
+  field kind=static name="c" type="Lrikka/storageisolation/d1$a;" access=0x00000019 value=null
+  field kind=static name="d" type="Lrikka/storageisolation/d1$b;" access=0x00000019 value=null
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="a" proto="(I)Lrikka/storageisolation/ModulePackageConfig;" access=0x00000009
+  method kind=direct name="b" proto="(I)Ljava/lang/String;" access=0x00000009
+  method kind=direct name="c" proto="(Lrikka/storageisolation/d1$d;)V" access=0x00000009
+end-class
+class "Lrikka/storageisolation/d;" access=0x00000401 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Landroid/os/Parcelable;"
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("<T:"),string("Ljava/lang/Object;"),string(">"),string("Ljava/lang/Object;"),string("Landroid/os/Parcelable;")]}
+  field kind=instance name="a" type="Ljava/util/List;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Ljava/util/List<"),string("TT;>;")]}
+  method kind=direct name="<init>" proto="(Landroid/os/Parcel;)V" access=0x00010001
+  method kind=direct name="<init>" proto="(Ljava/util/List;)V" access=0x00010001
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Ljava/util/List<"),string("TT;>;)V")]}
+  method kind=direct name="a" proto="(Ljava/util/Iterator;Landroid/os/Parcel;I)V" access=0x00000009
+  method kind=virtual name="writeToParcel" proto="(Landroid/os/Parcel;I)V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/e0;" access=0x00001011 super="Ljava/lang/Object;" source="SourceFile"
+  method kind=direct name="a" proto="(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/reflect/Field;)Ljava/lang/invoke/MethodHandle;" access=0x00001049
+  method kind=direct name="b" proto="(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/reflect/Method;)Ljava/lang/invoke/MethodHandle;" access=0x00001049
+  method kind=direct name="c" proto="()Ljava/lang/invoke/MethodHandles$Lookup;" access=0x00001049
+end-class
+class "Lrikka/storageisolation/e1;" access=0x00001011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Ljava/lang/Runnable;"
+  method kind=direct name="<init>" proto="()V" access=0x00011001
+  method kind=virtual name="run" proto="()V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/e;" access=0x00000001 super="Landroid/os/Binder;" source="SourceFile"
+  field kind=instance name="a" type="Landroid/os/Binder;" access=0x00000011
+  method kind=direct name="<init>" proto="(Landroid/os/Binder;)V" access=0x00010001
+  method kind=virtual name="attachInterface" proto="(Landroid/os/IInterface;Ljava/lang/String;)V" access=0x00000011
+  method kind=virtual name="dump" proto="(Ljava/io/FileDescriptor;[Ljava/lang/String;)V" access=0x00000011
+  method kind=virtual name="dumpAsync" proto="(Ljava/io/FileDescriptor;[Ljava/lang/String;)V" access=0x00000011
+  method kind=virtual name="getInterfaceDescriptor" proto="()Ljava/lang/String;" access=0x00000011
+  method kind=virtual name="isBinderAlive" proto="()Z" access=0x00000011
+  method kind=virtual name="linkToDeath" proto="(Landroid/os/IBinder$DeathRecipient;I)V" access=0x00000011
+  method kind=virtual name="onTransact" proto="(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z" access=0x00000001
+  method kind=virtual name="pingBinder" proto="()Z" access=0x00000011
+  method kind=virtual name="queryLocalInterface" proto="(Ljava/lang/String;)Landroid/os/IInterface;" access=0x00000011
+  method kind=virtual name="unlinkToDeath" proto="(Landroid/os/IBinder$DeathRecipient;I)Z" access=0x00000011
+end-class
+class "Lrikka/storageisolation/f0;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=static name="a" type="Lsun/misc/Unsafe;" access=0x00000019 value=null
+  field kind=static name="b" type="J" access=0x00000019 value=long(0)
+  field kind=static name="c" type="J" access=0x00000019 value=long(0)
+  field kind=static name="d" type="J" access=0x00000019 value=long(0)
+  field kind=static name="e" type="J" access=0x00000019 value=long(0)
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="a" proto="(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;" access=0x00000089
+  method kind=direct name="b" proto="([Ljava/lang/String;)V" access=0x00000089
+end-class
+class "Lrikka/storageisolation/f1$a;" access=0x00000601 super="Ljava/lang/Object;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Lrikka/storageisolation/f1;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(1545),"name":string("a")}
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("<T:"),string("Ljava/lang/Object;"),string(">"),string("Ljava/lang/Object;")]}
+end-class
+class "Lrikka/storageisolation/f1;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Landroid/os/IBinder;"
+  interface index=1 type="Landroid/os/IBinder$DeathRecipient;"
+  annotation visibility=system type="Ldalvik/annotation/MemberClasses;" elements={"value":array[type("Lrikka/storageisolation/f1$a;")]}
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("<T::"),string("Landroid/os/IInterface;"),string(">"),string("Ljava/lang/Object;"),string("Landroid/os/IBinder;"),string("Landroid/os/IBinder$DeathRecipient;")]}
+  field kind=instance name="a" type="Lrikka/storageisolation/f1$a;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Lrikka/storageisolation/f1$a<"),string("TT;>;")]}
+  field kind=instance name="b" type="Landroid/os/IBinder;" access=0x00000001
+  field kind=instance name="c" type="Landroid/content/pm/IPackageManager;" access=0x00000001
+  method kind=direct name="<init>" proto="(Lrikka/storageisolation/v0;)V" access=0x00010001
+  method kind=virtual name="a" proto="()Landroid/os/IInterface;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("()TT;")]}
+  method kind=virtual name="binderDied" proto="()V" access=0x00000011
+  method kind=virtual name="c" proto="()Landroid/os/IBinder;" access=0x00000011
+  method kind=virtual name="dump" proto="(Ljava/io/FileDescriptor;[Ljava/lang/String;)V" access=0x00000011
+  method kind=virtual name="dumpAsync" proto="(Ljava/io/FileDescriptor;[Ljava/lang/String;)V" access=0x00000011
+  method kind=virtual name="getInterfaceDescriptor" proto="()Ljava/lang/String;" access=0x00000011
+  method kind=virtual name="isBinderAlive" proto="()Z" access=0x00000011
+  method kind=virtual name="linkToDeath" proto="(Landroid/os/IBinder$DeathRecipient;I)V" access=0x00000011
+  method kind=virtual name="pingBinder" proto="()Z" access=0x00000011
+  method kind=virtual name="queryLocalInterface" proto="(Ljava/lang/String;)Landroid/os/IInterface;" access=0x00000011
+  method kind=virtual name="transact" proto="(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z" access=0x00000011
+  method kind=virtual name="unlinkToDeath" proto="(Landroid/os/IBinder$DeathRecipient;I)Z" access=0x00000011
+end-class
+class "Lrikka/storageisolation/f;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=static name="a" type="I" access=0x00001019 value=int(0)
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+end-class
+class "Lrikka/storageisolation/g0;" access=0x00000601 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Landroid/os/IBinder;"
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("<T:"),string("Ljava/lang/Object;"),string(">"),string("Ljava/lang/Object;"),string("Landroid/os/IBinder;")]}
+  method kind=virtual name="b" proto="(I)Z" access=0x00000401
+end-class
+class "Lrikka/storageisolation/g1;" access=0x00002601 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Ljava/lang/annotation/Annotation;"
+  annotation visibility=runtime type="Ljava/lang/annotation/Retention;" elements={"value":enum("Ljava/lang/annotation/RetentionPolicy;->RUNTIME:Ljava/lang/annotation/RetentionPolicy;")}
+  annotation visibility=runtime type="Ljava/lang/annotation/Target;" elements={"value":array[enum("Ljava/lang/annotation/ElementType;->METHOD:Ljava/lang/annotation/ElementType;")]}
+end-class
+class "Lrikka/storageisolation/g;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=static name="a" type="[I" access=0x00000019 value=null
+  field kind=static name="b" type="[Ljava/lang/Object;" access=0x00000019 value=null
+  field kind=static name="c" type="I" access=0x00000009 value=int(-1)
+  field kind=static name="d" type="Ljava/lang/String;" access=0x00000009 value=string("")
+  field kind=static name="e" type="Ljava/lang/String;" access=0x00000009 value=string("")
+  field kind=static name="f" type="Ljava/lang/String;" access=0x00000009 value=null
+  method kind=direct name="<clinit>" proto="()V" access=0x00011008
+  method kind=direct name="a" proto="()Ljava/lang/String;" access=0x00000009
+  method kind=direct name="b" proto="()Ljava/lang/String;" access=0x00000009
+  method kind=direct name="c" proto="(Ljava/lang/String;Ljava/lang/String;)Z" access=0x00000009
+end-class
+class "Lrikka/storageisolation/h0;" access=0x00000001 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Landroid/os/IBinder;"
+  field kind=instance name="a" type="Landroid/os/IBinder;" access=0x00000011
+  method kind=direct name="<init>" proto="(Landroid/os/IBinder;)V" access=0x00010001
+  method kind=virtual name="dump" proto="(Ljava/io/FileDescriptor;[Ljava/lang/String;)V" access=0x00000011
+  method kind=virtual name="dumpAsync" proto="(Ljava/io/FileDescriptor;[Ljava/lang/String;)V" access=0x00000011
+  method kind=virtual name="getInterfaceDescriptor" proto="()Ljava/lang/String;" access=0x00000011
+  method kind=virtual name="isBinderAlive" proto="()Z" access=0x00000011
+  method kind=virtual name="linkToDeath" proto="(Landroid/os/IBinder$DeathRecipient;I)V" access=0x00000011
+  method kind=virtual name="pingBinder" proto="()Z" access=0x00000011
+  method kind=virtual name="queryLocalInterface" proto="(Ljava/lang/String;)Landroid/os/IInterface;" access=0x00000011
+  method kind=virtual name="transact" proto="(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z" access=0x00000001
+  method kind=virtual name="unlinkToDeath" proto="(Landroid/os/IBinder$DeathRecipient;I)Z" access=0x00000011
+end-class
+class "Lrikka/storageisolation/h1$a;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Landroid/os/IBinder;"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Lrikka/storageisolation/h1;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(9),"name":string("a")}
+  field kind=instance name="a" type="I" access=0x00000001
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=virtual name="dump" proto="(Ljava/io/FileDescriptor;[Ljava/lang/String;)V" access=0x00000011
+  method kind=virtual name="dumpAsync" proto="(Ljava/io/FileDescriptor;[Ljava/lang/String;)V" access=0x00000011
+  method kind=virtual name="getInterfaceDescriptor" proto="()Ljava/lang/String;" access=0x00000011
+  method kind=virtual name="isBinderAlive" proto="()Z" access=0x00000011
+  method kind=virtual name="linkToDeath" proto="(Landroid/os/IBinder$DeathRecipient;I)V" access=0x00000011
+  method kind=virtual name="pingBinder" proto="()Z" access=0x00000011
+  method kind=virtual name="queryLocalInterface" proto="(Ljava/lang/String;)Landroid/os/IInterface;" access=0x00000011
+  method kind=virtual name="transact" proto="(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z" access=0x00000011
+  method kind=virtual name="unlinkToDeath" proto="(Landroid/os/IBinder$DeathRecipient;I)Z" access=0x00000011
+end-class
+class "Lrikka/storageisolation/h1;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/MemberClasses;" elements={"value":array[type("Lrikka/storageisolation/h1$a;")]}
+  field kind=instance name="a" type="Ljava/lang/Object;" access=0x00000011
+  field kind=instance name="b" type="Lrikka/storageisolation/h1$a;" access=0x00000011
+  method kind=direct name="<init>" proto="(Ljava/lang/Class;)V" access=0x00010001
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Ljava/lang/Class<"),string("*>;)V")]}
+  method kind=direct name="<init>" proto="(Lrikka/storageisolation/p;)V" access=0x00010001
+  method kind=direct name="a" proto="(Ljava/lang/Class;Ljava/lang/Class;)Ljava/util/HashSet;" access=0x00000009
+  method kind=virtual name="b" proto="(Ljava/lang/Class;Ljava/lang/String;)Ljava/util/HashSet;" access=0x00000011
+end-class
+class "Lrikka/storageisolation/h;" access=0x00000601 super="Ljava/lang/Object;" source="SourceFile"
+  method kind=virtual name="a" proto="(Lrikka/storageisolation/i;)V" access=0x00000401
+  method kind=virtual name="b" proto="(Lrikka/storageisolation/m;)V" access=0x00000401
+  method kind=virtual name="c" proto="(Lrikka/storageisolation/k;)V" access=0x00000401
+  method kind=virtual name="d" proto="(Lrikka/storageisolation/l;)V" access=0x00000401
+  method kind=virtual name="e" proto="(Lrikka/storageisolation/j;)V" access=0x00000401
+end-class
+class "Lrikka/storageisolation/i0$a$a;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Lrikka/storageisolation/i0;"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Lrikka/storageisolation/i0$a;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(9),"name":string("a")}
+  field kind=instance name="a" type="Landroid/os/IBinder;" access=0x00000011
+  method kind=direct name="<init>" proto="(Landroid/os/IBinder;)V" access=0x00010001
+  method kind=virtual name="a" proto="(Lrikka/storageisolation/d1$b;)V" access=0x00000011
+  method kind=virtual name="asBinder" proto="()Landroid/os/IBinder;" access=0x00000011
+  method kind=virtual name="c" proto="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/i0$a;" access=0x00000401 super="Landroid/os/Binder;" source="SourceFile"
+  interface index=0 type="Lrikka/storageisolation/i0;"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Lrikka/storageisolation/i0;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(1033),"name":string("a")}
+  annotation visibility=system type="Ldalvik/annotation/MemberClasses;" elements={"value":array[type("Lrikka/storageisolation/i0$a$a;")]}
+  field kind=static name="a" type="I" access=0x00001019 value=int(0)
+end-class
+class "Lrikka/storageisolation/i0;" access=0x00000601 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Landroid/os/IInterface;"
+  annotation visibility=system type="Ldalvik/annotation/MemberClasses;" elements={"value":array[type("Lrikka/storageisolation/i0$a;")]}
+  method kind=virtual name="a" proto="(Lrikka/storageisolation/d1$b;)V" access=0x00000401
+  method kind=virtual name="c" proto="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V" access=0x00000401
+end-class
+class "Lrikka/storageisolation/i1;" access=0x00000401 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=instance name="a" type="Lrikka/storageisolation/c;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Lrikka/storageisolation/c<"),string("Ljava/lang/String;"),string("Ljava/lang/reflect/Method;"),string(">;")]}
+  field kind=instance name="b" type="Lrikka/storageisolation/c;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Lrikka/storageisolation/c<"),string("Ljava/lang/String;"),string("Ljava/lang/reflect/Method;"),string(">;")]}
+  field kind=instance name="c" type="Lrikka/storageisolation/c;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Lrikka/storageisolation/c<"),string("Ljava/lang/String;"),string("Ljava/lang/Class;"),string(">;")]}
+  method kind=direct name="<init>" proto="(Lrikka/storageisolation/c;Lrikka/storageisolation/c;Lrikka/storageisolation/c;)V" access=0x00010001
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Lrikka/storageisolation/c<"),string("Ljava/lang/String;"),string("Ljava/lang/reflect/Method;"),string(">;"),string("Lrikka/storageisolation/c<"),string("Ljava/lang/String;"),string("Ljava/lang/reflect/Method;"),string(">;"),string("Lrikka/storageisolation/c<"),string("Ljava/lang/String;"),string("Ljava/lang/Class;"),string(">;)V")]}
+  method kind=virtual name="a" proto="()Lrikka/storageisolation/j1;" access=0x00000401
+  method kind=virtual name="b" proto="(Ljava/lang/Class;)Ljava/lang/Class;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Ljava/lang/Class<"),string("+"),string("Lrikka/storageisolation/k1;"),string(">;)"),string("Ljava/lang/Class;")]}
+  method kind=virtual name="c" proto="(Ljava/lang/String;)Ljava/lang/reflect/Method;" access=0x00000011
+  method kind=virtual name="d" proto="(Ljava/lang/Class;)Ljava/lang/reflect/Method;" access=0x00000011
+  method kind=virtual name="e" proto="()Z" access=0x00000401
+  method kind=virtual name="f" proto="()[B" access=0x00000401
+  method kind=virtual name="g" proto="()Ljava/lang/CharSequence;" access=0x00000401
+  method kind=virtual name="h" proto="(I)Z" access=0x00000401
+  method kind=virtual name="i" proto="()I" access=0x00000401
+  method kind=virtual name="j" proto="()Landroid/os/Parcelable;" access=0x00000401
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("<T::"),string("Landroid/os/Parcelable;"),string(">()TT;")]}
+  method kind=virtual name="k" proto="()Ljava/lang/String;" access=0x00000401
+  method kind=virtual name="l" proto="()Lrikka/storageisolation/k1;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("<T::"),string("Lrikka/storageisolation/k1;"),string(">()TT;")]}
+  method kind=virtual name="m" proto="(I)V" access=0x00000401
+  method kind=virtual name="n" proto="(Z)V" access=0x00000401
+  method kind=virtual name="o" proto="([B)V" access=0x00000401
+  method kind=virtual name="p" proto="(Ljava/lang/CharSequence;)V" access=0x00000401
+  method kind=virtual name="q" proto="(I)V" access=0x00000401
+  method kind=virtual name="r" proto="(Landroid/os/Parcelable;)V" access=0x00000401
+  method kind=virtual name="s" proto="(Ljava/lang/String;)V" access=0x00000401
+  method kind=virtual name="t" proto="(Lrikka/storageisolation/k1;)V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/i;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=instance name="a" type="Ljava/lang/String;" access=0x00000011
+  field kind=instance name="b" type="Landroid/net/Uri;" access=0x00000011
+  field kind=instance name="c" type="[Landroid/content/ContentValues;" access=0x00000001
+  method kind=direct name="<init>" proto="(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;[Landroid/content/ContentValues;)V" access=0x00010001
+end-class
+class "Lrikka/storageisolation/j0;" access=0x00000401 super="Landroid/os/Binder;" source="SourceFile"
+  interface index=0 type="Landroid/os/IInterface;"
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=virtual name="asBinder" proto="()Landroid/os/IBinder;" access=0x00000011
+  method kind=virtual name="onTransact" proto="(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z" access=0x00000011
+end-class
+class "Lrikka/storageisolation/j1;" access=0x00000011 super="Lrikka/storageisolation/i1;" source="SourceFile"
+  field kind=instance name="d" type="Landroid/util/SparseIntArray;" access=0x00000011
+  field kind=instance name="e" type="Landroid/os/Parcel;" access=0x00000011
+  field kind=instance name="f" type="I" access=0x00000011
+  field kind=instance name="g" type="I" access=0x00000011
+  field kind=instance name="h" type="Ljava/lang/String;" access=0x00000011
+  field kind=instance name="i" type="I" access=0x00000001
+  field kind=instance name="j" type="I" access=0x00000001
+  field kind=instance name="k" type="I" access=0x00000001
+  method kind=direct name="<init>" proto="(Landroid/os/Parcel;)V" access=0x00010001
+  method kind=direct name="<init>" proto="(Landroid/os/Parcel;IILjava/lang/String;Lrikka/storageisolation/c;Lrikka/storageisolation/c;Lrikka/storageisolation/c;)V" access=0x00010001
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Landroid/os/Parcel;"),string("II"),string("Ljava/lang/String;"),string("Lrikka/storageisolation/c<"),string("Ljava/lang/String;"),string("Ljava/lang/reflect/Method;"),string(">;"),string("Lrikka/storageisolation/c<"),string("Ljava/lang/String;"),string("Ljava/lang/reflect/Method;"),string(">;"),string("Lrikka/storageisolation/c<"),string("Ljava/lang/String;"),string("Ljava/lang/Class;"),string(">;)V")]}
+  method kind=virtual name="a" proto="()Lrikka/storageisolation/j1;" access=0x00000011
+  method kind=virtual name="e" proto="()Z" access=0x00000011
+  method kind=virtual name="f" proto="()[B" access=0x00000011
+  method kind=virtual name="g" proto="()Ljava/lang/CharSequence;" access=0x00000011
+  method kind=virtual name="h" proto="(I)Z" access=0x00000011
+  method kind=virtual name="i" proto="()I" access=0x00000011
+  method kind=virtual name="j" proto="()Landroid/os/Parcelable;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("<T::"),string("Landroid/os/Parcelable;"),string(">()TT;")]}
+  method kind=virtual name="k" proto="()Ljava/lang/String;" access=0x00000011
+  method kind=virtual name="m" proto="(I)V" access=0x00000011
+  method kind=virtual name="n" proto="(Z)V" access=0x00000011
+  method kind=virtual name="o" proto="([B)V" access=0x00000011
+  method kind=virtual name="p" proto="(Ljava/lang/CharSequence;)V" access=0x00000011
+  method kind=virtual name="q" proto="(I)V" access=0x00000011
+  method kind=virtual name="r" proto="(Landroid/os/Parcelable;)V" access=0x00000011
+  method kind=virtual name="s" proto="(Ljava/lang/String;)V" access=0x00000011
+  method kind=virtual name="u" proto="()V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/j;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=instance name="a" type="Ljava/lang/String;" access=0x00000011
+  field kind=instance name="b" type="Landroid/net/Uri;" access=0x00000011
+  field kind=instance name="c" type="Ljava/lang/String;" access=0x00000001
+  field kind=instance name="d" type="[Ljava/lang/String;" access=0x00000001
+  field kind=instance name="e" type="Landroid/os/Bundle;" access=0x00000001
+  method kind=direct name="<init>" proto="(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Landroid/os/Bundle;)V" access=0x00010001
+  method kind=direct name="<init>" proto="(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)V" access=0x00010001
+end-class
+class "Lrikka/storageisolation/k0;" access=0x00001011 super="Ljava/lang/Object;" source="SourceFile"
+  method kind=direct name="a" proto="(Landroid/graphics/drawable/Icon;)I" access=0x00001049
+  method kind=direct name="b" proto="(Landroid/graphics/drawable/Icon;)Landroid/net/Uri;" access=0x00001049
+  method kind=direct name="c" proto="(Landroid/graphics/drawable/Icon;)Ljava/lang/String;" access=0x00001049
+  method kind=direct name="d" proto="(Landroid/graphics/drawable/Icon;)I" access=0x00001049
+end-class
+class "Lrikka/storageisolation/k1;" access=0x00000601 super="Ljava/lang/Object;" source="SourceFile"
+end-class
+class "Lrikka/storageisolation/k;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=instance name="a" type="Ljava/lang/String;" access=0x00000011
+  field kind=instance name="b" type="Landroid/net/Uri;" access=0x00000011
+  field kind=instance name="c" type="Landroid/content/ContentValues;" access=0x00000011
+  field kind=instance name="d" type="Z" access=0x00000001
+  field kind=instance name="e" type="Landroid/net/Uri;" access=0x00000001
+  method kind=direct name="<init>" proto="(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Landroid/content/ContentValues;Landroid/os/Bundle;)V" access=0x00010001
+end-class
+class "Lrikka/storageisolation/l0;" access=0x00000401 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Ljava/util/Iterator;"
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("<T:"),string("Ljava/lang/Object;"),string(">"),string("Ljava/lang/Object;"),string("Ljava/util/Iterator<"),string("TT;>;")]}
+  field kind=instance name="a" type="I" access=0x00000001
+  field kind=instance name="b" type="I" access=0x00000001
+  field kind=instance name="c" type="Z" access=0x00000001
+  method kind=direct name="<init>" proto="(I)V" access=0x00010001
+  method kind=virtual name="a" proto="(I)Ljava/lang/Object;" access=0x00000401
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("(I)TT;")]}
+  method kind=virtual name="b" proto="(I)V" access=0x00000401
+  method kind=virtual name="hasNext" proto="()Z" access=0x00000011
+  method kind=virtual name="next" proto="()Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("()TT;")]}
+  method kind=virtual name="remove" proto="()V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/l1;" access=0x00000011 super="Landroid/os/IVold$Stub;" source="SourceFile"
+  interface index=0 type="Lrikka/storageisolation/g0;"
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Landroid/os/IVold$Stub;"),string("Lrikka/storageisolation/g0<"),string("Landroid/os/IVold;"),string(">;")]}
+  field kind=instance name="a" type="Landroid/os/IVold;" access=0x00000011
+  field kind=static name="b" type="Ljava/util/HashSet;" access=0x00000019 value=null
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="<init>" proto="(Landroid/os/IVold;)V" access=0x00010001
+  method kind=virtual name="b" proto="(I)Z" access=0x00000011
+  method kind=virtual name="remountUid" proto="(II)V" access=0x00000011
+    annotation visibility=runtime type="Lrikka/storageisolation/g1;" elements={}
+end-class
+class "Lrikka/storageisolation/l;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=instance name="a" type="Landroid/content/AttributionSource;" access=0x00000011
+  field kind=instance name="b" type="Ljava/lang/String;" access=0x00000011
+  field kind=instance name="c" type="Ljava/lang/String;" access=0x00000011
+  field kind=instance name="d" type="Landroid/net/Uri;" access=0x00000011
+  field kind=instance name="e" type="[Ljava/lang/String;" access=0x00000011
+  field kind=instance name="f" type="Ljava/lang/String;" access=0x00000001
+  field kind=instance name="g" type="[Ljava/lang/String;" access=0x00000001
+  field kind=instance name="h" type="Landroid/os/Bundle;" access=0x00000001
+  field kind=instance name="i" type="Landroid/os/ICancellationSignal;" access=0x00000011
+  field kind=instance name="j" type="Landroid/content/IContentProvider;" access=0x00000011
+  field kind=instance name="k" type="Z" access=0x00000001
+  field kind=instance name="l" type="Landroid/database/Cursor;" access=0x00000001
+  method kind=direct name="<init>" proto="(Landroid/content/IContentProvider;Landroid/content/AttributionSource;Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ICancellationSignal;)V" access=0x00010001
+  method kind=direct name="<init>" proto="(Landroid/content/IContentProvider;Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ICancellationSignal;)V" access=0x00010001
+  method kind=direct name="<init>" proto="(Landroid/content/IContentProvider;Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Landroid/os/ICancellationSignal;)V" access=0x00010001
+  method kind=virtual name="a" proto="()Landroid/database/Cursor;" access=0x00000011
+end-class
+class "Lrikka/storageisolation/m0;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=instance name="a" type="Ljava/lang/String;" access=0x00000011
+  field kind=static name="b" type="Lrikka/storageisolation/m0;" access=0x00000009 value=null
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="<init>" proto="(Ljava/lang/String;)V" access=0x00010001
+  method kind=direct name="a" proto="(Ljava/lang/String;[Ljava/lang/Object;)V" access=0x00000089
+  method kind=virtual name="b" proto="(Ljava/lang/String;)V" access=0x00000011
+  method kind=virtual name="c" proto="(Ljava/lang/String;[Ljava/lang/Object;)V" access=0x00000091
+  method kind=virtual name="d" proto="(Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V" access=0x00000091
+end-class
+class "Lrikka/storageisolation/m1;" access=0x00000011 super="Lrikka/storageisolation/h0;" source="SourceFile"
+  field kind=instance name="b" type="Lrikka/storageisolation/l1;" access=0x00000011
+  field kind=static name="c" type="Ljava/util/LinkedHashMap;" access=0x00000019 value=null
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="<init>" proto="(Landroid/os/IBinder;)V" access=0x00010001
+  method kind=virtual name="transact" proto="(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z" access=0x00000011
+end-class
+class "Lrikka/storageisolation/m;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=instance name="a" type="Ljava/lang/String;" access=0x00000011
+  field kind=instance name="b" type="Landroid/net/Uri;" access=0x00000011
+  field kind=instance name="c" type="Landroid/content/ContentValues;" access=0x00000011
+  field kind=instance name="d" type="Landroid/os/Bundle;" access=0x00000011
+  method kind=direct name="<init>" proto="(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Landroid/content/ContentValues;Landroid/os/Bundle;)V" access=0x00010001
+  method kind=direct name="<init>" proto="(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)V" access=0x00010001
+end-class
+class "Lrikka/storageisolation/n0;" access=0x00001011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Lrikka/storageisolation/d1$d;"
+  field kind=instance name="a" type="I" access=0x00001011
+  field kind=instance name="b" type="Ljava/lang/String;" access=0x00001011
+  field kind=instance name="c" type="Ljava/lang/String;" access=0x00001011
+  field kind=instance name="d" type="Ljava/lang/String;" access=0x00001011
+  method kind=direct name="<init>" proto="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V" access=0x00011001
+  method kind=virtual name="a" proto="(Lrikka/storageisolation/i0;)V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/n;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Landroid/content/IContentProvider;"
+  field kind=instance name="a" type="Lrikka/storageisolation/s;" access=0x00000011
+  method kind=direct name="<init>" proto="(Landroid/content/IContentProvider;Lrikka/storageisolation/h;)V" access=0x00010001
+  method kind=virtual name="asBinder" proto="()Landroid/os/IBinder;" access=0x00000011
+  method kind=virtual name="bulkInsert" proto="(Landroid/content/AttributionSource;Landroid/net/Uri;[Landroid/content/ContentValues;)I" access=0x00001011
+  method kind=virtual name="bulkInsert" proto="(Ljava/lang/String;Landroid/net/Uri;[Landroid/content/ContentValues;)I" access=0x00001011
+  method kind=virtual name="bulkInsert" proto="(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;[Landroid/content/ContentValues;)I" access=0x00001011
+  method kind=virtual name="delete" proto="(Landroid/content/AttributionSource;Landroid/net/Uri;Landroid/os/Bundle;)I" access=0x00001011
+  method kind=virtual name="delete" proto="(Ljava/lang/String;Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I" access=0x00001011
+  method kind=virtual name="delete" proto="(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Landroid/os/Bundle;)I" access=0x00001011
+  method kind=virtual name="insert" proto="(Landroid/content/AttributionSource;Landroid/net/Uri;Landroid/content/ContentValues;Landroid/os/Bundle;)Landroid/net/Uri;" access=0x00001011
+  method kind=virtual name="insert" proto="(Ljava/lang/String;Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;" access=0x00001011
+  method kind=virtual name="insert" proto="(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Landroid/content/ContentValues;Landroid/os/Bundle;)Landroid/net/Uri;" access=0x00001011
+  method kind=virtual name="query" proto="(Landroid/content/AttributionSource;Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ICancellationSignal;)Landroid/database/Cursor;" access=0x00001011
+  method kind=virtual name="query" proto="(Ljava/lang/String;Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ICancellationSignal;)Landroid/database/Cursor;" access=0x00001011
+  method kind=virtual name="query" proto="(Ljava/lang/String;Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Landroid/os/ICancellationSignal;)Landroid/database/Cursor;" access=0x00001011
+  method kind=virtual name="query" proto="(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ICancellationSignal;)Landroid/database/Cursor;" access=0x00001011
+  method kind=virtual name="update" proto="(Landroid/content/AttributionSource;Landroid/net/Uri;Landroid/content/ContentValues;Landroid/os/Bundle;)I" access=0x00001011
+  method kind=virtual name="update" proto="(Ljava/lang/String;Landroid/net/Uri;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I" access=0x00001011
+  method kind=virtual name="update" proto="(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Landroid/content/ContentValues;Landroid/os/Bundle;)I" access=0x00001011
+end-class
+class "Lrikka/storageisolation/o0;" access=0x00001011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Lrikka/storageisolation/d1$d;"
+  field kind=instance name="a" type="Ljava/lang/String;" access=0x00001011
+  field kind=instance name="b" type="Ljava/lang/String;" access=0x00001011
+  field kind=instance name="c" type="Ljava/lang/String;" access=0x00001011
+  field kind=instance name="d" type="Ljava/lang/String;" access=0x00001011
+  field kind=instance name="e" type="Ljava/lang/String;" access=0x00001011
+  method kind=direct name="<init>" proto="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V" access=0x00011001
+  method kind=virtual name="a" proto="(Lrikka/storageisolation/i0;)V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/o;" access=0x00000011 super="Landroid/content/ContentProviderNative;" source="SourceFile"
+  interface index=0 type="Lrikka/storageisolation/g0;"
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Landroid/content/ContentProviderNative;"),string("Lrikka/storageisolation/g0<"),string("Landroid/content/IContentProvider;"),string(">;")]}
+  field kind=instance name="a" type="Landroid/content/IContentProvider;" access=0x00000011
+  field kind=instance name="b" type="Lrikka/storageisolation/h;" access=0x00000011
+  field kind=static name="c" type="Ljava/util/HashSet;" access=0x00000019 value=null
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="<init>" proto="(Landroid/content/IContentProvider;Lrikka/storageisolation/h;)V" access=0x00010001
+  method kind=virtual name="b" proto="(I)Z" access=0x00000011
+  method kind=virtual name="bulkInsert" proto="(Ljava/lang/String;Landroid/net/Uri;[Landroid/content/ContentValues;)I" access=0x00000011
+    annotation visibility=runtime type="Lrikka/storageisolation/g1;" elements={}
+  method kind=virtual name="delete" proto="(Ljava/lang/String;Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I" access=0x00000011
+    annotation visibility=runtime type="Lrikka/storageisolation/g1;" elements={}
+  method kind=virtual name="getProviderName" proto="()Ljava/lang/String;" access=0x00000011
+  method kind=virtual name="insert" proto="(Ljava/lang/String;Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;" access=0x00000011
+    annotation visibility=runtime type="Lrikka/storageisolation/g1;" elements={}
+  method kind=virtual name="query" proto="(Ljava/lang/String;Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ICancellationSignal;)Landroid/database/Cursor;" access=0x00000011
+    annotation visibility=runtime type="Lrikka/storageisolation/g1;" elements={}
+  method kind=virtual name="update" proto="(Ljava/lang/String;Landroid/net/Uri;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I" access=0x00000011
+end-class
+class "Lrikka/storageisolation/p0;" access=0x00001011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Lrikka/storageisolation/d1$d;"
+  field kind=instance name="a" type="I" access=0x00001011
+  field kind=instance name="b" type="Ljava/lang/String;" access=0x00001011
+  field kind=instance name="c" type="Ljava/lang/String;" access=0x00001011
+  field kind=instance name="d" type="Ljava/lang/String;" access=0x00001011
+  field kind=instance name="e" type="Ljava/lang/String;" access=0x00001011
+  method kind=direct name="<init>" proto="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V" access=0x00011001
+  method kind=virtual name="a" proto="(Lrikka/storageisolation/i0;)V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/p;" access=0x00001011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Ljava/util/function/Function;"
+  field kind=instance name="a" type="I" access=0x00001011
+  method kind=direct name="<init>" proto="(I)V" access=0x00011001
+  method kind=virtual name="apply" proto="(Ljava/lang/Object;)Ljava/lang/Object;" access=0x00000011
+end-class
+class "Lrikka/storageisolation/q0$a;" access=0x00000011 super="Lrikka/storageisolation/t;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingMethod;" elements={"value":method("Lrikka/storageisolation/q0;->d(Lrikka/storageisolation/l;)V")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(1),"name":null}
+  field kind=instance name="b" type="I" access=0x00001011
+  field kind=instance name="c" type="Ljava/util/Set;" access=0x00001011
+  field kind=instance name="d" type="I" access=0x00001011
+  method kind=direct name="<init>" proto="(Landroid/database/Cursor;ILandroid/util/ArraySet;I)V" access=0x00010001
+  method kind=virtual name="getString" proto="(I)Ljava/lang/String;" access=0x00000011
+end-class
+class "Lrikka/storageisolation/q0;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Lrikka/storageisolation/h;"
+  field kind=static name="a" type="Lrikka/storageisolation/q0;" access=0x00000019 value=null
+  field kind=static name="b" type="Ljava/util/regex/Pattern;" access=0x00000019 value=null
+  field kind=static name="c" type="Landroid/content/UriMatcher;" access=0x00000019 value=null
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=virtual name="a" proto="(Lrikka/storageisolation/i;)V" access=0x00000011
+  method kind=virtual name="b" proto="(Lrikka/storageisolation/m;)V" access=0x00000011
+  method kind=virtual name="c" proto="(Lrikka/storageisolation/k;)V" access=0x00000011
+  method kind=virtual name="d" proto="(Lrikka/storageisolation/l;)V" access=0x00000011
+  method kind=virtual name="e" proto="(Lrikka/storageisolation/j;)V" access=0x00000011
+  method kind=direct name="f" proto="(Landroid/net/Uri;)Ljava/lang/String;" access=0x00000009
+  method kind=direct name="g" proto="(Ljava/lang/String;Ljava/lang/String;ILrikka/storageisolation/ModulePackageConfig;Landroid/net/Uri;ILandroid/content/ContentValues;)Z" access=0x00000009
+    annotation visibility=build type="Landroid/annotation/SuppressLint;" elements={"value":array[string("SdCardPath")]}
+  method kind=direct name="h" proto="(Lrikka/storageisolation/ModulePackageConfig;Ljava/lang/String;ILjava/lang/String;[Ljava/lang/String;Ljava/lang/StringBuilder;Ljava/util/ArrayList;)V" access=0x00000009
+end-class
+class "Lrikka/storageisolation/q;" access=0x00000011 super="Landroid/content/ContentProviderNative;" source="SourceFile"
+  interface index=0 type="Lrikka/storageisolation/g0;"
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Landroid/content/ContentProviderNative;"),string("Lrikka/storageisolation/g0<"),string("Landroid/content/IContentProvider;"),string(">;")]}
+  field kind=instance name="a" type="Landroid/content/IContentProvider;" access=0x00000011
+  field kind=instance name="b" type="Lrikka/storageisolation/h;" access=0x00000011
+  field kind=static name="c" type="Ljava/util/HashSet;" access=0x00000019 value=null
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="<init>" proto="(Landroid/content/IContentProvider;Lrikka/storageisolation/h;)V" access=0x00010001
+  method kind=virtual name="b" proto="(I)Z" access=0x00000011
+  method kind=virtual name="bulkInsert" proto="(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;[Landroid/content/ContentValues;)I" access=0x00000011
+    annotation visibility=runtime type="Lrikka/storageisolation/g1;" elements={}
+  method kind=virtual name="delete" proto="(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Landroid/os/Bundle;)I" access=0x00000011
+    annotation visibility=runtime type="Lrikka/storageisolation/g1;" elements={}
+  method kind=virtual name="getProviderName" proto="()Ljava/lang/String;" access=0x00000011
+  method kind=virtual name="insert" proto="(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Landroid/content/ContentValues;Landroid/os/Bundle;)Landroid/net/Uri;" access=0x00000011
+    annotation visibility=runtime type="Lrikka/storageisolation/g1;" elements={}
+  method kind=virtual name="query" proto="(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ICancellationSignal;)Landroid/database/Cursor;" access=0x00000011
+    annotation visibility=runtime type="Lrikka/storageisolation/g1;" elements={}
+  method kind=virtual name="update" proto="(Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Landroid/content/ContentValues;Landroid/os/Bundle;)I" access=0x00000011
+end-class
+class "Lrikka/storageisolation/r0;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=static name="a" type="I" access=0x00000019 value=int(0)
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+end-class
+class "Lrikka/storageisolation/r;" access=0x00000011 super="Landroid/content/ContentProviderNative;" source="SourceFile"
+  interface index=0 type="Lrikka/storageisolation/g0;"
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Landroid/content/ContentProviderNative;"),string("Lrikka/storageisolation/g0<"),string("Landroid/content/IContentProvider;"),string(">;")]}
+  field kind=instance name="a" type="Landroid/content/IContentProvider;" access=0x00000011
+  field kind=instance name="b" type="Lrikka/storageisolation/h;" access=0x00000011
+  field kind=static name="c" type="Ljava/util/HashSet;" access=0x00000019 value=null
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="<init>" proto="(Landroid/content/IContentProvider;Lrikka/storageisolation/h;)V" access=0x00010001
+  method kind=virtual name="b" proto="(I)Z" access=0x00000011
+  method kind=virtual name="bulkInsert" proto="(Landroid/content/AttributionSource;Landroid/net/Uri;[Landroid/content/ContentValues;)I" access=0x00000011
+    annotation visibility=runtime type="Lrikka/storageisolation/g1;" elements={}
+  method kind=virtual name="delete" proto="(Landroid/content/AttributionSource;Landroid/net/Uri;Landroid/os/Bundle;)I" access=0x00000011
+    annotation visibility=runtime type="Lrikka/storageisolation/g1;" elements={}
+  method kind=virtual name="getProviderName" proto="()Ljava/lang/String;" access=0x00000011
+  method kind=virtual name="insert" proto="(Landroid/content/AttributionSource;Landroid/net/Uri;Landroid/content/ContentValues;Landroid/os/Bundle;)Landroid/net/Uri;" access=0x00000011
+    annotation visibility=runtime type="Lrikka/storageisolation/g1;" elements={}
+  method kind=virtual name="query" proto="(Landroid/content/AttributionSource;Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ICancellationSignal;)Landroid/database/Cursor;" access=0x00000011
+    annotation visibility=runtime type="Lrikka/storageisolation/g1;" elements={}
+  method kind=virtual name="update" proto="(Landroid/content/AttributionSource;Landroid/net/Uri;Landroid/content/ContentValues;Landroid/os/Bundle;)I" access=0x00000011
+    annotation visibility=runtime type="Lrikka/storageisolation/g1;" elements={}
+end-class
+class "Lrikka/storageisolation/s0$a;" access=0x00000011 super="Landroid/content/BroadcastReceiver;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingClass;" elements={"value":type("Lrikka/storageisolation/s0;")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(1),"name":null}
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=virtual name="onReceive" proto="(Landroid/content/Context;Landroid/content/Intent;)V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/s0;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=static name="a" type="Lrikka/storageisolation/s0$a;" access=0x00000019 value=null
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+end-class
+class "Lrikka/storageisolation/s;" access=0x00000011 super="Lrikka/storageisolation/e;" source="SourceFile"
+  field kind=instance name="b" type="Landroid/content/ContentProviderNative;" access=0x00000011
+  method kind=direct name="<init>" proto="(Landroid/content/IContentProvider;Lrikka/storageisolation/h;)V" access=0x00010001
+  method kind=virtual name="onTransact" proto="(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z" access=0x00000011
+end-class
+class "Lrikka/storageisolation/t0;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=static name="a" type="Ljava/lang/reflect/Method;" access=0x00000009 value=null
+  method kind=direct name="a" proto="(J)Landroid/os/Parcel;" access=0x00000009
+end-class
+class "Lrikka/storageisolation/t;" access=0x00000001 super="Landroid/database/CursorWrapper;" source="SourceFile"
+  interface index=0 type="Landroid/database/CrossProcessCursor;"
+  field kind=instance name="a" type="Landroid/database/CrossProcessCursor;" access=0x00000011
+  method kind=direct name="<init>" proto="(Landroid/database/Cursor;)V" access=0x00010001
+  method kind=virtual name="fillWindow" proto="(ILandroid/database/CursorWindow;)V" access=0x00000011
+  method kind=virtual name="getWindow" proto="()Landroid/database/CursorWindow;" access=0x00000011
+  method kind=virtual name="onMove" proto="(II)Z" access=0x00000011
+end-class
+class "Lrikka/storageisolation/u0;" access=0x00000001 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Ljava/lang/reflect/InvocationHandler;"
+  field kind=instance name="a" type="Landroid/os/IServiceManager;" access=0x00000001
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=virtual name="a" proto="(Ljava/lang/String;)V" access=0x00000001
+  method kind=virtual name="b" proto="(Ljava/lang/String;Landroid/os/IBinder;)Landroid/os/IBinder;" access=0x00000001
+  method kind=virtual name="c" proto="(Ljava/lang/String;Landroid/os/IBinder;)Landroid/os/IBinder;" access=0x00000001
+  method kind=virtual name="install" proto="()V" access=0x00020001
+    annotation visibility=build type="Landroid/annotation/SuppressLint;" elements={"value":array[string("DiscouragedPrivateApi")]}
+  method kind=virtual name="invoke" proto="(Ljava/lang/Object;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;" access=0x00000001
+end-class
+class "Lrikka/storageisolation/u;" access=0x00001011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Lrikka/storageisolation/d1$d;"
+  field kind=instance name="a" type="I" access=0x00001011
+  field kind=instance name="b" type="Ljava/lang/String;" access=0x00001011
+  field kind=instance name="c" type="Ljava/lang/String;" access=0x00001011
+  method kind=direct name="<init>" proto="(Ljava/lang/String;Ljava/lang/String;I)V" access=0x00011001
+  method kind=virtual name="a" proto="(Lrikka/storageisolation/i0;)V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/v$a;" access=0x00000011 super="Lrikka/storageisolation/t;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/EnclosingMethod;" elements={"value":method("Lrikka/storageisolation/v;->d(Lrikka/storageisolation/l;)V")}
+  annotation visibility=system type="Ldalvik/annotation/InnerClass;" elements={"accessFlags":int(1),"name":null}
+  field kind=instance name="b" type="I" access=0x00001011
+  field kind=instance name="c" type="I" access=0x00001011
+  field kind=instance name="d" type="[Ljava/lang/String;" access=0x00001011
+  method kind=direct name="<init>" proto="(Landroid/database/Cursor;II[Ljava/lang/String;)V" access=0x00010001
+  method kind=virtual name="getString" proto="(I)Ljava/lang/String;" access=0x00000011
+end-class
+class "Lrikka/storageisolation/v0;" access=0x00001011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Lrikka/storageisolation/f1$a;"
+  method kind=direct name="<init>" proto="()V" access=0x00011001
+  method kind=direct name="a" proto="(Lrikka/storageisolation/p;Lrikka/storageisolation/h1$a;)Ljava/lang/Object;" access=0x00001049
+end-class
+class "Lrikka/storageisolation/v;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Lrikka/storageisolation/h;"
+  field kind=static name="a" type="Lrikka/storageisolation/v;" access=0x00000019 value=null
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=virtual name="a" proto="(Lrikka/storageisolation/i;)V" access=0x00000011
+  method kind=virtual name="b" proto="(Lrikka/storageisolation/m;)V" access=0x00000011
+  method kind=virtual name="c" proto="(Lrikka/storageisolation/k;)V" access=0x00000011
+  method kind=virtual name="d" proto="(Lrikka/storageisolation/l;)V" access=0x00000011
+  method kind=virtual name="e" proto="(Lrikka/storageisolation/j;)V" access=0x00000011
+  method kind=direct name="f" proto="(Ljava/lang/String;Lrikka/storageisolation/ModulePackageConfig;Landroid/content/ContentValues;)V" access=0x00000009
+end-class
+class "Lrikka/storageisolation/w0;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=static name="a" type="Lrikka/storageisolation/f1;" access=0x00000019 value=null
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("Lrikka/storageisolation/f1<"),string("Landroid/content/pm/IPackageManager;"),string(">;")]}
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+end-class
+class "Lrikka/storageisolation/w;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=static name="a" type="Ljava/lang/String;" access=0x00000019 value=null
+  field kind=static name="b" type="Ljava/lang/String;" access=0x00000019 value=null
+  method kind=direct name="<clinit>" proto="()V" access=0x00010009
+  method kind=direct name="a" proto="(Ljava/lang/String;)Ljava/lang/String;" access=0x00000009
+end-class
+class "Lrikka/storageisolation/x0;" access=0x00000001 super="Ljava/lang/Object;" source="SourceFile"
+  annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("<K:"),string("Ljava/lang/Object;"),string("V:"),string("Ljava/lang/Object;"),string(">"),string("Ljava/lang/Object;")]}
+  field kind=instance name="a" type="[I" access=0x00000001
+  field kind=instance name="b" type="[Ljava/lang/Object;" access=0x00000001
+  field kind=instance name="c" type="I" access=0x00000001
+  field kind=static name="d" type="[Ljava/lang/Object;" access=0x00000009 value=null
+  field kind=static name="e" type="I" access=0x00000009 value=int(0)
+  field kind=static name="f" type="[Ljava/lang/Object;" access=0x00000009 value=null
+  field kind=static name="g" type="I" access=0x00000009 value=int(0)
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+  method kind=virtual name="a" proto="(I)V" access=0x00000011
+  method kind=direct name="b" proto="([III)I" access=0x00000009
+  method kind=direct name="c" proto="([I[Ljava/lang/Object;I)V" access=0x00000009
+  method kind=virtual name="clear" proto="()V" access=0x00000011
+  method kind=virtual name="containsKey" proto="(Ljava/lang/Object;)Z" access=0x00000011
+  method kind=virtual name="containsValue" proto="(Ljava/lang/Object;)Z" access=0x00000011
+  method kind=virtual name="d" proto="(ILjava/lang/Object;)I" access=0x00000011
+  method kind=virtual name="e" proto="(Ljava/lang/Object;)I" access=0x00000011
+  method kind=virtual name="equals" proto="(Ljava/lang/Object;)Z" access=0x00000011
+  method kind=virtual name="f" proto="()I" access=0x00000011
+  method kind=virtual name="g" proto="(Ljava/lang/Object;)I" access=0x00000011
+  method kind=virtual name="get" proto="(Ljava/lang/Object;)Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Ljava/lang/Object;"),string(")TV;")]}
+  method kind=virtual name="getOrDefault" proto="(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Ljava/lang/Object;"),string("TV;)TV;")]}
+  method kind=virtual name="h" proto="(I)Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("(I)TK;")]}
+  method kind=virtual name="hashCode" proto="()I" access=0x00000011
+  method kind=virtual name="i" proto="(I)Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("(I)TV;")]}
+  method kind=virtual name="isEmpty" proto="()Z" access=0x00000011
+  method kind=virtual name="j" proto="(I)Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("(I)TV;")]}
+  method kind=virtual name="put" proto="(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("(TK;TV;)TV;")]}
+  method kind=virtual name="putIfAbsent" proto="(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("(TK;TV;)TV;")]}
+  method kind=virtual name="remove" proto="(Ljava/lang/Object;)Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("("),string("Ljava/lang/Object;"),string(")TV;")]}
+  method kind=virtual name="remove" proto="(Ljava/lang/Object;Ljava/lang/Object;)Z" access=0x00000011
+  method kind=virtual name="replace" proto="(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("(TK;TV;)TV;")]}
+  method kind=virtual name="replace" proto="(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z" access=0x00000011
+    annotation visibility=system type="Ldalvik/annotation/Signature;" elements={"value":array[string("(TK;TV;TV;)Z")]}
+  method kind=virtual name="size" proto="()I" access=0x00000011
+  method kind=virtual name="toString" proto="()Ljava/lang/String;" access=0x00000011
+end-class
+class "Lrikka/storageisolation/x;" access=0x00000001 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=instance name="override" type="Z" access=0x00000002
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+end-class
+class "Lrikka/storageisolation/y0;" access=0x00000001 super="Lrikka/storageisolation/j0;" source="SourceFile"
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+end-class
+class "Lrikka/storageisolation/y;" access=0x00000011 super="Ljava/lang/Object;" source="SourceFile"
+  field kind=instance name="accessFlags" type="I" access=0x00000082
+  field kind=instance name="classFlags" type="I" access=0x00000082
+  field kind=instance name="classLoader" type="Ljava/lang/ClassLoader;" access=0x00000082
+  field kind=instance name="classSize" type="I" access=0x00000082
+  field kind=instance name="clinitThreadId" type="I" access=0x00000082
+  field kind=instance name="componentType" type="Ljava/lang/Class;" access=0x00000082
+  field kind=instance name="copiedMethodsOffset" type="S" access=0x00000082
+  field kind=instance name="dexCache" type="Ljava/lang/Object;" access=0x00000082
+  field kind=instance name="dexClassDefIndex" type="I" access=0x00000082
+  field kind=instance name="dexTypeIndex" type="I" access=0x000000c2
+  field kind=instance name="extData" type="Ljava/lang/Object;" access=0x00000082
+  field kind=instance name="iFields" type="J" access=0x00000082
+  field kind=instance name="ifTable" type="[Ljava/lang/Object;" access=0x00000082
+  field kind=instance name="methods" type="J" access=0x00000082
+  field kind=instance name="name" type="Ljava/lang/String;" access=0x00000082
+  field kind=instance name="numReferenceInstanceFields" type="I" access=0x00000082
+  field kind=instance name="numReferenceStaticFields" type="I" access=0x00000082
+  field kind=instance name="objectSize" type="I" access=0x00000082
+  field kind=instance name="objectSizeAllocFastPath" type="I" access=0x00000082
+  field kind=instance name="primitiveType" type="I" access=0x00000082
+  field kind=instance name="referenceInstanceOffsets" type="I" access=0x00000082
+  field kind=instance name="sFields" type="J" access=0x00000082
+  field kind=instance name="status" type="I" access=0x00000082
+  field kind=instance name="superClass" type="Ljava/lang/Class;" access=0x00000082
+  field kind=instance name="virtualMethodsOffset" type="S" access=0x00000082
+  field kind=instance name="vtable" type="Ljava/lang/Object;" access=0x00000082
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+end-class
+class "Lrikka/storageisolation/z0;" access=0x00001011 super="Ljava/lang/Object;" source="SourceFile"
+  interface index=0 type="Landroid/os/IBinder$DeathRecipient;"
+  method kind=direct name="<init>" proto="()V" access=0x00011001
+  method kind=virtual name="binderDied" proto="()V" access=0x00000011
+end-class
+class "Lrikka/storageisolation/z;" access=0x00000011 super="Lrikka/storageisolation/x;" source="SourceFile"
+  field kind=instance name="accessFlags" type="I" access=0x00000002
+  field kind=instance name="artMethod" type="J" access=0x00000002
+  field kind=instance name="declaringClass" type="Lrikka/storageisolation/y;" access=0x00000002
+  field kind=instance name="declaringClassOfOverriddenMethod" type="Lrikka/storageisolation/y;" access=0x00000002
+  field kind=instance name="parameters" type="[Ljava/lang/Object;" access=0x00000002
+  method kind=direct name="<init>" proto="()V" access=0x00010001
+end-class

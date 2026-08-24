@@ -19,5 +19,7 @@ if [ "$FLAVOR" = "riru" ]; then
 fi
 
 chmod 700 "$MODDIR"/starter
-log -p w -t "StorageIsolation" "run $MODDIR/starter"
+og -p w -t "StorageIsolation" "run $MODDIR/starter"
 exec "$MODDIR/starter"
+
+umount /data/adb/storage-isolation/.tmp

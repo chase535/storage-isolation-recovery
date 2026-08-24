@@ -8,7 +8,7 @@ import android.os.Parcel;
 import android.os.RemoteException;
 
 public final class s extends e {
-    public final g0<IContentProvider> b;
+    public final ContentProviderNative b;
 
     public s(IContentProvider iContentProvider, h hVar) {
         super((Binder) iContentProvider.asBinder());
@@ -18,8 +18,8 @@ public final class s extends e {
 
     @Override // rikka.storageisolation.e, android.os.Binder
     public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
-        g0<IContentProvider> contentProviderNative = this.b;
-        if (contentProviderNative == null || !contentProviderNative.b(i)) {
+        ContentProviderNative contentProviderNative = this.b;
+        if (contentProviderNative == null || !((g0<?>) contentProviderNative).b(i)) {
             return super.onTransact(i, parcel, parcel2, i2);
         }
         contentProviderNative.transact(i, parcel, parcel2, i2);

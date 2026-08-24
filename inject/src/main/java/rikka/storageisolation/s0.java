@@ -17,12 +17,17 @@ public final class s0 {
             String schemeSpecificPart = data != null ? data.getSchemeSpecificPart() : null;
             int intExtra = intent.getIntExtra("android.intent.extra.UID", -1);
             boolean booleanExtra = intent.getBooleanExtra("android.intent.extra.REPLACING", false);
+            m0 m0Var = m0.b;
+            Object[] objArr = {intent.getAction(), schemeSpecificPart, Integer.valueOf(intExtra)};
+            m0Var.getClass();
+            m0.a("%s: %s (%d)", objArr);
             if (booleanExtra) {
                 return;
             }
             String action = intent.getAction();
             IBinder iBinder = a1.c;
             if (iBinder == null) {
+                m0.b.getClass();
                 return;
             }
             Parcel parcelObtain = Parcel.obtain();

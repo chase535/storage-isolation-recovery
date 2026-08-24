@@ -11,13 +11,13 @@ import android.util.Log;
 import android.util.Pair;
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Objects;
-import rikka.storageisolation.d1;
 
 public final class v implements h {
     public static final v a = new v();
 
-    public class a extends t {
+    public static final class a extends t {
         public final /* synthetic */ int b;
         public final /* synthetic */ int c;
         public final /* synthetic */ String[] d;
@@ -68,6 +68,8 @@ public final class v implements h {
                             }
                             string = sb2.toString();
                         }
+                        m0.b.getClass();
+                        m0.a("query: %s -> %s", string2, string);
                         return string;
                     }
                 }
@@ -76,89 +78,90 @@ public final class v implements h {
         }
     }
 
-    /** Applies the v29 download hint-path mapping reconstructed from its DEX. */
     public static void f(String callingPackage, ModulePackageConfig config,
                          ContentValues values) {
         String hint = values.getAsString("hint");
         if (hint == null) {
             return;
         }
-
         String original = Uri.parse(hint).getPath();
-        String redirected = mapDownloadPath(original, config);
-        boolean changed = redirected != null && !Objects.equals(original, redirected);
-        if (changed) {
+        String redirected = null;
+        if (config != null) {
+            boolean external = original != null
+                    && (g.c(original, w.a)
+                    || g.c(original, g.a() + File.separator));
+            if (!external) {
+                redirected = original;
+            } else {
+                String normalized = original.replace('\\', File.separatorChar)
+                        .replaceAll("[" + File.separator + "]{2,}", File.separator);
+                String root;
+                String relative;
+                if (g.c(normalized, g.b())) {
+                    root = g.a();
+                    relative = normalized.substring(g.b().length());
+                } else if (g.c(normalized, w.a)) {
+                    root = w.b;
+                    relative = normalized.substring(w.a.length());
+                } else {
+                    root = null;
+                    relative = null;
+                }
+
+                if (root != null
+                        && !g.c(relative + File.separator,
+                        config.e + File.separator)) {
+                    for (Object item : config.h) {
+                        Pair pair = (Pair) item;
+                        String source = (String) pair.first;
+                        String target = (String) pair.second;
+                        if (source != null && target != null
+                                && g.c(relative + File.separator,
+                                source + File.separator)) {
+                            redirected = root + File.separator + target + File.separator
+                                    + relative.substring((source + File.separator).length());
+                            break;
+                        }
+                    }
+
+                    boolean identityMount = false;
+                    if (redirected == null) {
+                        for (Object item : config.g) {
+                            Pair pair = (Pair) item;
+                            String source = (String) pair.first;
+                            String target = (String) pair.second;
+                            if (source == null || target == null) {
+                                continue;
+                            }
+                            if (source.equals(target)) {
+                                if (g.c(relative + File.separator,
+                                        source + File.separator)) {
+                                    identityMount = true;
+                                    break;
+                                }
+                            } else if (g.c(relative + File.separator,
+                                    target + File.separator)) {
+                                redirected = root + File.separator + source + File.separator
+                                        + relative.substring((target + File.separator).length());
+                                break;
+                            }
+                        }
+                    }
+                    if (redirected == null && !identityMount) {
+                        redirected = root + File.separator + config.e
+                                + File.separator + relative;
+                    }
+                }
+            }
+        }
+
+        if (redirected != null && !Objects.equals(original, redirected)) {
             m0.b.c("Modify insert path %s -> %s", original, redirected);
-            values.put("hint", "file://" + redirected);
+            values.put("hint", "file://".concat(redirected));
+            d1.c(new u(callingPackage, original, 0));
+            return;
         }
-
-        d1.c(service -> {
-            if (service != null) {
-                service.c(callingPackage, original, "download_insert", 0);
-            }
-        });
-    }
-
-    static String mapDownloadPath(String path, ModulePackageConfig config) {
-        if (path == null || config == null) {
-            return null;
-        }
-        if (!g.c(path, w.a) && !g.c(path, g.b())) {
-            return path;
-        }
-
-        String normalized = path.replace('\\', File.separatorChar)
-                .replaceAll("[" + File.separator + "]{2,}", File.separator);
-        final String root;
-        final String relative;
-        if (g.c(normalized, g.b())) {
-            root = g.a();
-            relative = normalized.substring(g.b().length());
-        } else if (g.c(normalized, w.a)) {
-            root = w.b;
-            relative = normalized.substring(w.a.length());
-        } else {
-            return null;
-        }
-
-        String separator = File.separator;
-        if (startsWithComponent(relative, config.e)) {
-            return null;
-        }
-
-        if (config.h != null) {
-            for (Object item : config.h) {
-                Pair pair = (Pair) item;
-                String source = (String) pair.first;
-                String target = (String) pair.second;
-                if (source != null && target != null && startsWithComponent(relative, source)) {
-                    return root + separator + target + separator
-                            + relative.substring((source + separator).length());
-                }
-            }
-        }
-
-        if (config.g != null) {
-            for (Object item : config.g) {
-                Pair pair = (Pair) item;
-                String source = (String) pair.first;
-                String target = (String) pair.second;
-                if (source == null || target == null || !startsWithComponent(relative, target)) {
-                    continue;
-                }
-                if (source.equals(target)) {
-                    return null;
-                }
-                return root + separator + source + separator
-                        + relative.substring((target + separator).length());
-            }
-        }
-
-        return root + separator + config.e + separator + relative;
-    }
-
-    private static boolean startsWithComponent(String path, String prefix) {
-        return prefix != null && g.c(path + File.separator, prefix + File.separator);
+        d1.c(new u(callingPackage, original, 1));
     }
 
     @Override // rikka.storageisolation.h
@@ -168,6 +171,10 @@ public final class v implements h {
         if (r0.a == callingUid) {
             return;
         }
+        m0 m0Var = m0.b;
+        Objects.toString(iVar.b);
+        Arrays.toString(contentValuesArr);
+        m0Var.getClass();
         String str = iVar.a;
         if (str == null) {
             m0.b.b("insert: callingPkg is null");
@@ -195,7 +202,11 @@ public final class v implements h {
         if (r0.a == callingUid) {
             return;
         }
+        m0 m0Var = m0.b;
+        Objects.toString(kVar.b);
         ContentValues contentValues = kVar.c;
+        Objects.toString(contentValues);
+        m0Var.getClass();
         String str = kVar.a;
         if (str == null) {
             m0.b.b("insert: callingPkg is null");
@@ -210,12 +221,23 @@ public final class v implements h {
         if (r0.a == callingUid) {
             return;
         }
+        String[] strArr = lVar.g;
         Uri uri = lVar.d;
         if ("/my_downloads".equals(uri.getPath())) {
             if (lVar.b == null) {
                 m0.b.b("query: callingPkg is null");
                 return;
             }
+            m0 m0Var = m0.b;
+            uri.toString();
+            String[] strArr2 = lVar.e;
+            if (strArr2 != null) {
+                Arrays.toString(strArr2);
+            }
+            if (strArr != null) {
+                Arrays.toString(strArr);
+            }
+            m0Var.getClass();
             int i = callingUid / 100000;
             ModulePackageConfig modulePackageConfigA = d1.a(callingUid);
             if (modulePackageConfigA == null) {

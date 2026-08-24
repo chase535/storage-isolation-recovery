@@ -8,10 +8,12 @@ public final class m {
     public final String a;
     public final Uri b;
     public final ContentValues c;
-    public Bundle d;
+    public final Bundle d;
 
     public m(String str, String str2, Uri uri, ContentValues contentValues, Bundle bundle) {
-        this(str, str2, uri, contentValues, bundle != null ? bundle.getString("android:query-arg-sql-selection") : null, bundle != null ? bundle.getStringArray("android:query-arg-sql-selection-args") : null);
+        this.a = str;
+        this.b = uri;
+        this.c = contentValues;
         this.d = bundle;
     }
 
@@ -19,5 +21,6 @@ public final class m {
         this.a = str;
         this.b = uri;
         this.c = contentValues;
+        this.d = null;
     }
 }

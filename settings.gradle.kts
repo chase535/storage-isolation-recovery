@@ -10,6 +10,17 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = "R8Releases"
+                    url = uri("https://storage.googleapis.com/r8-releases/raw")
+                }
+            }
+            filter {
+                includeModule("com.android.tools", "r8")
+            }
+        }
         mavenCentral()
     }
 }
@@ -17,7 +28,6 @@ dependencyResolutionManagement {
 rootProject.name = "storage-isolation"
 
 include(
-    ":core",
     ":platform-stubs",
     ":runtime",
     ":inject",
