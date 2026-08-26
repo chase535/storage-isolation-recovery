@@ -21,6 +21,8 @@ public final class VoldBinderHook extends ForwardingBinder {
                 "MOUNT_EXTERNAL_NONE", "MOUNT_EXTERNAL_DEFAULT", "MOUNT_EXTERNAL_READ",
                 "MOUNT_EXTERNAL_WRITE", "MOUNT_EXTERNAL_LEGACY",
                 "MOUNT_EXTERNAL_INSTALLER", "MOUNT_EXTERNAL_FULL"));
+        modeFields.add("MOUNT_EXTERNAL_PASS_THROUGH");
+        modeFields.add("MOUNT_EXTERNAL_ANDROID_WRITABLE");
         try {
             for (Field field : Class.forName("com.android.internal.os.Zygote").getDeclaredFields()) {
                 String name = field.getName();

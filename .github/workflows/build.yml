@@ -51,23 +51,23 @@ jobs:
           SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
           test -d "$SDK_ROOT"
           SDK_MANAGER="$(find "$SDK_ROOT/cmdline-tools" -path '*/bin/sdkmanager' -type f | sort -V | tail -1)"
-          compile_sdk="$(sed -n 's/^androidCompileSdk=//p' gradle.properties)"
+          platform_sdk_package="$(sed -n 's/^androidPlatformSdkPackage=//p' gradle.properties)"
           build_tools="$(sed -n 's/^androidBuildToolsVersion=//p' gradle.properties)"
           cmake_version="$(sed -n 's/^androidCmakeVersion=//p' gradle.properties)"
           ndk_version="$(sed -n 's/^androidNdkVersion=//p' gradle.properties)"
           test -x "$SDK_MANAGER"
-          test -n "$compile_sdk"
+          test -n "$platform_sdk_package"
           test -n "$build_tools"
           test -n "$cmake_version"
           test -n "$ndk_version"
           yes | "$SDK_MANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null || true
           "$SDK_MANAGER" --sdk_root="$SDK_ROOT" --install \
-            "platforms;android-$compile_sdk" \
+            "platforms;android-$platform_sdk_package" \
             "build-tools;$build_tools" \
             "cmake;$cmake_version" \
             "ndk;$ndk_version"
 
-      - name: Build and test
+      - name: Build, test, and verify API 30-37 contracts
         run: ./gradlew --no-daemon clean check :module:assemble
 
       - name: Verify reproducible module ZIP

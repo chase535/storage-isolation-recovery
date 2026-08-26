@@ -37,9 +37,27 @@
 #include "xh_errno.h"
 #include "xh_log.h"
 
-#define PAGE_START(addr) ((addr) & PAGE_MASK)
-#define PAGE_END(addr)   (PAGE_START(addr + sizeof(uintptr_t) - 1) + PAGE_SIZE)
-#define PAGE_COVER(addr) (PAGE_END(addr) - PAGE_START(addr))
+// PAGE_SIZE in older NDK headers is fixed at 4096. Android 15 and newer can
+// run with 16 KiB pages, where passing a 4 KiB-aligned address to mprotect()
+// fails with EINVAL and prevents PLT hooks from being installed. Resolve the
+// kernel page size at runtime instead.
+static size_t xh_util_page_size(void)
+{
+    long page_size = sysconf(_SC_PAGESIZE);
+    return page_size > 0 ? (size_t)page_size : (size_t)4096;
+}
+
+static uintptr_t xh_util_page_start(uintptr_t addr)
+{
+    size_t page_size = xh_util_page_size();
+    return addr - addr % page_size;
+}
+
+static uintptr_t xh_util_page_end(uintptr_t addr)
+{
+    size_t page_size = xh_util_page_size();
+    return xh_util_page_start(addr + sizeof(uintptr_t) - 1) + page_size;
+}
 
 int xh_util_get_mem_protect(uintptr_t addr, size_t len, const char *pathname, unsigned int *prot)
 {
@@ -109,7 +127,9 @@ int xh_util_get_addr_protect(uintptr_t addr, const char *pathname, unsigned int 
 
 int xh_util_set_addr_protect(uintptr_t addr, unsigned int prot)
 {
-    if(0 != mprotect((void *)PAGE_START(addr), PAGE_COVER(addr), (int)prot))
+    uintptr_t page_start = xh_util_page_start(addr);
+    uintptr_t page_end = xh_util_page_end(addr);
+    if(0 != mprotect((void *)page_start, page_end - page_start, (int)prot))
         return 0 == errno ? XH_ERRNO_UNKNOWN : errno;
     
     return 0;
@@ -117,5 +137,6 @@ int xh_util_set_addr_protect(uintptr_t addr, unsigned int prot)
 
 void xh_util_flush_instruction_cache(uintptr_t addr)
 {
-    __builtin___clear_cache((void *)PAGE_START(addr), (void *)PAGE_END(addr));
+    __builtin___clear_cache((void *)xh_util_page_start(addr),
+                            (void *)xh_util_page_end(addr));
 }

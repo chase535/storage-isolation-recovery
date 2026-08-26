@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2021 LSPosed
+ * Copyright (C) 2021-2025 LSPosed
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,32 +18,27 @@
 
 package org.lsposed.hiddenapibypass;
 
-import rikka.storageisolation.HiddenApiClassMirror;
-import rikka.storageisolation.HiddenApiExecutableMirror;
-import rikka.storageisolation.HiddenApiHandleInfo;
 import rikka.storageisolation.HiddenApiInvokeStub;
-import rikka.storageisolation.HiddenApiMethodHandleImpl;
 import rikka.storageisolation.HiddenApiNeverCall;
 import rikka.storageisolation.MethodHandlesApiModelOutline;
-
 
 import android.util.Log;
 
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
-import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
 import dalvik.system.VMRuntime;
 import sun.misc.Unsafe;
 
 /**
- * HiddenApiBypass 4.3 subset retained by the v29 shrinker.
+ * HiddenApiBypass compatibility subset retained by the v29 shrinker.
  *
  * <p>Ordinary reflection cannot enumerate blocked framework methods on Android
- * P and later. This implementation walks the ART method table through
- * {@link Unsafe}, matching the recovered DEX instead of relying on a direct
- * hidden-API call.</p>
+ * P and later. This implementation walks the ART method table through {@link Unsafe}.
+ * Android 16 merged {@code Class.iFields/sFields} into {@code Class.fields}, so the
+ * relevant offsets are discovered from the running core library instead of assuming
+ * the recovered Android 11-15 mirror layout.</p>
  */
 public final class HiddenApiBypass {
     public static final Unsafe UNSAFE;
@@ -53,21 +48,18 @@ public final class HiddenApiBypass {
     public static final long ART_METHOD_BIAS;
 
     static {
+        Unsafe unsafe = null;
+        long methodOffset = 0L;
+        long methodsOffset = 0L;
+        long artMethodSize = 0L;
+        long artMethodBias = 0L;
+        Throwable initializationFailure = null;
         try {
-            Unsafe unsafe = (Unsafe) Unsafe.class.getDeclaredMethod("getUnsafe").invoke(null);
-            UNSAFE = unsafe;
-            METHOD_OFFSET = unsafe.objectFieldOffset(
-                    HiddenApiExecutableMirror.class.getDeclaredField("artMethod"));
-            unsafe.objectFieldOffset(HiddenApiExecutableMirror.class.getDeclaredField("declaringClass"));
-            long artOffset = unsafe.objectFieldOffset(
-                    HiddenApiMethodHandleMirror.class.getDeclaredField("artFieldOrMethod"));
-            unsafe.objectFieldOffset(HiddenApiMethodHandleImpl.class.getDeclaredField("info"));
-            long methodsOffset = unsafe.objectFieldOffset(HiddenApiClassMirror.class.getDeclaredField("methods"));
-            METHODS_OFFSET = methodsOffset;
-            long instanceFieldsOffset = unsafe.objectFieldOffset(
-                    HiddenApiClassMirror.class.getDeclaredField("iFields"));
-            unsafe.objectFieldOffset(HiddenApiClassMirror.class.getDeclaredField("sFields"));
-            unsafe.objectFieldOffset(HiddenApiHandleInfo.class.getDeclaredField("member"));
+            unsafe = (Unsafe) Unsafe.class.getDeclaredMethod("getUnsafe").invoke(null);
+            long[] runtimeOffsets = RuntimeArtLayout.resolve(unsafe);
+            methodOffset = runtimeOffsets[0];
+            long artOffset = runtimeOffsets[1];
+            methodsOffset = runtimeOffsets[2];
 
             Method first = HiddenApiNeverCall.class.getDeclaredMethod("firstMethod");
             Method second = HiddenApiNeverCall.class.getDeclaredMethod("secondMethod");
@@ -79,24 +71,21 @@ public final class HiddenApiBypass {
             long firstAddress = unsafe.getLong(firstHandle, artOffset);
             long secondAddress = unsafe.getLong(secondHandle, artOffset);
             long methodsAddress = unsafe.getLong(HiddenApiNeverCall.class, methodsOffset);
-            ART_METHOD_SIZE = secondAddress - firstAddress;
-            ART_METHOD_BIAS = firstAddress - methodsAddress - ART_METHOD_SIZE;
-
-            Field firstField = HiddenApiNeverCall.class.getDeclaredField("firstInstanceField");
-            Field secondField = HiddenApiNeverCall.class.getDeclaredField("secondInstanceField");
-            firstField.setAccessible(true);
-            secondField.setAccessible(true);
-            MethodHandle firstGetter = MethodHandlesApiModelOutline.unreflectGetter(lookup,
-                    firstField);
-            MethodHandle secondGetter = MethodHandlesApiModelOutline.unreflectGetter(lookup,
-                    secondField);
-            unsafe.getLong(firstGetter, artOffset);
-            unsafe.getLong(secondGetter, artOffset);
-            unsafe.getLong(HiddenApiNeverCall.class, instanceFieldsOffset);
-        } catch (ReflectiveOperationException error) {
-            Log.e("HiddenApiBypass", "Initialize error", error);
-            throw new ExceptionInInitializerError(error);
+            artMethodSize = secondAddress - firstAddress;
+            if (firstAddress == 0L || secondAddress == 0L || methodsAddress == 0L
+                    || artMethodSize <= 0L) {
+                throw new IllegalStateException("ART method layout discovery failed");
+            }
+            artMethodBias = firstAddress - methodsAddress - artMethodSize;
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError error) {
+            initializationFailure = error;
         }
+        UNSAFE = unsafe;
+        METHOD_OFFSET = methodOffset;
+        METHODS_OFFSET = methodsOffset;
+        ART_METHOD_SIZE = artMethodSize;
+        ART_METHOD_BIAS = artMethodBias;
+        RuntimeArtLayout.recordInitializationFailure(initializationFailure);
     }
 
     private HiddenApiBypass() {
@@ -108,6 +97,11 @@ public final class HiddenApiBypass {
             String methodName,
             Object... arguments)
             throws ReflectiveOperationException {
+        Throwable initializationFailure = RuntimeArtLayout.getInitializationFailure();
+        if (initializationFailure != null || UNSAFE == null) {
+            throw new ReflectiveOperationException(
+                    "Hidden API runtime layout is unavailable", initializationFailure);
+        }
         if (receiver != null && !declaringClass.isInstance(receiver)) {
             throw new IllegalArgumentException(
                     "this object is not an instance of the given class");
@@ -160,12 +154,21 @@ public final class HiddenApiBypass {
     }
 
     public static void addHiddenApiExemptions(String... exemptions) {
+        Throwable initializationFailure = RuntimeArtLayout.getInitializationFailure();
+        if (initializationFailure != null) {
+            Log.w("HiddenApiBypass",
+                    "Runtime layout unavailable; hidden API exemptions disabled",
+                    initializationFailure);
+            throw new IllegalStateException(
+                    "Hidden API runtime layout is unavailable", initializationFailure);
+        }
         try {
             Object vmRuntime = invokeBypass(VMRuntime.class, null, "getRuntime");
             invokeBypass(VMRuntime.class, vmRuntime, "setHiddenApiExemptions",
                     (Object) exemptions);
-        } catch (Throwable error) {
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError error) {
             Log.w("HiddenApiBypass", "setHiddenApiExemptions", error);
         }
     }
+
 }

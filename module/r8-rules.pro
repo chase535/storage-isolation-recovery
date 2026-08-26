@@ -38,9 +38,9 @@
     @rikka.storageisolation.InterceptTransaction <methods>;
 }
 
-# The feature-id update overload is deliberately not annotated, but it is
-# present in the original DEX. Preserve that Android 11 facade ABI even though
-# closed-world analysis cannot see a Java caller.
+# Preserve the recovered Android 11 stub descriptor. Its update method remains
+# unannotated to retain the legacy DEX ABI; the additive
+# ContentProviderApi30TransactionFacade supplies transaction discovery.
 -keepclassmembers,allowoptimization class rikka.storageisolation.ContentProviderStubApi30 {
     public int update(java.lang.String, java.lang.String, android.net.Uri,
         android.content.ContentValues, android.os.Bundle);
@@ -155,6 +155,7 @@
 }
 -keepclassmembers,allowobfuscation class rikka.storageisolation.DownloadInsertEventReporter {
     public final int *;
+    public <init>(java.lang.String, java.lang.String, int);
 }
 
 # R8 argument propagation would otherwise delete unused attribution/extras
@@ -175,6 +176,27 @@
         java.lang.String, java.lang.Object[]);
     public static void *(java.lang.String[]);
 }
+# Android 16-17 need layout-only core classes loaded from the running boot
+# class path. Keep this exact additive compatibility ABI; all other new R8
+# output remains forbidden by the v29 ABI verifier.
+-keep,allowobfuscation class org.lsposed.hiddenapibypass.CoreRuntimeClassLoader {
+    <init>();
+    static java.lang.String getCoreRuntimePath();
+    static java.lang.String firstBootClassPathEntry(java.lang.String);
+    public java.lang.Class loadClass(java.lang.String);
+}
+-keepclassmembernames class org.lsposed.hiddenapibypass.CoreRuntimeClassLoader {
+    public java.lang.Class loadClass(java.lang.String);
+}
+# Android 16-17 use the June 2026 upstream-main DEX layout scanner as the
+# preferred ART field-layout source (scanner commit 890cc66, mmap follow-up
+# 321161a). Together with the loader and three isolated adapters, these thirteen
+# additive classes are audited by the mapping and DEX ABI gates.
+-keep,allowobfuscation class org.lsposed.hiddenapibypass.DexFieldLayout
+-keep,allowobfuscation class org.lsposed.hiddenapibypass.DexFieldLayout$*
+-keep,allowobfuscation class org.lsposed.hiddenapibypass.RuntimeArtLayout { *; }
+-keep,allowobfuscation class rikka.storageisolation.PackageManagerApi37 { *; }
+-keep,allowobfuscation class rikka.storageisolation.ContentProviderApi30TransactionFacade { *; }
 -keep,allowobfuscation class rikka.storageisolation.HiddenApiAccessibleObjectMirror { *; }
 -keep,allowobfuscation class rikka.storageisolation.HiddenApiClassMirror { *; }
 -keep,allowobfuscation class rikka.storageisolation.HiddenApiExecutableMirror { *; }

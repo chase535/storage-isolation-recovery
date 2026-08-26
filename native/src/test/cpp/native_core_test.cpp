@@ -1,4 +1,5 @@
 #include "storage_isolation/arguments.hpp"
+#include "storage_isolation/android_compatibility.hpp"
 #include "storage_isolation/fd_transport.hpp"
 #include "storage_isolation/file_hook_policy.hpp"
 #include "storage_isolation/paths.hpp"
@@ -115,6 +116,54 @@ void file_hook_policy_test() {
     assert(errno == EIO);
 }
 
+void android_11_to_17_compatibility_test() {
+    using si::MediaFuseMethodKind;
+    using si::MediaFuseOpenContract;
+
+    for (int api_level = 30; api_level <= 37; ++api_level) {
+        assert(si::file_hook_library_pattern(api_level) ==
+               ".*/libopenjdkd*\\.so$");
+    }
+    assert(si::file_hook_library_pattern(23) == ".*\\.so$");
+
+    assert(si::classify_media_fuse_method(
+               "insertFileIfNecessaryForFuse",
+               "(Ljava/lang/String;I)I") ==
+           MediaFuseMethodKind::insert_file_status);
+    // Android 11 AOSP, plus the two-argument contract found on early/vendor
+    // builds that the recovered v29 hook originally recognized.
+    assert(si::classify_media_fuse_method(
+               "isOpenAllowedForFuse",
+               "(Ljava/lang/String;IZ)I") ==
+           MediaFuseMethodKind::open_status);
+    assert(si::classify_media_fuse_method(
+               "isOpenAllowedForFuse",
+               "(Ljava/lang/String;I)I") ==
+           MediaFuseMethodKind::open_status);
+    // Stable AOSP contract from Android 12 through Android 17.
+    assert(si::classify_media_fuse_method(
+               "onFileOpenForFuse",
+               "(Ljava/lang/String;Ljava/lang/String;IIIZZZ)"
+               "Lcom/android/providers/media/FileOpenResult;") ==
+           MediaFuseMethodKind::open_result);
+    assert(si::classify_media_fuse_method(
+               "onFileOpenForFuse", "(Ljava/lang/String;I)I") ==
+           MediaFuseMethodKind::unknown);
+
+    assert(si::media_fuse_open_contract(29) ==
+           MediaFuseOpenContract::unavailable);
+    assert(si::media_fuse_open_contract(30) ==
+           MediaFuseOpenContract::status);
+    for (int api_level = 31; api_level <= 37; ++api_level) {
+        assert(si::media_fuse_open_contract(api_level) ==
+               MediaFuseOpenContract::file_open_result);
+    }
+    // Do not impose an artificial maximum: a Mainline MediaProvider with the
+    // stable result contract remains usable on later platform SDKs.
+    assert(si::media_fuse_open_contract(100) ==
+           MediaFuseOpenContract::file_open_result);
+}
+
 void paths_test() {
     assert(si::enabled_marker_path(10234) ==
            "/data/adb/storage-isolation/.tmp/10234");
@@ -198,6 +247,7 @@ int main() {
     protocol_test();
     arguments_test();
     file_hook_policy_test();
+    android_11_to_17_compatibility_test();
     paths_test();
     descriptor_transport_test();
     exact_io_test();

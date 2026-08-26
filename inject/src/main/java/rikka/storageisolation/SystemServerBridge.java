@@ -146,11 +146,18 @@ public final class SystemServerBridge {
             callingIdentity = Binder.clearCallingIdentity();
             try {
                 try {
-                    installedPackages = Build.VERSION.SDK_INT >= 33
-                            ? packageManager.getServiceInterface()
-                                    .getInstalledPackages(flags, userId)
-                            : packageManager.getServiceInterface()
-                                    .getInstalledPackages((int) flags, userId);
+                    IPackageManager packageManagerService =
+                            packageManager.getServiceInterface();
+                    if (Build.VERSION.SDK_INT >= 37) {
+                        installedPackages = PackageManagerApi37.getInstalledPackages(
+                                packageManagerService, flags, userId);
+                    } else if (Build.VERSION.SDK_INT >= 33) {
+                        installedPackages = packageManagerService
+                                .getInstalledPackages(flags, userId);
+                    } else {
+                        installedPackages = packageManagerService
+                                .getInstalledPackages((int) flags, userId);
+                    }
                     packageList = installedPackages == null
                             || installedPackages.getList() == null
                             ? Collections.emptyList() : installedPackages.getList();
@@ -205,4 +212,5 @@ public final class SystemServerBridge {
         }
         return true;
     }
+
 }

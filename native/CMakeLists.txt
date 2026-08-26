@@ -66,6 +66,7 @@ if(ANDROID)
     )
     target_link_options(storage-isolation PRIVATE
         -Wl,--gc-sections -Wl,--hash-style=both
+        -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384
     )
     set_target_properties(storage-isolation PROPERTIES
         OUTPUT_NAME "storage-isolation"
@@ -82,7 +83,10 @@ if(ANDROID)
     target_compile_options(starter PRIVATE
         -Wall -Wextra -Werror=format -ffunction-sections -fdata-sections
     )
-    target_link_options(starter PRIVATE -Wl,--gc-sections)
+    target_link_options(starter PRIVATE
+        -Wl,--gc-sections
+        -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384
+    )
     set_target_properties(starter PROPERTIES
         OUTPUT_NAME "libstarter.so"
         SUFFIX ""
@@ -99,6 +103,17 @@ if(ANDROID)
                     "$<TARGET_FILE:starter>"
         )
     endif()
+
+    foreach(android_elf_target storage-isolation starter)
+        add_custom_command(TARGET ${android_elf_target} POST_BUILD
+            COMMAND "${CMAKE_COMMAND}"
+                    "-DREADELF=${CMAKE_READELF}"
+                    "-DELF_FILE=$<TARGET_FILE:${android_elf_target}>"
+                    "-DMIN_LOAD_ALIGNMENT=16384"
+                    -P "${CMAKE_CURRENT_SOURCE_DIR}/src/test/cmake/verify_elf_page_alignment.cmake"
+            VERBATIM
+        )
+    endforeach()
 endif()
 
 include(CTest)

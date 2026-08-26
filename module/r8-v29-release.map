@@ -153,6 +153,22 @@ rikka.storageisolation.MethodHandlesApiModelOutline -> rikka.storageisolation.e0
 rikka.storageisolation.PackageReceiverRegistration -> rikka.storageisolation.e1:
 rikka.storageisolation.RomUtils -> rikka.storageisolation.f:
     int INITIALIZATION_SENTINEL -> a
+org.lsposed.hiddenapibypass.CoreRuntimeClassLoader -> rikka.storageisolation.a2:
+    java.lang.String getCoreRuntimePath() -> a
+    java.lang.String firstBootClassPathEntry(java.lang.String) -> b
+    java.lang.Class loadClass(java.lang.String) -> loadClass
+org.lsposed.hiddenapibypass.DexFieldLayout -> rikka.storageisolation.a3:
+org.lsposed.hiddenapibypass.DexFieldLayout$ZipReader -> rikka.storageisolation.a3$a:
+org.lsposed.hiddenapibypass.DexFieldLayout$DexReader -> rikka.storageisolation.a3$b:
+org.lsposed.hiddenapibypass.DexFieldLayout$DexClass -> rikka.storageisolation.a3$c:
+org.lsposed.hiddenapibypass.DexFieldLayout$DexField -> rikka.storageisolation.a3$d:
+org.lsposed.hiddenapibypass.DexFieldLayout$Layout -> rikka.storageisolation.a3$e:
+org.lsposed.hiddenapibypass.DexFieldLayout$FieldGap -> rikka.storageisolation.a3$f:
+org.lsposed.hiddenapibypass.DexFieldLayout$LinkState -> rikka.storageisolation.a3$g:
+org.lsposed.hiddenapibypass.DexFieldLayout$Position -> rikka.storageisolation.a3$h:
+org.lsposed.hiddenapibypass.RuntimeArtLayout -> rikka.storageisolation.a4:
+rikka.storageisolation.PackageManagerApi37 -> rikka.storageisolation.a5:
+rikka.storageisolation.ContentProviderApi30TransactionFacade -> rikka.storageisolation.a6:
 org.lsposed.hiddenapibypass.HiddenApiBypass -> rikka.storageisolation.f0:
     sun.misc.Unsafe UNSAFE -> a
     long METHOD_OFFSET -> b

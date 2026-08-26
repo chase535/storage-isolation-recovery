@@ -25,11 +25,21 @@ val androidNdkVersion = providers.gradleProperty("androidNdkVersion")
     .get()
 val androidCompileSdk = providers.gradleProperty("androidCompileSdk")
     .get()
+val androidPlatformSdkPackage = providers.gradleProperty("androidPlatformSdkPackage")
+    .get()
 val androidPlatformRevision = providers.gradleProperty("androidPlatformRevision")
     .get()
 val androidPlatformJarSha256 = providers.gradleProperty("androidPlatformJarSha256")
     .get()
 val androidMinSdk = providers.gradleProperty("androidMinSdk")
+    .get()
+val androidSupportedApiMin = providers.gradleProperty("androidSupportedApiMin")
+    .get()
+val androidSupportedApiMax = providers.gradleProperty("androidSupportedApiMax")
+    .get()
+val androidPinnedCompileApi = providers.gradleProperty("androidPinnedCompileApi")
+    .get()
+val androidRuntimeContractApi = providers.gradleProperty("androidRuntimeContractApi")
     .get()
 val androidApiVersion = providers.gradleProperty("androidApiVersion")
     .get()
@@ -79,7 +89,7 @@ val javaExecutable = File(
     "bin/java$executableSuffix",
 )
 val androidPlatformJar = androidSdkRoot.map {
-    it.resolve("platforms/android-$androidCompileSdk/android.jar")
+    it.resolve("platforms/android-$androidPlatformSdkPackage/android.jar")
 }
 val cmakeExecutable = androidSdkRoot.map {
     it.resolve("cmake/$androidCmakeVersion/bin/cmake$executableSuffix")
@@ -103,6 +113,7 @@ fun revisionOf(sourceProperties: File): String {
 val verifyAndroidToolchain = tasks.register("verifyAndroidToolchain") {
     group = LifecycleBasePlugin.VERIFICATION_GROUP
     description = "Verify the pinned Android SDK, CMake, and NDK toolchain."
+    dependsOn(":platform-stubs:verifyAndroidApiContracts")
     inputs.properties(
         mapOf(
             "buildTools" to androidBuildToolsVersion,
@@ -110,13 +121,26 @@ val verifyAndroidToolchain = tasks.register("verifyAndroidToolchain") {
             "cmake" to androidCmakeVersion,
             "ndk" to androidNdkVersion,
             "compileSdk" to androidCompileSdk,
+            "platformSdkPackage" to androidPlatformSdkPackage,
             "platformRevision" to androidPlatformRevision,
             "platformJarSha256" to androidPlatformJarSha256,
             "minSdk" to androidMinSdk,
+            "supportedApiMin" to androidSupportedApiMin,
+            "supportedApiMax" to androidSupportedApiMax,
+            "pinnedCompileApi" to androidPinnedCompileApi,
+            "runtimeContractApi" to androidRuntimeContractApi,
             "androidApi" to androidApiVersion,
         ),
     )
     doLast {
+        check(androidCompileSdk.toInt() == androidPinnedCompileApi.toInt()) {
+            "compileSdk must use pinned API $androidPinnedCompileApi; " +
+                "API $androidRuntimeContractApi is the supported runtime ceiling"
+        }
+        check(androidSupportedApiMax.toInt() == androidRuntimeContractApi.toInt())
+        check(androidRuntimeContractApi.toInt() == androidPinnedCompileApi.toInt())
+        check(androidSupportedApiMin.toInt() <= androidPinnedCompileApi.toInt())
+        check(androidMinSdk.toInt() <= androidSupportedApiMin.toInt())
         val sdk = androidSdkRoot.get()
         check(javaExecutable.isFile) { "missing Java launcher: $javaExecutable" }
         check(d8Jar.get().isFile) { "missing Build Tools D8 library: ${d8Jar.get()}" }
@@ -134,9 +158,19 @@ val verifyAndroidToolchain = tasks.register("verifyAndroidToolchain") {
         check(sha256(d8Jar.get().readBytes()) == androidBuildToolsD8Sha256) {
             "Android Build Tools D8 library checksum mismatch"
         }
-        val platformMetadata = sdk.resolve("platforms/android-$androidCompileSdk/source.properties")
+        val platformMetadata = sdk.resolve(
+            "platforms/android-$androidPlatformSdkPackage/source.properties",
+        )
         check(revisionOf(platformMetadata) == androidPlatformRevision) {
             "Android SDK Platform revision mismatch"
+        }
+        val platformProperties = Properties().apply {
+            platformMetadata.inputStream().use(::load)
+        }
+        check(platformProperties.getProperty("AndroidVersion.ApiLevel")
+            ?.substringBefore('.') == androidCompileSdk) {
+            "Android SDK package $androidPlatformSdkPackage does not provide " +
+                "compileSdk $androidCompileSdk"
         }
         check(sha256(androidPlatformJar.get().readBytes()) == androidPlatformJarSha256) {
             "Android SDK Platform JAR checksum mismatch"
@@ -162,13 +196,18 @@ val generatedDex = dexOutputDirectory.map { it.file("main.dex") }
 val generatedR8Mapping = dexOutputDirectory.map { it.file("r8-release.map") }
 val dexAbiTool = rootProject.layout.projectDirectory.file("tools/dex-abi/DexAbi.java")
 val dexAbiOracle = layout.projectDirectory.file("dex-abi-v29.abi")
+val dexAbiCompatibilityAllowlist = layout.projectDirectory.file(
+    "dex-abi-api37.allowlist",
+)
 
 val verifyR8SemanticMapping = tasks.register("verifyR8SemanticMapping") {
     group = LifecycleBasePlugin.VERIFICATION_GROUP
-    description = "Verify the complete semantic-source to v29 release-name R8 mapping."
+    description = "Verify the v29 release-name mapping and exact API 36-37 additions."
     inputs.file(r8ReleaseMapping)
     inputs.file(dexAbiOracle)
-    inputs.property("expectedClassMappings", 112)
+    inputs.file(dexAbiCompatibilityAllowlist)
+    inputs.property("expectedLegacyClassMappings", 112)
+    inputs.property("expectedCompatibilityClassMappings", 13)
     doLast {
         val mappingPattern = Regex("^(\\S+) -> (\\S+):$")
         val classMappings = r8ReleaseMapping.asFile.readLines(StandardCharsets.UTF_8)
@@ -177,8 +216,38 @@ val verifyR8SemanticMapping = tasks.register("verifyR8SemanticMapping") {
                     source to target
                 }
             }
-        check(classMappings.size == 112) {
-            "expected 112 v29 class mappings, found ${classMappings.size}"
+        val compatibilityClassMappings = mapOf(
+            "org.lsposed.hiddenapibypass.CoreRuntimeClassLoader" to
+                "rikka.storageisolation.a2",
+            "org.lsposed.hiddenapibypass.DexFieldLayout" to
+                "rikka.storageisolation.a3",
+            "org.lsposed.hiddenapibypass.DexFieldLayout\$ZipReader" to
+                "rikka.storageisolation.a3\$a",
+            "org.lsposed.hiddenapibypass.DexFieldLayout\$DexReader" to
+                "rikka.storageisolation.a3\$b",
+            "org.lsposed.hiddenapibypass.DexFieldLayout\$DexClass" to
+                "rikka.storageisolation.a3\$c",
+            "org.lsposed.hiddenapibypass.DexFieldLayout\$DexField" to
+                "rikka.storageisolation.a3\$d",
+            "org.lsposed.hiddenapibypass.DexFieldLayout\$Layout" to
+                "rikka.storageisolation.a3\$e",
+            "org.lsposed.hiddenapibypass.DexFieldLayout\$FieldGap" to
+                "rikka.storageisolation.a3\$f",
+            "org.lsposed.hiddenapibypass.DexFieldLayout\$LinkState" to
+                "rikka.storageisolation.a3\$g",
+            "org.lsposed.hiddenapibypass.DexFieldLayout\$Position" to
+                "rikka.storageisolation.a3\$h",
+            "org.lsposed.hiddenapibypass.RuntimeArtLayout" to
+                "rikka.storageisolation.a4",
+            "rikka.storageisolation.PackageManagerApi37" to
+                "rikka.storageisolation.a5",
+            "rikka.storageisolation.ContentProviderApi30TransactionFacade" to
+                "rikka.storageisolation.a6",
+        )
+        val expectedClassMappingCount = 112 + compatibilityClassMappings.size
+        check(classMappings.size == expectedClassMappingCount) {
+            "expected 112 v29 class mappings plus ${compatibilityClassMappings.size} " +
+                "API 36-37 compatibility mapping, found ${classMappings.size}"
         }
         check(classMappings.map(Pair<String, String>::first).toSet().size == classMappings.size) {
             "duplicate semantic source class in ${r8ReleaseMapping.asFile}"
@@ -194,11 +263,31 @@ val verifyR8SemanticMapping = tasks.register("verifyR8SemanticMapping") {
             }
             .toSet()
         val mappedReleaseClasses = classMappings.map(Pair<String, String>::second).toSet()
-        check(mappedReleaseClasses == oracleClasses) {
-            val missing = oracleClasses - mappedReleaseClasses
-            val unexpected = mappedReleaseClasses - oracleClasses
-            "R8 release mapping differs from the v29 ABI oracle; " +
+        val expectedReleaseClasses = oracleClasses + compatibilityClassMappings.values
+        check(mappedReleaseClasses == expectedReleaseClasses) {
+            val missing = expectedReleaseClasses - mappedReleaseClasses
+            val unexpected = mappedReleaseClasses - expectedReleaseClasses
+            "R8 release mapping differs from the v29 ABI plus its exact compatibility " +
+                "allowlist; " +
                 "missing=$missing, unexpected=$unexpected"
+        }
+
+        val abiAllowlistEntries = dexAbiCompatibilityAllowlist.asFile
+            .readLines(StandardCharsets.UTF_8)
+            .map(String::trim)
+            .filter { it.isNotEmpty() && !it.startsWith('#') }
+        val allowedClassDescriptors = abiAllowlistEntries
+            .filter { it.startsWith("class ") }
+            .map { it.removePrefix("class ") }
+            .toSet()
+        val expectedCompatibilityDescriptors = compatibilityClassMappings.values
+            .map { "L${it.replace('.', '/')};" }
+            .toSet()
+        check(allowedClassDescriptors == expectedCompatibilityDescriptors) {
+            "DEX ABI class allowlist differs from the exact R8 compatibility mappings"
+        }
+        check(abiAllowlistEntries.none { it.startsWith("field ") }) {
+            "compatibility state must remain inside additive classes, not legacy fields"
         }
 
         val mappingsBySource = classMappings.toMap()
@@ -214,7 +303,7 @@ val verifyR8SemanticMapping = tasks.register("verifyR8SemanticMapping") {
                 "rikka.storageisolation.f0",
             "rikka.storageisolation.ServiceManagerHook" to
                 "rikka.storageisolation.u0",
-        )
+        ) + compatibilityClassMappings
         requiredMappings.forEach { (source, target) ->
             check(mappingsBySource[source] == target) {
                 "missing required R8 mapping: $source -> $target"
@@ -230,6 +319,9 @@ val verifyR8SemanticMapping = tasks.register("verifyR8SemanticMapping") {
             "void install() -> install",
             "int indexOfNull() -> f",
             "int indexOfValue(java.lang.Object) -> e",
+            "java.lang.String getCoreRuntimePath() -> a",
+            "java.lang.String firstBootClassPathEntry(java.lang.String) -> b",
+            "java.lang.Class loadClass(java.lang.String) -> loadClass",
         )
         requiredMemberMappings.forEach { memberMapping ->
             check(memberMapping in mappingText) {
@@ -354,6 +446,14 @@ val verifyR8AppliedMapping = tasks.register("verifyR8AppliedMapping") {
             "rikka.storageisolation.PackageManagerAsInterfaceFactory -> rikka.storageisolation.v0:",
             "createContentProviderProxy(rikka.storageisolation.ReflectiveContentProviderFactory,rikka.storageisolation.BinderTransactionCodeResolver\$RecordingBinder)",
             "rikka.storageisolation.ServiceManagerHook -> rikka.storageisolation.u0:",
+            "org.lsposed.hiddenapibypass.CoreRuntimeClassLoader -> rikka.storageisolation.a2:",
+            "org.lsposed.hiddenapibypass.DexFieldLayout -> rikka.storageisolation.a3:",
+            "org.lsposed.hiddenapibypass.DexFieldLayout\$Position -> rikka.storageisolation.a3\$h:",
+            "org.lsposed.hiddenapibypass.RuntimeArtLayout -> rikka.storageisolation.a4:",
+            "rikka.storageisolation.PackageManagerApi37 -> rikka.storageisolation.a5:",
+            "rikka.storageisolation.ContentProviderApi30TransactionFacade -> rikka.storageisolation.a6:",
+            "java.lang.String getCoreRuntimePath() -> a",
+            "java.lang.String firstBootClassPathEntry(java.lang.String) -> b",
         )
         requiredFragments.forEach { fragment ->
             check(fragment in actualMapping) {
@@ -368,11 +468,12 @@ val verifyR8AppliedMapping = tasks.register("verifyR8AppliedMapping") {
 
 val verifyDexAbi = tasks.register("verifyDexAbi") {
     group = LifecycleBasePlugin.VERIFICATION_GROUP
-    description = "Audit the generated DEX against the recovered v29 ABI oracle (manual, not a release gate)."
+    description = "Audit the generated DEX against v29 plus exact API 36-37 additions."
     dependsOn(buildDex, verifyR8AppliedMapping)
     inputs.file(generatedDex)
     inputs.file(dexAbiTool)
     inputs.file(dexAbiOracle)
+    inputs.file(dexAbiCompatibilityAllowlist)
     doLast {
         val dex = generatedDex.get().asFile
         providers.exec {
@@ -387,8 +488,9 @@ val verifyDexAbi = tasks.register("verifyDexAbi") {
                 javaExecutable.absolutePath,
                 "--source", "11",
                 dexAbiTool.asFile.absolutePath,
-                "verify",
+                "verify-compatible",
                 dexAbiOracle.asFile.absolutePath,
+                dexAbiCompatibilityAllowlist.asFile.absolutePath,
                 dex.absolutePath,
             )
         }.result.get().assertNormalExitValue()
@@ -474,6 +576,48 @@ fun sha256(bytes: ByteArray): String = MessageDigest.getInstance("SHA-256")
 fun littleEndianUInt16(bytes: ByteArray, offset: Int): Int =
     (bytes[offset].toInt() and 0xff) or ((bytes[offset + 1].toInt() and 0xff) shl 8)
 
+fun littleEndianUnsigned(bytes: ByteArray, offset: Int, width: Int): Long {
+    check(width in 1..8 && offset >= 0 && offset + width <= bytes.size) {
+        "invalid little-endian field offset=$offset width=$width size=${bytes.size}"
+    }
+    var value = 0L
+    repeat(width) { index ->
+        value = value or ((bytes[offset + index].toLong() and 0xff) shl (index * 8))
+    }
+    return value
+}
+
+fun elfLoadAlignments(bytes: ByteArray): List<Long> {
+    val elfClass = bytes[4].toInt()
+    val programHeaderOffset = when (elfClass) {
+        1 -> littleEndianUnsigned(bytes, 28, 4)
+        2 -> littleEndianUnsigned(bytes, 32, 8)
+        else -> error("unsupported ELF class: $elfClass")
+    }
+    val entrySizeOffset = if (elfClass == 1) 42 else 54
+    val entryCountOffset = if (elfClass == 1) 44 else 56
+    val entrySize = littleEndianUInt16(bytes, entrySizeOffset)
+    val entryCount = littleEndianUInt16(bytes, entryCountOffset)
+    val alignmentOffset = if (elfClass == 1) 28 else 48
+    val alignmentWidth = if (elfClass == 1) 4 else 8
+    check(entrySize >= alignmentOffset + alignmentWidth) {
+        "ELF program-header entry is too small: $entrySize"
+    }
+    return (0 until entryCount).mapNotNull { index ->
+        val entryOffset = programHeaderOffset + index.toLong() * entrySize
+        check(entryOffset in 0..Int.MAX_VALUE.toLong()) {
+            "ELF program-header offset overflow"
+        }
+        val offset = entryOffset.toInt()
+        val type = littleEndianUnsigned(bytes, offset, 4)
+        if (type == 1L) {
+            littleEndianUnsigned(bytes, offset + alignmentOffset, alignmentWidth)
+        } else {
+            null
+        }
+    }
+}
+
 fun hasNonZeroElfEntry(bytes: ByteArray): Boolean {
     val width = if (bytes[4].toInt() == 1) 4 else 8
     return bytes.copyOfRange(24, 24 + width).any { it.toInt() != 0 }
@@ -482,8 +626,9 @@ fun hasNonZeroElfEntry(bytes: ByteArray): Boolean {
 val verifyGeneratedPayloads = tasks.register("verifyGeneratedPayloads") {
     group = LifecycleBasePlugin.VERIFICATION_GROUP
     description = "Verify that DEX and all ELF payloads were built from source."
-    dependsOn(buildDex, nativeBuildTasks.values)
+    dependsOn(verifyDexAbi, nativeBuildTasks.values)
     inputs.file(generatedDex)
+    inputs.property("required64BitLoadAlignment", 0x4000)
     androidAbis.forEach { abi ->
         val output = androidNativeRoot.map { it.dir(abi.name) }
         inputs.files(
@@ -516,6 +661,22 @@ val verifyGeneratedPayloads = tasks.register("verifyGeneratedPayloads") {
                 generatedDex.get().asFile.absolutePath,
             )
         }.standardOutput.asText.get()
+        val runtimeLoaderDescriptor = "Lrikka/storageisolation/a2;"
+        val runtimeLoaderHeader = "Class descriptor  : '$runtimeLoaderDescriptor'"
+        val runtimeLoaderStart = dexDump.indexOf(runtimeLoaderHeader)
+        check(runtimeLoaderStart >= 0) {
+            "missing Android 16-17 core runtime class loader in release DEX"
+        }
+        val runtimeLoaderEnd = dexDump.indexOf(
+            "Class descriptor  :",
+            runtimeLoaderStart + runtimeLoaderHeader.length,
+        ).let { if (it < 0) dexDump.length else it }
+        check(Regex(
+            "name\\s+: 'loadClass'\\s+type\\s+: " +
+                "'\\(Ljava/lang/String;\\)Ljava/lang/Class;'",
+        ).containsMatchIn(dexDump.substring(runtimeLoaderStart, runtimeLoaderEnd))) {
+            "R8 renamed or removed CoreRuntimeClassLoader.loadClass(String)"
+        }
         val facadeDescriptor = "Lrikka/storageisolation/n;"
         val facadeHeader = "Class descriptor  : '$facadeDescriptor'"
         val facadeStart = dexDump.indexOf(facadeHeader)
@@ -567,6 +728,14 @@ val verifyGeneratedPayloads = tasks.register("verifyGeneratedPayloads") {
                 check(elf[5].toInt() == 1 && littleEndianUInt16(elf, 16) == 3 &&
                     littleEndianUInt16(elf, 18) == abi.elfMachine) {
                     "wrong ELF target for ${abi.name}/$name"
+                }
+                if (abi.elfClass == 2) {
+                    val loadAlignments = elfLoadAlignments(elf)
+                    check(loadAlignments.isNotEmpty() &&
+                        loadAlignments.all { it >= 0x4000 }) {
+                        "${abi.name}/$name is not compatible with 16 KiB page-size " +
+                            "devices: PT_LOAD alignments=$loadAlignments"
+                    }
                 }
                 val elfStrings = String(elf, StandardCharsets.ISO_8859_1)
                 check("libc++_shared.so" !in elfStrings) {

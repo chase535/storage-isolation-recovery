@@ -7,7 +7,7 @@ import android.os.RemoteException;
 
 import java.util.List;
 
-/** Compile-only minimum of the hidden IActivityManager ABI used by the hook. */
+/** Compile-only API 30-37 minimum of the hidden IActivityManager ABI used by the hook. */
 public interface IActivityManager extends IInterface {
     void publishContentProviders(IApplicationThread caller, List<ContentProviderHolder> providers)
             throws RemoteException;

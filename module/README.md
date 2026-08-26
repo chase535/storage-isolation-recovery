@@ -15,7 +15,8 @@ The build graph is:
    per-file SHA-256 sidecars;
 4. `moduleZip` creates a timestamp-free, stable-order ZIP; and
 5. `verifyModuleZip` rejects missing, additional, corrupt, or wrong-architecture
-   payloads.
+   payloads. `verifyGeneratedPayloads` also enforces 16 KiB `PT_LOAD` alignment
+   for the 64-bit Android 15+ payloads.
 
 The exact tool versions live in the repository root `gradle.properties`. R8 is
 resolved only from the official R8 release repository and is protected by
@@ -33,6 +34,12 @@ Install the listed SDK Platform, Build Tools, SDK CMake and NDK packages, set
 CI installs the same version-pinned packages with `sdkmanager`, runs the full
 host and Android source builds, and rebuilds the module to verify that its ZIP
 checksum is reproducible.
+
+The source build uses checksum-pinned Android SDK Platform 37.0 revision 2. The
+normal CI `check` validates the API 30-37 hidden-ABI matrix, including the
+released Android 17/API 37 ABI from the immutable AOSP release contract. This
+Magisk ZIP is not an APK and
+therefore does not declare a `targetSdkVersion`.
 
 This subproject is independently source-buildable, but the installed enhancement
 module is not a standalone replacement for the Storage Isolation application.

@@ -26,7 +26,7 @@ module/           从源码汇总 DEX/四 ABI ELF 的确定性 Magisk ZIP 构建
 
 - JDK 26
 - 用于主机测试的 CMake 和支持 C++20 的编译器；
-- Android SDK Platform 35、Build Tools 35.0.0、SDK CMake 3.22.1、原发布版所用的
+- Android SDK Platform 37.0、Build Tools 35.0.0、SDK CMake 3.22.1、原发布版所用的
   NDK 23.1.7779620（r23b）；
 - `ANDROID_SDK_ROOT`，或在 `local.properties` 中设置 `sdk.dir`。
 
@@ -36,7 +36,7 @@ module/           从源码汇总 DEX/四 ABI ELF 的确定性 Magisk ZIP 构建
 
 ```sh
 sdkmanager \
-  'platforms;android-35' \
+  'platforms;android-37.0' \
   'build-tools;35.0.0' \
   'cmake;3.22.1' \
   'ndk;23.1.7779620'
@@ -61,9 +61,25 @@ module/build/distributions/storage-isolation-zygisk-v29.0.1.zip.sha256
 JAR 中以纯 Java class-file 转换移除，不改变方法描述符或字节码逻辑。随后用 NDK 的
 Release 配置生成
 `libstarter.so` 及四 ABI 的 `libstorage-isolation.so`。恢复出的原始运行日志仍按原
-控制流保留。随后会校验 DEX 入口、ELF 架构/导出
-符号、ZIP 文件清单和每个文件的 SHA-256。GitHub Actions 安装相同版本的工具链、做
+控制流保留。随后会校验 DEX 入口、ELF 架构/导出、64 位 ELF 的 16 KiB
+`PT_LOAD` 对齐、ZIP 文件清单和每个文件的 SHA-256。GitHub Actions 在现有
+`check` 中验证 API 30-37 的 hidden-ABI 契约；Android 17/API 37 同时固定官方
+SDK Platform 37.0 revision 2，并对照正式发布的 `android-17.0.0_r1` AOSP 接口。
+主构建使用相同固定工具链、做
 两次干净打包并校验 ZIP 可复现性，然后上传 ZIP 与校验文件。
+
+## Android 兼容范围
+
+当前验证范围是 Android 11-17（API 30-37）。可复现 Release 构建固定使用正式发布、
+并已校验哈希的 API 37 `android.jar`；hidden ABI 另按正式 AOSP release 契约验证。
+`compileSdk` 只决定编译时可见的公开 API，不限制 DEX 在较新系统上加载。模块 ZIP
+不是 APK、没有
+`AndroidManifest.xml`，因此不存在可设置的模块 `targetSdk`；注入后适用的是宿主
+系统进程或应用的 target SDK 行为，代码按运行时 API level 选择 Binder 与
+MediaProvider ABI。
+
+逐版本 ABI、SDK 验证方式和真机验证边界见
+[`docs/ANDROID_COMPATIBILITY.md`](docs/ANDROID_COMPATIBILITY.md)。
 
 ## 运行时依赖
 

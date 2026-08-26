@@ -151,10 +151,13 @@ public final class SystemServerBridge {
                 installedSlice = Build.VERSION.SDK_INT >= 33
                         ? packageManager.getInstalledApplications(queryFlags, userId)
                         : packageManager.getInstalledApplications((int) queryFlags, userId);
+            } else if (Build.VERSION.SDK_INT >= 37) {
+                installedSlice = PackageManagerApi37.getInstalledPackages(
+                        packageManager, queryFlags, userId);
+            } else if (Build.VERSION.SDK_INT >= 33) {
+                installedSlice = packageManager.getInstalledPackages(queryFlags, userId);
             } else {
-                installedSlice = Build.VERSION.SDK_INT >= 33
-                        ? packageManager.getInstalledPackages(queryFlags, userId)
-                        : packageManager.getInstalledPackages((int) queryFlags, userId);
+                installedSlice = packageManager.getInstalledPackages((int) queryFlags, userId);
             }
             installedItems = installedSlice == null || installedSlice.getList() == null
                     ? Collections.emptyList()
@@ -176,4 +179,5 @@ public final class SystemServerBridge {
             reply.writeNoException();
         }
     }
+
 }

@@ -8,9 +8,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Canonicalizes the DEX-visible class ABI without retaining code instructions.
@@ -25,7 +27,7 @@ public final class DexAbi {
     }
 
     public static void main(String[] args) throws Exception {
-        if (args.length < 2 || args.length > 3) {
+        if (args.length < 2 || args.length > 4) {
             usage();
         }
         switch (args[0]) {
@@ -40,6 +42,12 @@ public final class DexAbi {
                     usage();
                 }
                 verify(Path.of(args[1]), Path.of(args[2]));
+                return;
+            case "verify-compatible":
+                if (args.length != 4) {
+                    usage();
+                }
+                verifyCompatible(Path.of(args[1]), Path.of(args[2]), Path.of(args[3]));
                 return;
             case "stats":
                 if (args.length != 2) {
@@ -57,6 +65,8 @@ public final class DexAbi {
         System.err.println("usage:");
         System.err.println("  java --source 11 DexAbi.java snapshot INPUT.dex OUTPUT.abi");
         System.err.println("  java --source 11 DexAbi.java verify ORACLE.abi ACTUAL.dex");
+        System.err.println("  java --source 11 DexAbi.java verify-compatible "
+                + "ORACLE.abi ADDITIONS.allowlist ACTUAL.dex");
         System.err.println("  java --source 11 DexAbi.java stats INPUT.dex");
         System.exit(2);
     }
@@ -74,10 +84,70 @@ public final class DexAbi {
         String expected = comparable(Files.readString(oracle, StandardCharsets.UTF_8));
         DexFile dex = new DexFile(Files.readAllBytes(actualDex));
         String actual = comparable(dex.manifest());
+        verifySameManifest(expected, actual);
+        System.out.printf(Locale.ROOT,
+                "DEX ABI matches oracle (%d classes, %d fields, %d methods)%n",
+                dex.classes.size(), dex.definedFieldCount, dex.definedMethodCount);
+    }
+
+    private static void verifyCompatible(Path oracle, Path allowlist, Path actualDex)
+            throws IOException {
+        Set<String> additionalClasses = new LinkedHashSet<>();
+        Set<String> additionalFields = new LinkedHashSet<>();
+        for (String rawLine : Files.readAllLines(allowlist, StandardCharsets.UTF_8)) {
+            String line = rawLine.trim();
+            if (line.isEmpty() || line.startsWith("#")) {
+                continue;
+            }
+            if (line.startsWith("class ")) {
+                require(additionalClasses.add(line.substring("class ".length())),
+                        "duplicate compatibility class: " + line);
+            } else if (line.startsWith("field ")) {
+                require(additionalFields.add(line.substring("field ".length())),
+                        "duplicate compatibility field: " + line);
+            } else {
+                throw new IllegalArgumentException("invalid compatibility ABI entry: " + line);
+            }
+        }
+        require(!additionalClasses.isEmpty(), "compatibility ABI class allowlist is empty");
+
+        String expected = structuralComparable(
+                Files.readString(oracle, StandardCharsets.UTF_8));
+        for (String descriptor : additionalClasses) {
+            require(!expected.contains("class " + quote(descriptor) + " "),
+                    "compatibility class already exists in legacy oracle: " + descriptor);
+        }
+
+        DexFile dex = new DexFile(Files.readAllBytes(actualDex));
+        Set<String> actualClasses = new LinkedHashSet<>();
+        Set<String> actualFields = new LinkedHashSet<>();
+        for (ClassAbi clazz : dex.classes) {
+            actualClasses.add(clazz.descriptor);
+            for (FieldAbi field : clazz.fields) {
+                actualFields.add(clazz.descriptor + "->" + field.name + ":" + field.type);
+            }
+        }
+        require(actualClasses.containsAll(additionalClasses),
+                "missing compatibility classes: " + difference(additionalClasses, actualClasses));
+        require(actualFields.containsAll(additionalFields),
+                "missing compatibility fields: " + difference(additionalFields, actualFields));
+
+        String actualLegacy = structuralComparable(dex.manifestExcluding(
+                additionalClasses, additionalFields));
+        verifySameManifest(expected, actualLegacy);
+        System.out.printf(Locale.ROOT,
+                "DEX preserves the legacy ABI plus exactly %d allowlisted classes and %d fields%n",
+                additionalClasses.size(), additionalFields.size());
+    }
+
+    private static Set<String> difference(Set<String> expected, Set<String> actual) {
+        Set<String> result = new LinkedHashSet<>(expected);
+        result.removeAll(actual);
+        return result;
+    }
+
+    private static void verifySameManifest(String expected, String actual) {
         if (expected.equals(actual)) {
-            System.out.printf(Locale.ROOT,
-                    "DEX ABI matches oracle (%d classes, %d fields, %d methods)%n",
-                    dex.classes.size(), dex.definedFieldCount, dex.definedMethodCount);
             return;
         }
         List<String> expectedLines = List.of(expected.split("\\n", -1));
@@ -106,6 +176,44 @@ public final class DexAbi {
         StringBuilder result = new StringBuilder();
         for (String line : text.replace("\r\n", "\n").split("\n", -1)) {
             if (!line.startsWith("#")) {
+                result.append(line).append('\n');
+            }
+        }
+        return result.toString();
+    }
+
+    /**
+     * Retains the exact class hierarchy and field/method descriptors while
+     * excluding compiler metadata such as synthetic access bits, generic
+     * signatures, and inner-class annotations. Those metadata items vary as
+     * readable recovered sources replace anonymous/synthetic source shapes;
+     * the compatibility gate is deliberately about the 112 legacy classes,
+     * fields, and methods.
+     */
+    private static String structuralComparable(String text) {
+        StringBuilder result = new StringBuilder();
+        for (String line : comparable(text).split("\\n", -1)) {
+            if (line.equals("schema " + SCHEMA)) {
+                result.append("schema dex-abi-structure-v1\n");
+            } else if (line.startsWith("counts ")) {
+                int annotations = line.indexOf(" annotations=");
+                result.append(annotations < 0 ? line : line.substring(0, annotations))
+                        .append('\n');
+            } else if (line.startsWith("class ")) {
+                int access = line.indexOf(" access=");
+                int superclass = line.indexOf(" super=", access);
+                int source = line.indexOf(" source=", superclass);
+                require(access > 0 && superclass > access && source > superclass,
+                        "invalid class ABI line: " + line);
+                result.append(line, 0, access)
+                        .append(line, superclass, source).append('\n');
+            } else if (line.startsWith("  interface ")) {
+                result.append(line).append('\n');
+            } else if (line.startsWith("  field ") || line.startsWith("  method ")) {
+                int access = line.indexOf(" access=");
+                require(access > 0, "invalid member ABI line: " + line);
+                result.append(line, 0, access).append('\n');
+            } else if (line.equals("end-class")) {
                 result.append(line).append('\n');
             }
         }
@@ -205,13 +313,45 @@ public final class DexAbi {
         }
 
         String manifest() {
+            return manifestExcluding(Set.of(), Set.of());
+        }
+
+        String manifestExcluding(Set<String> excludedClasses, Set<String> excludedFields) {
+            int classCount = 0;
+            int fieldCount = 0;
+            int methodCount = 0;
+            int annotationCount = 0;
+            for (ClassAbi clazz : classes) {
+                if (excludedClasses.contains(clazz.descriptor)) {
+                    continue;
+                }
+                classCount++;
+                annotationCount += clazz.annotations.size();
+                for (FieldAbi field : clazz.fields) {
+                    String key = clazz.descriptor + "->" + field.name + ":" + field.type;
+                    if (!excludedFields.contains(key)) {
+                        fieldCount++;
+                        annotationCount += field.annotations.size();
+                    }
+                }
+                methodCount += clazz.methods.size();
+                for (MethodAbi method : clazz.methods) {
+                    annotationCount += method.annotations.size();
+                    for (List<String> annotations : method.parameterAnnotations) {
+                        annotationCount += annotations.size();
+                    }
+                }
+            }
             StringBuilder out = new StringBuilder();
             out.append("schema ").append(SCHEMA).append('\n');
-            out.append("counts classes=").append(classes.size())
-                    .append(" fields=").append(definedFieldCount)
-                    .append(" methods=").append(definedMethodCount)
-                    .append(" annotations=").append(annotationItemCount).append('\n');
+            out.append("counts classes=").append(classCount)
+                    .append(" fields=").append(fieldCount)
+                    .append(" methods=").append(methodCount)
+                    .append(" annotations=").append(annotationCount).append('\n');
             for (ClassAbi clazz : classes) {
+                if (excludedClasses.contains(clazz.descriptor)) {
+                    continue;
+                }
                 out.append("class ").append(quote(clazz.descriptor))
                         .append(" access=").append(hex(clazz.access))
                         .append(" super=").append(quote(clazz.superDescriptor))
@@ -224,6 +364,10 @@ public final class DexAbi {
                     out.append("  annotation ").append(annotation).append('\n');
                 }
                 for (FieldAbi field : clazz.fields) {
+                    String key = clazz.descriptor + "->" + field.name + ":" + field.type;
+                    if (excludedFields.contains(key)) {
+                        continue;
+                    }
                     out.append("  field kind=").append(field.isStatic ? "static" : "instance")
                             .append(" name=").append(quote(field.name))
                             .append(" type=").append(quote(field.type))

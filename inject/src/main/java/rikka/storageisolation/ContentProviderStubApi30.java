@@ -17,9 +17,12 @@ public final class ContentProviderStubApi30 extends ContentProviderNative implem
     static {
         HashSet<Integer> transactionCodes;
         try {
-            transactionCodes = new BinderTransactionCodeResolver(
-                    new ReflectiveContentProviderFactory(0))
-                    .resolveAnnotated(ContentProviderStubApi30.class, "IContentProvider");
+            BinderTransactionCodeResolver resolver = new BinderTransactionCodeResolver(
+                    new ReflectiveContentProviderFactory(0));
+            transactionCodes = resolver.resolveAnnotated(
+                    ContentProviderStubApi30.class, "IContentProvider");
+            transactionCodes.addAll(resolver.resolveAnnotated(
+                    ContentProviderApi30TransactionFacade.class, "IContentProvider"));
         } catch (Throwable transactionResolutionFailure) {
             transactionResolutionFailure.printStackTrace();
             transactionCodes = new HashSet<>();

@@ -7,10 +7,15 @@ ParcelableList and remains subject to its MIT license. A copy is available at
 The hidden-API bridge in `inject`
 (`org.lsposed.hiddenapibypass.HiddenApiBypass` and its semantically named ART
 layout mirror classes), together with its compile-only `sun.misc.Unsafe` stub,
-is based on the LSPosed HiddenApiBypass 4.3 sources. Its historical `f0` name
-exists only in the Release R8 mapping for DEX compatibility.
-Copyright (C) 2021 LSPosed; licensed under Apache License 2.0. A copy is
-available at
+retains the LSPosed HiddenApiBypass 4.3 invocation subset and adapts the
+core-class-loader fallback from HiddenApiBypass 6.1. The DEX-layout scanner is
+adapted from upstream `main` commit
+`8be0c321ac8bbdd64c2df7b55c52d38c295f44d9` (June 5, 2026), including the
+scanner introduced by commit `890cc666a5b02a8f42a8e3720efffbe1ba6f50c4`
+and its mmap revision `321161a7609893fad6a0ec82da7551b7aa876efa`.
+Its historical `f0` name exists only in the Release R8 mapping for DEX
+compatibility. Copyright (C) 2021-2025 LSPosed; licensed under Apache License
+2.0. A copy is available at
 [`licenses/HiddenApiBypass-Apache-2.0.txt`](licenses/HiddenApiBypass-Apache-2.0.txt).
 
 The recovered AndroidX Collection, Core, Lifecycle, Annotation, and

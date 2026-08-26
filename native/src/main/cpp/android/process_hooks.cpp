@@ -3,6 +3,7 @@
 #include "android_runtime.hpp"
 #include "bridge_client.hpp"
 #include "logging.hpp"
+#include "storage_isolation/android_compatibility.hpp"
 #include "storage_isolation/file_hook_policy.hpp"
 
 #include <xhook.h>
@@ -360,18 +361,18 @@ jmethodID hooked_get_method_id(JNIEnv* env, jclass type, const char* name,
                                const char* signature) {
     jmethodID result = original_get_method_id(env, type, name, signature);
     if (name == nullptr || signature == nullptr) return result;
-    if (std::strcmp(name, "insertFileIfNecessaryForFuse") == 0 &&
-        std::strcmp(signature, "(Ljava/lang/String;I)I") == 0) {
-        platform_fuse_insert = result;
-    } else if (std::strcmp(name, "isOpenAllowedForFuse") == 0 &&
-               std::strcmp(signature, "(Ljava/lang/String;I)I") == 0) {
-        platform_fuse_open_legacy = result;
-    } else if (std::strcmp(name, "onFileOpenForFuse") == 0 &&
-               std::strcmp(
-                   signature,
-                   "(Ljava/lang/String;Ljava/lang/String;IIIZZZ)"
-                   "Lcom/android/providers/media/FileOpenResult;") == 0) {
-        platform_fuse_open = result;
+    switch (classify_media_fuse_method(name, signature)) {
+        case MediaFuseMethodKind::insert_file_status:
+            platform_fuse_insert = result;
+            break;
+        case MediaFuseMethodKind::open_status:
+            platform_fuse_open_legacy = result;
+            break;
+        case MediaFuseMethodKind::open_result:
+            platform_fuse_open = result;
+            break;
+        case MediaFuseMethodKind::unknown:
+            break;
     }
     return result;
 }
@@ -533,9 +534,8 @@ void install_file_hooks(zygisk::Api* api, const FileHookOptions& options,
     // Android 7+ routes java.io/libcore operations through libopenjdk. Android
     // 6 needs the original broad fallback because that PLT boundary does not
     // exist there.
-    const char* libraries = android_runtime::android_api_level() >= 24
-        ? ".*/libopenjdk\\.so$"
-        : ".*\\.so$";
+    const char* libraries = file_hook_library_pattern(
+        android_runtime::android_api_level()).data();
 #define SI_HOOK(symbol, function, original)                                \
     do {                                                                   \
         if (xhook_register(libraries, symbol,                              \

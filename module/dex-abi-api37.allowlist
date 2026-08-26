@@ -1,0 +1,17 @@
+# Exact additions to the recovered v29 DEX ABI for Android 16-17 ART layout
+# discovery. DexAbi removes only these class definitions
+# before requiring the remaining class hierarchy and field/method descriptors
+# to match dex-abi-v29.abi exactly.
+class Lrikka/storageisolation/a2;
+class Lrikka/storageisolation/a3;
+class Lrikka/storageisolation/a3$a;
+class Lrikka/storageisolation/a3$b;
+class Lrikka/storageisolation/a3$c;
+class Lrikka/storageisolation/a3$d;
+class Lrikka/storageisolation/a3$e;
+class Lrikka/storageisolation/a3$f;
+class Lrikka/storageisolation/a3$g;
+class Lrikka/storageisolation/a3$h;
+class Lrikka/storageisolation/a4;
+class Lrikka/storageisolation/a5;
+class Lrikka/storageisolation/a6;

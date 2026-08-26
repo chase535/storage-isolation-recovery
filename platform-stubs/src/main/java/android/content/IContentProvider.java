@@ -9,7 +9,8 @@ import android.os.RemoteException;
 
 /**
  * Compile-only union of the provider operation signatures used from Android 8
- * through Android 13. Android exposes a different subset on each release.
+ * through Android 17. API 30 uses calling-package/attribution-tag parameters;
+ * API 31-37 use {@link AttributionSource} for the operations represented here.
  *
  * <p>The defaults deliberately fail: injection code must choose the ABI for the
  * running platform instead of accidentally executing a compile-time stub.</p>

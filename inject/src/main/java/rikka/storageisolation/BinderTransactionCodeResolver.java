@@ -9,13 +9,11 @@ import android.os.IInterface;
 import android.os.Parcel;
 import android.os.ResultReceiver;
 import android.os.ShellCallback;
-import android.util.Log;
 import java.io.FileDescriptor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.Locale;
 import java.util.Objects;
 
 public final class BinderTransactionCodeResolver {
@@ -79,6 +77,7 @@ public final class BinderTransactionCodeResolver {
     public BinderTransactionCodeResolver(Class<?> stubClass)
             throws ReflectiveOperationException, SecurityException {
         Method asInterfaceMethod = stubClass.getDeclaredMethod("asInterface", IBinder.class);
+        asInterfaceMethod.setAccessible(true);
         RecordingBinder binder = new RecordingBinder();
         this.recordingBinder = binder;
         this.generatedProxy = asInterfaceMethod.invoke(null, binder);
@@ -90,14 +89,14 @@ public final class BinderTransactionCodeResolver {
                     .resolveAnnotated(facadeClass, stubClass.getName());
         } catch (Throwable error) {
             error.printStackTrace();
-            return new HashSet();
+            return new HashSet<>();
         }
     }
 
     public final HashSet resolveAnnotated(Class facadeClass, String interfaceName)
             throws IllegalAccessException, NoSuchMethodException, SecurityException,
             IllegalArgumentException, InvocationTargetException {
-        HashSet transactionCodes = new HashSet();
+        HashSet<Integer> transactionCodes = new HashSet<>();
         Method[] declaredMethods = facadeClass.getDeclaredMethods();
         for (Method method : declaredMethods) {
             if (method.getAnnotation(InterceptTransaction.class) != null) {
@@ -109,31 +108,40 @@ public final class BinderTransactionCodeResolver {
                     Method proxyMethod = generatedProxy.getClass()
                             .getDeclaredMethod(methodName, parameterTypes);
                     if (Objects.equals(returnType, proxyMethod.getReturnType())) {
+                        // Framework-generated Binder proxies are private or package-private
+                        // implementation classes. Their interface methods are public, but Java
+                        // reflection still rejects invocation through the non-public declaring
+                        // class unless accessibility is enabled first.
+                        proxyMethod.setAccessible(true);
                         recordingBinder.lastTransactionCode = -1;
-                        ArrayList arguments = new ArrayList();
+                        ArrayList<Object> arguments = new ArrayList<>();
                         Class<?>[] proxyParameterTypes = proxyMethod.getParameterTypes();
-                        int parameterIndex = 0;
-                        while (parameterIndex < proxyParameterTypes.length) {
-                            Class<?> parameterType = proxyParameterTypes[parameterIndex];
-                            if (parameterType == Integer.TYPE) {
-                                arguments.add(Integer.valueOf(0));
-                            } else if (parameterType == Long.TYPE) {
-                                arguments.add(0L);
-                            } else if (parameterType == Float.TYPE) {
-                                arguments.add(Float.valueOf(0.0f));
-                            } else if (parameterType == Double.TYPE) {
-                                arguments.add(Double.valueOf(0.0d));
-                            } else if (parameterType == Character.TYPE) {
-                                arguments.add(Character.valueOf((char) 0));
+                        for (Class<?> parameterType : proxyParameterTypes) {
+                            Object argument;
+                            if (parameterType == Boolean.TYPE) {
+                                argument = Boolean.FALSE;
                             } else if (parameterType == Byte.TYPE) {
-                                arguments.add(Byte.valueOf((byte) 0));
+                                argument = Byte.valueOf((byte) 0);
+                            } else if (parameterType == Short.TYPE) {
+                                argument = Short.valueOf((short) 0);
+                            } else if (parameterType == Integer.TYPE) {
+                                argument = Integer.valueOf(0);
+                            } else if (parameterType == Long.TYPE) {
+                                argument = Long.valueOf(0L);
+                            } else if (parameterType == Float.TYPE) {
+                                argument = Float.valueOf(0.0f);
+                            } else if (parameterType == Double.TYPE) {
+                                argument = Double.valueOf(0.0d);
+                            } else if (parameterType == Character.TYPE) {
+                                argument = Character.valueOf((char) 0);
                             } else if (parameterType == Uri.class) {
-                                arguments.add(Uri.fromParts("example", "example", null));
+                                argument = Uri.fromParts("example", "example", null);
                             } else if (parameterType == ContentValues.class) {
-                                arguments.add(new ContentValues());
+                                argument = new ContentValues();
                             } else if (parameterType == ArrayList.class) {
-                                arguments.add(new ArrayList());
-                            } else {
+                                argument = new ArrayList<>();
+                            } else if ("android.content.AttributionSource"
+                                    .equals(parameterType.getName())) {
                                 int romInitializationSentinel =
                                         RomUtils.INITIALIZATION_SENTINEL;
                                 int sdkVersion = Build.VERSION.SDK_INT;
@@ -141,16 +149,17 @@ public final class BinderTransactionCodeResolver {
                                         || (sdkVersion == 30
                                                 && Build.VERSION.PREVIEW_SDK_INT > 0))
                                         && parameterType == AttributionSource.class) {
-                                    arguments.add(new AttributionSource.Builder(0)
+                                    argument = new AttributionSource.Builder(0)
                                             .setPackageName("example")
                                             .setAttributionTag("example")
-                                            .build());
+                                            .build();
                                 } else {
-                                    arguments.add(null);
+                                    argument = null;
                                 }
-                                parameterIndex++;
+                            } else {
+                                argument = null;
                             }
-                            parameterIndex++;
+                            arguments.add(argument);
                         }
                         try {
                             proxyMethod.invoke(generatedProxy, arguments.toArray());
@@ -169,12 +178,8 @@ public final class BinderTransactionCodeResolver {
                 }
                 if (transactionCode != -1) {
                     transactionCodes.add(Integer.valueOf(transactionCode));
-                    Logger logger = Logger.INSTANCE;
-                    Object[] logArguments = {
-                            interfaceName, method.getName(), Integer.valueOf(transactionCode)};
-                    logger.getClass();
-                    Log.v(logger.tag, String.format(Locale.ENGLISH,
-                            "transact code for %s#%s is %d", logArguments));
+                    Logger.debug("transact code for %s#%s is %d", interfaceName,
+                            method.getName(), Integer.valueOf(transactionCode));
                 } else {
                     Logger.INSTANCE.warn("transact code for %s#%s not found",
                             interfaceName, method.getName());

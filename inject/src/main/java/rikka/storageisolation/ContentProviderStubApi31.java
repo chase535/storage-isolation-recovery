@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.os.ICancellationSignal;
 import java.util.HashSet;
 
+/** Android 12 (API 31) provider ABI, unchanged through Android 17 (API 37). */
 public final class ContentProviderStubApi31 extends ContentProviderNative implements InterceptableBinder<IContentProvider> {
     public static final HashSet<Integer> INTERCEPTED_TRANSACTION_CODES;
     public final IContentProvider originalProvider;

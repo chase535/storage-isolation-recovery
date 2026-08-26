@@ -1,6 +1,6 @@
 package android.os;
 
-/** Compile-only minimum of the hidden IVold ABI used by the hook. */
+/** Compile-only API 30-37 minimum of the hidden IVold ABI used by the hook. */
 public interface IVold extends IInterface {
     void remountUid(int uid, int remountMode) throws RemoteException;
 

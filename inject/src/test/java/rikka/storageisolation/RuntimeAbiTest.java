@@ -124,6 +124,12 @@ final class RuntimeAbiTest {
                 "ART_METHOD_SIZE", "ART_METHOD_BIAS"}) {
             assertNotNull(bypass.getDeclaredField(field));
         }
+        assertNotNull(Class.forName(
+                "org.lsposed.hiddenapibypass.CoreRuntimeClassLoader", false,
+                RuntimeAbiTest.class.getClassLoader()));
+        assertNotNull(Class.forName(
+                "org.lsposed.hiddenapibypass.DexFieldLayout", false,
+                RuntimeAbiTest.class.getClassLoader()));
         assertStaticMethod(bypass, "invokeBypass", Object.class,
                 Class.class, Object.class, String.class, Object[].class);
         assertStaticMethod(bypass, "addHiddenApiExemptions", void.class, String[].class);
