@@ -52,9 +52,22 @@ check_magisk_version() {
   elif [ "$FLAVOR" == "zygisk" ]; then
     ui_print "- Installing Enhanced mode for Storage Isolation (Zygisk version)"
 
-    if [ "$MAGISK_VER_CODE" -lt 23014 ]; then
+    ZYGISK_NEXT_PROP=/data/adb/modules/zygisksu/module.prop
+    [ -f /data/adb/modules_update/zygisksu/module.prop ] && \
+      ZYGISK_NEXT_PROP=/data/adb/modules_update/zygisksu/module.prop
+    if [ -f "$ZYGISK_NEXT_PROP" ]; then
+      ZYGISK_NEXT_VERSION_CODE=$(sed -n 's/^versionCode=//p' "$ZYGISK_NEXT_PROP" | head -n 1)
+      case "$ZYGISK_NEXT_VERSION_CODE" in
+        ''|*[!0-9]*) abort "! Invalid Zygisk Next versionCode" ;;
+      esac
+      if [ "$ZYGISK_NEXT_VERSION_CODE" -lt 843 ]; then
+        abort "! Requires Zygisk Next 1.5.0-843 or newer"
+      fi
+      ui_print "- Zygisk Next version code: $ZYGISK_NEXT_VERSION_CODE"
+    elif [ -z "$MAGISK_VER_CODE" ] || [ "$MAGISK_VER_CODE" -lt 27000 ]; then
       ui_print "*********************************************************"
-      ui_print "! Zygisk requires Magisk 23014+"
+      ui_print "! Zygisk API v5 requires Magisk 27.0+"
+      ui_print "! Or install Zygisk Next 1.5.0-843+"
       abort "*********************************************************"
     fi
   else

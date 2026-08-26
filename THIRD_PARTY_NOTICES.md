@@ -24,9 +24,11 @@ Android Open Source Project releases and remain licensed under Apache License
 2.0. A copy is available at
 [`licenses/AndroidX-Apache-2.0.txt`](licenses/AndroidX-Apache-2.0.txt).
 
-`native/vendor/zygisk/zygisk.hpp` is the official Zygisk public API v2 header.
-Copyright 2022-2023 John "topjohnwu" Wu; licensed under the ISC license. A
-copy is available at [`licenses/Zygisk-ISC.txt`](licenses/Zygisk-ISC.txt).
+`native/vendor/zygisk/zygisk.hpp` is the official Zygisk public API v5 header
+from `topjohnwu/zygisk-module-sample` commit
+`8ce26128f81baaed0b969aaf7f52f886b61af4ab`. Copyright 2022-2023 John
+"topjohnwu" Wu; licensed under the ISC license. A copy is available at
+[`licenses/Zygisk-ISC.txt`](licenses/Zygisk-ISC.txt).
 
 `native/vendor/xhook` is the source of iQIYI xHook v1.2.0, restored because
 the original native hook used that exact source dependency. Most files are

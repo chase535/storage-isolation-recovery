@@ -41,6 +41,10 @@ released Android 17/API 37 ABI from the immutable AOSP release contract. This
 Magisk ZIP is not an APK and
 therefore does not declare a `targetSdkVersion`.
 
+The native payload advertises the official Zygisk API v5 ABI. Installation
+accepts Magisk 27.0+ with built-in Zygisk, or Zygisk Next 1.5.0-843+ on its
+supported root implementations.
+
 This subproject is independently source-buildable, but the installed enhancement
 module is not a standalone replacement for the Storage Isolation application.
 At runtime it requires a compatible app/core service (server version 348 or

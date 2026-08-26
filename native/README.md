@@ -7,16 +7,18 @@ The host-testable `storage_isolation_native_core` target implements argument
 parsing, runtime paths, the companion protocol and file-descriptor transport.
 Android builds additionally produce:
 
-- `libstorage-isolation.so`: the Zygisk API-v2 module and companion entry,
+- `libstorage-isolation.so`: the Zygisk API-v5 module and companion entry,
   runtime DEX loader, Binder bridge transactions 10001/10005/10006, ART/JNI Binder
   interception, scoped libc PLT hooks, and MediaProvider FUSE JNI hooks.
 - `libstarter.so`: the PIE starter which prepares the private runtime tmpfs,
   waits for zygote and starts the newest installed daemon with
   `--from-zygisk`.
 
-`vendor/zygisk/zygisk.hpp` is the official API-v2 header vendored under its
-ISC license. Other third-party provenance is recorded by the repository's
-license and notice files.
+`vendor/zygisk/zygisk.hpp` is the official API-v5 header from upstream commit
+`8ce26128f81baaed0b969aaf7f52f886b61af4ab`, vendored under its ISC license.
+The standard module path is compatible with Zygisk Next 1.5.0-843; its separate,
+draft init-process module API is not copied into this project. Other third-party
+provenance is recorded by the repository's license and notice files.
 
 Run the portable native tests from the repository root:
 

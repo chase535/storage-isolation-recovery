@@ -3,5 +3,5 @@ name=Zygisk - Enhanced mode for Storage Isolation
 version=v29.0.1
 versionCode=89
 author=Rikka
-description=Enable Enhanced mode for Storage Isolation. This module requires Magisk 24.0+ and Zygisk enabled.
+description=Enable Enhanced mode for Storage Isolation. Uses Zygisk API v5 and supports Zygisk Next 1.5.0-843.
 updateJson=https://rikkaapps.github.io/release/si_zygisk.json

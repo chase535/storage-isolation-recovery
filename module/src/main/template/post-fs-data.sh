@@ -4,7 +4,17 @@ FLAVOR=zygisk
 
 log -p i -t "StorageIsolation" "post-fs-data ($FLAVOR)"
 
-if [ "$ZYGISK_ENABLED" = false ] && [ "$FLAVOR" = "zygisk" ]; then
+ZYGISK_NEXT_DIR=/data/adb/modules/zygisksu
+ZYGISK_NEXT_ENABLED=false
+if [ -f "$ZYGISK_NEXT_DIR/module.prop" ] &&
+  [ ! -f "$ZYGISK_NEXT_DIR/disable" ] &&
+  [ ! -f "$ZYGISK_NEXT_DIR/remove" ]; then
+  ZYGISK_NEXT_ENABLED=true
+fi
+
+if [ "$ZYGISK_ENABLED" = false ] &&
+  [ "$ZYGISK_NEXT_ENABLED" = false ] &&
+  [ "$FLAVOR" = "zygisk" ]; then
   log -p w -t "StorageIsolation" "Zygisk is disabled, skip zygisk-flavor script"
   exit 1
 fi

@@ -72,6 +72,8 @@ SDK Platform 37.0 revision 2，并对照正式发布的 `android-17.0.0_r1` AOSP
 
 当前验证范围是 Android 11-17（API 30-37）。可复现 Release 构建固定使用正式发布、
 并已校验哈希的 API 37 `android.jar`；hidden ABI 另按正式 AOSP release 契约验证。
+Native 模块使用官方 Zygisk API v5，并以 Zygisk Next 1.5.0-843 的标准 Zygisk
+模块加载路径作为兼容目标；没有复制其另行提供、仍处于草案阶段的闭源扩展 API。
 `compileSdk` 只决定编译时可见的公开 API，不限制 DEX 在较新系统上加载。模块 ZIP
 不是 APK、没有
 `AndroidManifest.xml`，因此不存在可设置的模块 `targetSdk`；注入后适用的是宿主

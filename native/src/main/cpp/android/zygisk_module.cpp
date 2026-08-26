@@ -26,6 +26,9 @@
 namespace storage_isolation::android_adapter {
 namespace {
 
+static_assert(ZYGISK_API_VERSION == 5,
+              "Storage Isolation requires the official Zygisk API v5 header");
+
 constexpr jint kBridgeTransaction = 0x5f5f5352;
 constexpr const char* kSystemClass = "rikka/storageisolation/SystemProcess";
 constexpr const char* kMediaClass =
@@ -48,7 +51,12 @@ bool receive_dex(int socket, DexHandle& result) {
         return false;
     }
     result.size = decode_wire_int32(size);
-    return result.size > 0;
+    if (result.size <= 0) {
+        ::close(result.descriptor);
+        result.descriptor = -1;
+        return false;
+    }
+    return true;
 }
 
 void finish_companion_session(int socket) {

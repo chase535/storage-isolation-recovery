@@ -59,7 +59,11 @@ compatibility boundary.
 
 These checks statically verify the released Android 17 ABI and build-time ABI
 selection. Android 17 device/emulator integration testing is still pending and
-requires a Magisk/Zygisk release that explicitly supports that system version.
+requires a Zygisk implementation that explicitly supports that system version.
+The native module now advertises the official Zygisk API v5 ABI and targets the
+standard module loader in Zygisk Next 1.5.0-843, whose release adds Android 17
+QPR2 Beta 3 and HyperOS Runtime support. Zygisk Next's separate draft API for
+init-spawned non-zygote services is intentionally not bundled or used.
 ART/JNI, Binder, MediaProvider and vendor-specific filesystem behavior cannot
 be proven solely from host CI.
 
