@@ -35,9 +35,7 @@ jobs:
           cache: "gradle"
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@main
-        with:
-          cache-provider: external
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Install host build dependencies
         env:
