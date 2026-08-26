@@ -10,8 +10,9 @@ Android builds additionally produce:
 - `libstorage-isolation.so`: the Zygisk API-v5 module and companion entry,
   runtime DEX loader, Binder bridge transactions 10001/10005/10006, ART/JNI Binder
   interception, scoped libc PLT hooks, and MediaProvider FUSE JNI hooks.
-- `libstarter.so`: the PIE starter which prepares the private runtime tmpfs,
-  waits for zygote and starts the newest installed daemon with
+- `libstarter.so`: the PIE starter which removes legacy runtime mounts, clears
+  and recreates the private per-boot state directory, waits for zygote and
+  starts the newest installed daemon with
   `--from-zygisk`.
 
 `vendor/zygisk/zygisk.hpp` is the official API-v5 header from upstream commit

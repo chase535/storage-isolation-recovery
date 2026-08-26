@@ -2,11 +2,13 @@
 
 #include "storage_isolation/paths.hpp"
 
+#if !defined(NDEBUG)
 #include <android/log.h>
+#include <cstring>
+#endif
 #include <array>
 #include <cerrno>
 #include <cstdio>
-#include <cstring>
 #include <dirent.h>
 #include <fcntl.h>
 #include <optional>
@@ -21,11 +23,17 @@ namespace si = storage_isolation;
 
 namespace {
 
+#if !defined(NDEBUG)
 constexpr char kLogTag[] = "StorageRedirectStarter";
+#endif
 
 void log_error(const char* operation) {
+#if defined(NDEBUG)
+    (void) operation;
+#else
     __android_log_print(ANDROID_LOG_ERROR, kLogTag, "%s failed: %d (%s)",
                         operation, errno, std::strerror(errno));
+#endif
 }
 
 bool process_exists_with_name(std::string_view expected) {
@@ -59,46 +67,49 @@ bool process_exists_with_name(std::string_view expected) {
     return found;
 }
 
-void detect_kernel_su() {
-    std::array<char, 4096> executable{};
-    const ssize_t length = ::readlink("/proc/self/exe", executable.data(),
-                                      executable.size() - 1);
-    if (length < 0) {
-        log_error("readlink");
-        return;
-    }
-    executable[static_cast<std::size_t>(length)] = '\0';
-    if (std::strstr(executable.data(), "zygisksu") != nullptr) {
-        __android_log_print(ANDROID_LOG_INFO, kLogTag,
-                            "KernelSU detected!");
-    } else {
-        __android_log_print(ANDROID_LOG_WARN, kLogTag,
-                            "KernelSU not found, should be Magisk!");
-    }
-}
+bool prepare_runtime_directory() {
+    const char* path = si::kRuntimeStateDirectory.data();
 
-void prepare_runtime_directory() {
-    if (::umount(si::kRuntimeStateDirectory.data()) != 0) {
+    // Remove the tmpfs used by older releases. The runtime state only contains
+    // per-UID marker files, so a private on-disk directory has the same protocol
+    // semantics without adding a mount visible in application mountinfo.
+    if (::umount2(path, MNT_DETACH) != 0 && errno != EINVAL && errno != ENOENT) {
         log_error("umount runtime state");
     }
-    if (::unlink(si::kRuntimeStateDirectory.data()) != 0) {
-        log_error("unlink runtime state");
+
+    if (DIR* directory = ::opendir(path)) {
+        const int descriptor = ::dirfd(directory);
+        while (const auto* entry = ::readdir(directory)) {
+            if (entry->d_name[0] == '.' &&
+                (entry->d_name[1] == '\0' ||
+                 (entry->d_name[1] == '.' && entry->d_name[2] == '\0'))) {
+                continue;
+            }
+            if (::unlinkat(descriptor, entry->d_name, 0) != 0) {
+                log_error("remove runtime marker");
+            }
+        }
+        ::closedir(directory);
+    } else if (errno != ENOENT) {
+        log_error("open runtime state");
     }
-    if (::mkdir(si::kRuntimeStateDirectory.data(), 0755) != 0) {
+
+    if (::mkdir(path, 0700) != 0 && errno != EEXIST) {
         log_error("mkdir runtime state");
+        return false;
     }
-    if (::mount("tmpfs", si::kRuntimeStateDirectory.data(), "tmpfs", 0,
-                "mode=0755") != 0) {
-        log_error("mount runtime state tmpfs");
+    if (::chmod(path, 0700) != 0) {
+        log_error("chmod runtime state");
+        return false;
     }
+    return true;
 }
 
 }  // namespace
 
 int main() {
     (void) ::daemon(0, 0);
-    detect_kernel_su();
-    prepare_runtime_directory();
+    if (!prepare_runtime_directory()) return 1;
 
     const pid_t child = ::fork();
     if (child > 0) return 0;

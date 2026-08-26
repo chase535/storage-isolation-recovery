@@ -745,10 +745,29 @@ val verifyGeneratedPayloads = tasks.register("verifyGeneratedPayloads") {
                     check(hasNonZeroElfEntry(elf)) {
                         "${abi.name}/libstarter.so is not an executable PIE"
                     }
+                    listOf(
+                        "StorageRedirectStarter",
+                        "KernelSU not found, should be Magisk!",
+                        "zygisksu",
+                    ).forEach { leakedString ->
+                        check(leakedString !in elfStrings) {
+                            "${abi.name}/$name leaks release marker: $leakedString"
+                        }
+                    }
                 } else {
                     listOf("zygisk_module_entry", "zygisk_companion_entry").forEach { symbol ->
                         check(symbol in elfStrings) {
                             "${abi.name}/$name does not export $symbol"
+                        }
+                    }
+                    listOf(
+                        "sui.dex",
+                        "StorageRedirectInject",
+                        "libstorage-isolation.so",
+                        "StorageIsolationModule",
+                    ).forEach { leakedString ->
+                        check(leakedString !in elfStrings) {
+                            "${abi.name}/$name leaks release marker: $leakedString"
                         }
                     }
                 }

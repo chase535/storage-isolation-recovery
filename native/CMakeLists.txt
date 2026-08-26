@@ -62,15 +62,20 @@ if(ANDROID)
     target_compile_features(storage-isolation PRIVATE cxx_std_20)
     target_compile_options(storage-isolation PRIVATE
         -Wall -Wextra -Werror=format -fvisibility=hidden
-        -fvisibility-inlines-hidden -ffunction-sections -fdata-sections
+        -fvisibility-inlines-hidden -fno-rtti -ffunction-sections -fdata-sections
     )
     target_link_options(storage-isolation PRIVATE
-        -Wl,--gc-sections -Wl,--hash-style=both
+        -Wl,--gc-sections -Wl,--hash-style=both -Wl,--exclude-libs,ALL
         -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384
     )
     set_target_properties(storage-isolation PROPERTIES
         OUTPUT_NAME "storage-isolation"
+        NO_SONAME TRUE
         LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
+    )
+
+    target_compile_options(storage_isolation_native_core PRIVATE
+        -fvisibility=hidden -fvisibility-inlines-hidden
     )
 
     add_executable(starter src/main/cpp/android/starter_main.cpp)

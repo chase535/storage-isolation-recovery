@@ -86,9 +86,9 @@ bool create_dex_cache() {
     }
 
     const auto size = static_cast<size_t>(source_size);
-    const int cache_fd = create_region("sui.dex", size);
+    const int cache_fd = create_region("classes.dex", size);
     if (cache_fd < 0) {
-        SI_LOGE("ashmem_create_region %s failed with %d: %s", "sui.dex",
+        SI_LOGE("ashmem_create_region %s failed with %d: %s", "classes.dex",
                 errno, std::strerror(errno));
         ::dlclose(libcutils);
         ::close(source_fd);
