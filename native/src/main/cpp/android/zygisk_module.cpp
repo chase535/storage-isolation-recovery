@@ -9,6 +9,8 @@
 #include "storage_isolation/paths.hpp"
 #include "storage_isolation/protocol.hpp"
 
+#include <sys/types.h>
+
 #include <zygisk.hpp>
 
 #include <sys/system_properties.h>

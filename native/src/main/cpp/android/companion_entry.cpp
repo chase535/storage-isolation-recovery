@@ -22,6 +22,7 @@
 #include <limits>
 #include <mutex>
 #include <sys/mman.h>
+#include <sys/types.h>
 #include <unistd.h>
 
 namespace storage_isolation::android_adapter {
