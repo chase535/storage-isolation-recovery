@@ -87,7 +87,7 @@ void log_access(const char* operation, const char* path, int result,
 
 template <typename Function>
 Function original_or_libc(Function original, Function libc_function,
-                          const char* symbol) {
+                          [[maybe_unused]] const char* symbol) {
     if (original != nullptr) return original;
     SI_LOGW("%s is null", symbol);
     return libc_function;

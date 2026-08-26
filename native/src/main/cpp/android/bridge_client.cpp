@@ -111,7 +111,8 @@ void recycle(JNIEnv* env, jobject parcel) {
     env->DeleteLocalRef(parcel);
 }
 
-bool clear_transaction_exception(JNIEnv* env, const char* operation) {
+bool clear_transaction_exception(JNIEnv* env,
+                                 [[maybe_unused]] const char* operation) {
     jthrowable exception = env->ExceptionOccurred();
     if (exception == nullptr) return false;
     env->ExceptionClear();

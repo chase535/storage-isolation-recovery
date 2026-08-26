@@ -347,7 +347,8 @@ int android_api_level() {
     return api_level;
 }
 
-bool clear_pending_exception(JNIEnv* env, const char* operation) {
+bool clear_pending_exception(JNIEnv* env,
+                             [[maybe_unused]] const char* operation) {
     if (!env->ExceptionCheck()) return false;
     SI_LOGE("%s failed with Java exception", operation);
     env->ExceptionDescribe();

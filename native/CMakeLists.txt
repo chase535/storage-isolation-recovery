@@ -61,7 +61,7 @@ if(ANDROID)
     )
     target_compile_features(storage-isolation PRIVATE cxx_std_20)
     target_compile_options(storage-isolation PRIVATE
-        -Wall -Wextra -Werror=format -fvisibility=hidden
+        -Wall -Wextra -Werror -fvisibility=hidden
         -fvisibility-inlines-hidden -fno-rtti -ffunction-sections -fdata-sections
     )
     target_link_options(storage-isolation PRIVATE
@@ -86,7 +86,7 @@ if(ANDROID)
         STORAGE_ISOLATION_BUILD_STARTER=1
     )
     target_compile_options(starter PRIVATE
-        -Wall -Wextra -Werror=format -ffunction-sections -fdata-sections
+        -Wall -Wextra -Werror -ffunction-sections -fdata-sections
     )
     target_link_options(starter PRIVATE
         -Wl,--gc-sections
