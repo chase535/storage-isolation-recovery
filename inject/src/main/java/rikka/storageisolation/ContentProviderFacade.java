@@ -24,7 +24,7 @@ public final class ContentProviderFacade implements IContentProvider {
     /*
      * The original Android build generated these forwarding slots while
      * desugaring the compile-only IContentProvider union. Keeping them as Java
-     * makes the same Android 6-13 facade ABI explicit in this standalone build.
+     * makes the same Android 11-13 facade ABI explicit in this standalone build.
      * Calls are not expected to reach these slots: the holder is marshalled
      * through asBinder(), where ContentProviderBinderHook intercepts the provider transaction.
      */

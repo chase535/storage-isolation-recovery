@@ -8,11 +8,12 @@
 
 namespace storage_isolation {
 
-// Values 1 and 2 are part of the Zygisk companion wire protocol.
+// Values 1 through 3 are part of the Zygisk companion wire protocol.
 enum class CompanionCommand : std::int32_t {
     finish = 0,
     get_dex = 1,
     check_enabled_for_uid = 2,
+    get_bridge_transaction = 3,
 };
 
 // Private Binder transactions exposed by the v29 application-side core
@@ -26,6 +27,20 @@ enum class CoreTransaction : std::int32_t {
 };
 
 inline constexpr std::int32_t kModuleVersionCode = 89;
+
+// ActivityManager accepts private transaction codes outside its public AIDL
+// range. Derive a fresh positive value at every boot so unprivileged apps
+// cannot identify this bridge by probing one permanent magic number.
+[[nodiscard]] constexpr std::int32_t bridge_transaction_from_random(
+    std::uint32_t random) noexcept {
+    return static_cast<std::int32_t>(0x60000000U |
+                                     (random & 0x1fffffffU));
+}
+
+[[nodiscard]] constexpr bool is_bridge_transaction(
+    std::int32_t value) noexcept {
+    return (static_cast<std::uint32_t>(value) & 0xe0000000U) == 0x60000000U;
+}
 
 inline constexpr std::size_t kWireInt32Size = 4;
 

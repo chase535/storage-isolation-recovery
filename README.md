@@ -60,8 +60,8 @@ module/build/distributions/storage-isolation-zygisk-v29.0.1.zip.sha256
 （保留动态 ABI 名称）。JDK 26 添加、旧 R8 无法读取的可选参数元数据会在 R8 输入
 JAR 中以纯 Java class-file 转换移除，不改变方法描述符或字节码逻辑。随后用 NDK 的
 Release 配置生成
-`libstarter.so` 及四 ABI 的 `libstorage-isolation.so`。恢复出的原始运行日志仍按原
-控制流保留。随后会校验 DEX 入口、ELF 架构/导出、64 位 ELF 的 16 KiB
+`libstarter.so` 及四 ABI 的 `libstorage-isolation.so`。Release 产物会关闭 native
+调试日志和 xHook 内部日志。随后会校验 DEX 入口、ELF 架构/导出、64 位 ELF 的 16 KiB
 `PT_LOAD` 对齐、ZIP 文件清单和每个文件的 SHA-256。GitHub Actions 在现有
 `check` 中验证 API 30-37 的 hidden-ABI 契约；Android 17/API 37 同时固定官方
 SDK Platform 37.0 revision 2，并对照正式发布的 `android-17.0.0_r1` AOSP 接口。
@@ -70,7 +70,8 @@ SDK Platform 37.0 revision 2，并对照正式发布的 `android-17.0.0_r1` AOSP
 
 ## Android 兼容范围
 
-当前验证范围是 Android 11-17（API 30-37）。可复现 Release 构建固定使用正式发布、
+最低安装与构建 API 均为 Android 11（API 30），Android 10 及以下不再支持。当前验证
+范围是 Android 11-17（API 30-37）。可复现 Release 构建固定使用正式发布、
 并已校验哈希的 API 37 `android.jar`；hidden ABI 另按正式 AOSP release 契约验证。
 Native 模块使用官方 Zygisk API v5，并以 Zygisk Next 1.5.0-843 的标准 Zygisk
 模块加载路径作为兼容目标；没有复制其另行提供、仍处于草案阶段的闭源扩展 API。

@@ -1,6 +1,8 @@
 #if defined(__ANDROID__) && defined(STORAGE_ISOLATION_BUILD_STARTER)
 
+#include "storage_isolation/fd_transport.hpp"
 #include "storage_isolation/paths.hpp"
+#include "storage_isolation/protocol.hpp"
 
 #if !defined(NDEBUG)
 #include <android/log.h>
@@ -15,6 +17,7 @@
 #include <string>
 #include <string_view>
 #include <sys/mount.h>
+#include <sys/random.h>
 #include <sys/stat.h>
 #include <unistd.h>
 #include <vector>
@@ -105,11 +108,47 @@ bool prepare_runtime_directory() {
     return true;
 }
 
+bool create_bridge_transaction() {
+    std::uint32_t random = 0;
+    auto* destination = reinterpret_cast<std::byte*>(&random);
+    std::size_t offset = 0;
+    while (offset < sizeof(random)) {
+        const auto count = ::getrandom(destination + offset,
+                                       sizeof(random) - offset, 0);
+        if (count < 0) {
+            if (errno == EINTR) continue;
+            log_error("generate bridge transaction");
+            return false;
+        }
+        if (count == 0) return false;
+        offset += static_cast<std::size_t>(count);
+    }
+
+    const auto bytes = si::encode_wire_int32(
+        si::bridge_transaction_from_random(random));
+    const int descriptor = ::open(si::kBridgeTransactionPath.data(),
+                                  O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC,
+                                  0600);
+    if (descriptor < 0) {
+        log_error("create bridge transaction");
+        return false;
+    }
+    const bool written = si::write_exact(descriptor, bytes);
+    const int close_result = ::close(descriptor);
+    if (!written || close_result != 0) {
+        log_error("write bridge transaction");
+        (void) ::unlink(si::kBridgeTransactionPath.data());
+        return false;
+    }
+    return true;
+}
+
 }  // namespace
 
 int main() {
     (void) ::daemon(0, 0);
     if (!prepare_runtime_directory()) return 1;
+    if (!create_bridge_transaction()) return 1;
 
     const pid_t child = ::fork();
     if (child > 0) return 0;

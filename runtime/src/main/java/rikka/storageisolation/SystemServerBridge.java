@@ -17,9 +17,10 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import rikka.parcelablelist.ParcelableListSlice;
 
-/** Handles the private {@code __SR} system-server Binder transaction. */
+/** Handles the private system-server Binder bridge. */
 public final class SystemServerBridge {
     public static final String DESCRIPTOR = "android.app.IActivityManager";
+    /** Compatibility transaction used by the external root management daemon. */
     public static final int TRANSACTION = 0x5f5f5352;
 
     public static final int ACTION_SEND_BINDER = 1;
@@ -88,7 +89,10 @@ public final class SystemServerBridge {
                     reply.writeNoException();
                     reply.writeString(RuntimeState.moduleVersionName);
                     reply.writeInt(RuntimeState.moduleVersionCode);
-                    reply.writeString(RuntimeState.moduleVariant);
+                    String variant = RuntimeState.moduleVariant;
+                    int separator = variant.lastIndexOf(':');
+                    reply.writeString(separator > 0
+                            ? variant.substring(0, separator) : variant);
                 }
                 return true;
             case ACTION_GET_INSTALLED_PACKAGES:

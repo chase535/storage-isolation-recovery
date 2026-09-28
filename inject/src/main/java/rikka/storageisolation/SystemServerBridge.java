@@ -134,7 +134,10 @@ public final class SystemServerBridge {
                 reply.writeNoException();
                 reply.writeString(RuntimeState.moduleVersionName);
                 reply.writeInt(RuntimeState.moduleVersionCode);
-                reply.writeString(RuntimeState.moduleVariant);
+                String variant = RuntimeState.moduleVariant;
+                int separator = variant.lastIndexOf(':');
+                reply.writeString(separator > 0
+                        ? variant.substring(0, separator) : variant);
             }
             return true;
         }

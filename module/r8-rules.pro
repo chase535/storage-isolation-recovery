@@ -47,7 +47,7 @@
 }
 
 # The framework invokes this facade through different hidden IContentProvider
-# method unions on Android 6 through 13. R8's closed-world analysis cannot see
+# method unions on Android 11 through 13. R8's closed-world analysis cannot see
 # those OS-version-dependent calls and would otherwise remove older overloads.
 -keep,allowobfuscation,allowoptimization class rikka.storageisolation.ContentProviderFacade
 -keepclassmembers,allowoptimization class rikka.storageisolation.ContentProviderFacade {

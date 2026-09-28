@@ -1,9 +1,8 @@
 # Android 11-17 compatibility matrix
 
-The module validates the runtime ABI families used on Android 11 through the
-released Android 17 platform. This range is separate from `androidMinSdk=23`: the latter
-is the DEX/NDK link floor retained from v29, while API 30-37 is the actively
-audited runtime range.
+The module supports Android 11 through the released Android 17 platform. Both
+the DEX/NDK minimum and the install-time version check are API 30; compatibility
+code that wrote a DEX to disk on older Android releases has been removed.
 
 | Android | API | `IContentProvider` operation identity | Package queries | MediaProvider FUSE hook | Validation |
 |---|---:|---|---|---|---|

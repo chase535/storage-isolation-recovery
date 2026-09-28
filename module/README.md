@@ -40,6 +40,8 @@ normal CI `check` validates the API 30-37 hidden-ABI matrix, including the
 released Android 17/API 37 ABI from the immutable AOSP release contract. This
 Magisk ZIP is not an APK and
 therefore does not declare a `targetSdkVersion`.
+Both the install-time check and the DEX/NDK build floor are Android 11/API 30;
+Android 10 and earlier are not supported.
 
 The native payload advertises the official Zygisk API v5 ABI. Installation
 accepts Magisk 27.0+ with built-in Zygisk, or Zygisk Next 1.5.0-843+ on its

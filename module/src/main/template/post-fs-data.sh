@@ -2,8 +2,6 @@
 MODDIR=${0%/*}
 FLAVOR=zygisk
 
-log -p i -t "StorageIsolation" "post-fs-data ($FLAVOR)"
-
 ZYGISK_NEXT_DIR=/data/adb/modules/zygisksu
 ZYGISK_NEXT_ENABLED=false
 if [ -f "$ZYGISK_NEXT_DIR/module.prop" ] &&

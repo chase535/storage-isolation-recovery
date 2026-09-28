@@ -43,8 +43,14 @@ void protocol_test() {
     const auto check = si::encode_wire_int32(2);
     assert(si::decode_companion_command(check) ==
            si::CompanionCommand::check_enabled_for_uid);
-    assert(!si::decode_companion_command(
-        si::encode_wire_int32(3)));
+    const auto bridge = si::encode_wire_int32(3);
+    assert(si::decode_companion_command(bridge) ==
+           si::CompanionCommand::get_bridge_transaction);
+    assert(!si::decode_companion_command(si::encode_wire_int32(4)));
+    assert(si::is_bridge_transaction(
+        si::bridge_transaction_from_random(0x12345678U)));
+    assert(si::bridge_transaction_from_random(0U) == 0x60000000);
+    assert(si::bridge_transaction_from_random(0xffffffffU) == 0x7fffffff);
     assert(si::decode_wire_int32(
                si::encode_wire_int32(-1234567)) == -1234567);
     assert(si::decode_enabled_response(
@@ -121,10 +127,10 @@ void android_11_to_17_compatibility_test() {
     using si::MediaFuseOpenContract;
 
     for (int api_level = 30; api_level <= 37; ++api_level) {
-        assert(si::file_hook_library_pattern(api_level) ==
+        (void) api_level;
+        assert(si::file_hook_library_pattern() ==
                ".*/libopenjdkd*\\.so$");
     }
-    assert(si::file_hook_library_pattern(23) == ".*\\.so$");
 
     assert(si::classify_media_fuse_method(
                "insertFileIfNecessaryForFuse",

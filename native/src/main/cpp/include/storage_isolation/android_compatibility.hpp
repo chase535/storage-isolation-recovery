@@ -4,15 +4,12 @@
 
 namespace storage_isolation {
 
-// Android 7 and newer keep java.io and libcore's Linux native methods in
-// libopenjdk. The library moved into the ART APEX on current releases. Debug
+// Android 11 and newer keep java.io and libcore's Linux native methods in
+// libopenjdk. The library lives in the ART APEX on current releases. Debug
 // ART builds use libopenjdkd, so match the release/debug pair without depending
 // on its partition. In POSIX basic regex syntax, d* also matches no suffix.
-[[nodiscard]] constexpr std::string_view file_hook_library_pattern(
-    int android_api_level) noexcept {
-    return android_api_level >= 24
-        ? ".*/libopenjdkd*\\.so$"
-        : ".*\\.so$";
+[[nodiscard]] constexpr std::string_view file_hook_library_pattern() noexcept {
+    return ".*/libopenjdkd*\\.so$";
 }
 
 enum class MediaFuseMethodKind {

@@ -31,7 +31,9 @@ namespace {
 static_assert(ZYGISK_API_VERSION == 5,
               "Storage Isolation requires the official Zygisk API v5 header");
 
-constexpr jint kBridgeTransaction = 0x5f5f5352;
+// The external core daemon uses the recovered v29 transaction for root-only
+// management actions. App-side action 2 uses the per-boot transaction instead.
+constexpr jint kManagementBridgeTransaction = 0x5f5f5352;
 constexpr const char* kSystemClass = "rikka/storageisolation/SystemProcess";
 constexpr const char* kMediaClass =
     "rikka/storageisolation/MediaProviderProcess";
@@ -61,25 +63,45 @@ bool receive_dex(int socket, DexHandle& result) {
     return true;
 }
 
+bool receive_bridge_transaction(int socket, jint& result) {
+    std::array<std::byte, kWireInt32Size> reply{};
+    if (!read_exact(socket, reply)) return false;
+    const auto transaction = decode_wire_int32(reply);
+    if (!is_bridge_transaction(transaction)) return false;
+    result = static_cast<jint>(transaction);
+    return true;
+}
+
 void finish_companion_session(int socket) {
     const auto finish = encode_wire_int32(
         static_cast<std::int32_t>(CompanionCommand::finish));
     (void) write_exact(socket, finish);
 }
 
-bool request_dex(zygisk::Api* api, DexHandle& result) {
+bool request_dex(zygisk::Api* api, DexHandle& result,
+                 jint& bridge_transaction) {
     const int socket = api ? api->connectCompanion() : -1;
     if (socket < 0) return false;
     const auto command = encode_wire_int32(
         static_cast<std::int32_t>(CompanionCommand::get_dex));
-    const bool ok = write_exact(socket, command) && receive_dex(socket, result);
+    const auto get_bridge = encode_wire_int32(static_cast<std::int32_t>(
+        CompanionCommand::get_bridge_transaction));
+    const bool dex_ok = write_exact(socket, command) &&
+                        receive_dex(socket, result);
+    const bool ok = dex_ok && write_exact(socket, get_bridge) &&
+                    receive_bridge_transaction(socket, bridge_transaction);
     finish_companion_session(socket);
     ::close(socket);
+    if (!ok && result.descriptor >= 0) {
+        ::close(result.descriptor);
+        result.descriptor = -1;
+    }
     return ok;
 }
 
 bool request_app_state(zygisk::Api* api, std::uint32_t uid,
-                       DexHandle& dex, bool& enabled) {
+                       DexHandle& dex, bool& enabled,
+                       jint& bridge_transaction) {
     enabled = false;
     const int socket = api ? api->connectCompanion() : -1;
     if (socket < 0) return false;
@@ -88,6 +110,8 @@ bool request_app_state(zygisk::Api* api, std::uint32_t uid,
     const auto check_uid = encode_wire_int32(static_cast<std::int32_t>(
         CompanionCommand::check_enabled_for_uid));
     const auto request = encode_wire_int32(static_cast<std::int32_t>(uid));
+    const auto get_bridge = encode_wire_int32(static_cast<std::int32_t>(
+        CompanionCommand::get_bridge_transaction));
     std::array<std::byte, kWireInt32Size> reply{};
     const bool dex_ok = write_exact(socket, get_dex) &&
                         receive_dex(socket, dex);
@@ -95,6 +119,9 @@ bool request_app_state(zygisk::Api* api, std::uint32_t uid,
                             write_exact(socket, request) &&
                             read_exact(socket, reply);
     if (enabled_ok) enabled = decode_enabled_response(reply);
+    if (enabled_ok && write_exact(socket, get_bridge)) {
+        (void) receive_bridge_transaction(socket, bridge_transaction);
+    }
     finish_companion_session(socket);
     ::close(socket);
     return dex_ok;
@@ -109,9 +136,9 @@ std::string read_java_string(JNIEnv* env, jstring value) {
     return result;
 }
 
-std::vector<std::string> system_arguments() {
+std::vector<std::string> system_arguments(jint bridge_transaction) {
     return {"--version-code=89", "--version-name=v29.0.1",
-            "--variant=zygisk"};
+            "--variant=zygisk:" + std::to_string(bridge_transaction)};
 }
 
 std::vector<std::string> provider_arguments() {
@@ -120,7 +147,6 @@ std::vector<std::string> provider_arguments() {
 
 void add_ext_data_rw_gid(JNIEnv* env, jintArray& gids) {
     constexpr jint kExtDataRw = 1078;
-    if (android_runtime::android_api_level() <= 29) return;
 
     const jsize count = gids == nullptr ? 0 : env->GetArrayLength(gids);
     if (env->ExceptionCheck()) {
@@ -159,6 +185,7 @@ void add_ext_data_rw_gid(JNIEnv* env, jintArray& gids) {
 
 jclass system_class = nullptr;
 jmethodID system_exec_transact = nullptr;
+jint system_bridge_transaction = 0;
 
 bool handle_system_transaction(jboolean* result, JNIEnv* env, jobject,
                                va_list arguments) {
@@ -166,7 +193,9 @@ bool handle_system_transaction(jboolean* result, JNIEnv* env, jobject,
     va_copy(inspect, arguments);
     const jint code = va_arg(inspect, jint);
     va_end(inspect);
-    if (code != kBridgeTransaction || !system_class ||
+    if ((code != kManagementBridgeTransaction &&
+         code != system_bridge_transaction) ||
+        !system_class ||
         !system_exec_transact) {
         return false;
     }
@@ -180,7 +209,10 @@ bool handle_system_transaction(jboolean* result, JNIEnv* env, jobject,
 }
 
 bool install_system_runtime(JNIEnv* env, android_runtime::DexRuntime& dex) {
-    if (!dex.invoke(env, kSystemClass, system_arguments())) return false;
+    if (!dex.invoke(env, kSystemClass,
+                    system_arguments(system_bridge_transaction))) {
+        return false;
+    }
     jclass local = dex.find_class(env, kSystemClass);
     if (!local) return false;
     system_exec_transact =
@@ -231,7 +263,8 @@ public:
         DexHandle handle;
         bool enabled = false;
         if (uid_ >= 0 && request_app_state(
-                api_, static_cast<std::uint32_t>(uid_), handle, enabled)) {
+                api_, static_cast<std::uint32_t>(uid_), handle, enabled,
+                bridge_transaction_)) {
             map_dex(handle);
         }
         if (enabled) {
@@ -244,7 +277,13 @@ public:
             api_->setOption(zygisk::DLCLOSE_MODULE_LIBRARY);
             return;
         }
+        if (bridge_transaction_ == 0) {
+            dex_.reset();
+            api_->setOption(zygisk::DLCLOSE_MODULE_LIBRARY);
+            return;
+        }
 
+        bridge_client::set_bridge_transaction(bridge_transaction_);
         auto option_strings =
             bridge_client::request_process_options(env_, package_name_,
                                                    process_name_);
@@ -252,6 +291,11 @@ public:
         option_views.reserve(option_strings.size());
         for (const auto& option : option_strings) option_views.emplace_back(option);
         FeatureOptions features = parse_feature_options(option_views);
+
+        if (!features.media_provider_hook &&
+            !features.download_provider_hook) {
+            dex_.reset();
+        }
 
         JavaVM* vm = nullptr;
         env_->GetJavaVM(&vm);
@@ -280,6 +324,7 @@ public:
 
     void preServerSpecialize(zygisk::ServerSpecializeArgs*) override {
         prepare_dex();
+        system_bridge_transaction = bridge_transaction_;
     }
 
     void postServerSpecialize(const zygisk::ServerSpecializeArgs*) override {
@@ -300,7 +345,7 @@ private:
 
     void prepare_dex() {
         DexHandle handle;
-        if (!request_dex(api_, handle)) {
+        if (!request_dex(api_, handle, bridge_transaction_)) {
             SI_LOGE("failed to receive runtime DEX from companion");
             return;
         }
@@ -312,6 +357,7 @@ private:
     jint uid_ = -1;
     jint mount_external_ = 0;
     bool child_zygote_ = false;
+    jint bridge_transaction_ = 0;
     std::string process_name_;
     std::string package_name_;
     std::unique_ptr<android_runtime::DexRuntime> dex_;

@@ -35,11 +35,11 @@ check_arch() {
 }
 
 check_android_version() {
-  if [ "$API" -ge 23 ]; then
+  if [ "$API" -ge 30 ]; then
     ui_print "- Android SDK version: $API"
   else
     ui_print "*********************************************************"
-    ui_print "! Requires Android 6.0 (API 23) or above"
+    ui_print "! Requires Android 11 (API 30) or above"
     abort "*********************************************************"
   fi
 }

@@ -1,40 +1,18 @@
 #include "android_runtime.hpp"
 
 #include "logging.hpp"
-#include "storage_isolation/paths.hpp"
 
 #include <dlfcn.h>
 #include <elf.h>
-#include <fcntl.h>
 #include <link.h>
 #include <sys/mman.h>
-#include <sys/stat.h>
-#include <sys/system_properties.h>
 #include <unistd.h>
 
-#include <cerrno>
 #include <cstddef>
-#include <cstdlib>
-#include <cstdio>
 #include <cstring>
 
 namespace storage_isolation::android_runtime {
 namespace {
-
-bool write_all(int descriptor, const void* data, std::size_t size) {
-    const auto* bytes = static_cast<const std::byte*>(data);
-    while (size != 0U) {
-        const auto written = ::write(descriptor, bytes, size);
-        if (written < 0) {
-            if (errno == EINTR) continue;
-            return false;
-        }
-        if (written == 0) return false;
-        bytes += written;
-        size -= static_cast<std::size_t>(written);
-    }
-    return true;
-}
 
 jobject system_class_loader(JNIEnv* env) {
     jclass type = env->FindClass("java/lang/ClassLoader");
@@ -212,53 +190,19 @@ bool DexRuntime::initialize(JNIEnv* env) {
 
     jclass loader_class = nullptr;
     jobject local_loader = nullptr;
-    if (android_api_level() >= 26) {
-        loader_class = env->FindClass("dalvik/system/InMemoryDexClassLoader");
-        if (loader_class != nullptr) {
-            const jmethodID constructor = env->GetMethodID(
-                loader_class, "<init>",
-                "(Ljava/nio/ByteBuffer;Ljava/lang/ClassLoader;)V");
-            jobject buffer = !env->ExceptionCheck() && constructor
-                ? env->NewDirectByteBuffer(address_, size_)
-                : nullptr;
-            if (constructor && buffer) {
-                local_loader = env->NewObject(loader_class, constructor, buffer,
-                                              parent);
-            }
-            if (buffer) env->DeleteLocalRef(buffer);
+    loader_class = env->FindClass("dalvik/system/InMemoryDexClassLoader");
+    if (loader_class != nullptr) {
+        const jmethodID constructor = env->GetMethodID(
+            loader_class, "<init>",
+            "(Ljava/nio/ByteBuffer;Ljava/lang/ClassLoader;)V");
+        jobject buffer = !env->ExceptionCheck() && constructor
+            ? env->NewDirectByteBuffer(address_, size_)
+            : nullptr;
+        if (constructor && buffer) {
+            local_loader = env->NewObject(loader_class, constructor, buffer,
+                                          parent);
         }
-    } else {
-        ::mkdir("/data/system/storage-isolation", 0700);
-        ::mkdir(kInstalledOatDirectory.data(), 0700);
-        const int output = ::open(kInstalledDexPath.data(),
-                                  O_CREAT | O_WRONLY | O_TRUNC | O_CLOEXEC,
-                                  0600);
-        if (output >= 0) {
-            const bool ok = write_all(output, address_, size_);
-            ::close(output);
-            if (ok) {
-                loader_class = env->FindClass("dalvik/system/DexClassLoader");
-                const jmethodID constructor = loader_class
-                    ? env->GetMethodID(
-                          loader_class, "<init>",
-                          "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;"
-                          "Ljava/lang/ClassLoader;)V")
-                    : nullptr;
-                jstring path = !env->ExceptionCheck() && constructor
-                    ? env->NewStringUTF(kInstalledDexPath.data())
-                    : nullptr;
-                jstring optimized = !env->ExceptionCheck() && path
-                    ? env->NewStringUTF(kInstalledOatDirectory.data())
-                    : nullptr;
-                if (constructor && path && optimized) {
-                    local_loader = env->NewObject(loader_class, constructor,
-                                                  path, optimized, nullptr,
-                                                  parent);
-                }
-                if (optimized) env->DeleteLocalRef(optimized);
-                if (path) env->DeleteLocalRef(path);
-            }
-        }
+        if (buffer) env->DeleteLocalRef(buffer);
     }
 
     if (clear_pending_exception(env, "create DEX class loader") ||
@@ -335,16 +279,6 @@ bool DexRuntime::invoke(JNIEnv* env, const char* class_name,
     env->DeleteLocalRef(string_class);
     env->DeleteLocalRef(target);
     return !failed;
-}
-
-int android_api_level() {
-    static int api_level = 0;
-    if (api_level != 0) return api_level;
-    char value[PROP_VALUE_MAX + 1]{};
-    if (__system_property_get("ro.build.version.sdk", value) > 0) {
-        api_level = std::atoi(value);
-    }
-    return api_level;
 }
 
 bool clear_pending_exception(JNIEnv* env,

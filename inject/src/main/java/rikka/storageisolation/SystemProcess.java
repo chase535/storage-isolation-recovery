@@ -45,6 +45,25 @@ public final class SystemProcess extends ServiceManagerHook {
         if (data == null) {
             return false;
         }
+        int originalPosition = data.dataPosition();
+        boolean authorized = true;
+        try {
+            data.enforceInterface("android.app.IActivityManager");
+            if (data.readInt() == 2) {
+                String variant = RuntimeState.moduleVariant;
+                int separator = variant.lastIndexOf(':');
+                authorized = separator > 0
+                        && transactionCode == Integer.parseInt(
+                                variant.substring(separator + 1));
+            }
+        } catch (Throwable malformedTransaction) {
+            authorized = false;
+        } finally {
+            data.setDataPosition(originalPosition);
+        }
+        if (!authorized) {
+            return false;
+        }
         try {
             BRIDGE.getClass();
             handled = SystemServerBridge.onTransact(data, reply);

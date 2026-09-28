@@ -531,11 +531,7 @@ void install_file_hooks(zygisk::Api* api, const FileHookOptions& options,
     repair_cross_device_rename = options.fix_rename;
     isolation_enabled = options.isolation;
     if (!options.monitor && !options.fix_rename) return;
-    // Android 7+ routes java.io/libcore operations through libopenjdk. Android
-    // 6 needs the original broad fallback because that PLT boundary does not
-    // exist there.
-    const char* libraries = file_hook_library_pattern(
-        android_runtime::android_api_level()).data();
+    const char* libraries = file_hook_library_pattern().data();
 #define SI_HOOK(symbol, function, original)                                \
     do {                                                                   \
         if (xhook_register(libraries, symbol,                              \

@@ -12,7 +12,6 @@
 namespace storage_isolation::bridge_client {
 namespace {
 
-constexpr jint kBridgeTransaction = 0x5f5f5352;
 constexpr jint kGetBinderAction = 2;
 // The original v29 module gave the app-side core service up to roughly six
 // seconds to become ready during early boot. Returning after only a few
@@ -43,6 +42,7 @@ struct Methods {
     jmethodID create_string_array = nullptr;
     jmethodID transact = nullptr;
     jobject service = nullptr;
+    jint bridge_transaction = 0;
 };
 
 Methods methods;
@@ -143,6 +143,13 @@ jobject obtain_service_once(JNIEnv* env) {
         return service;
     }
 
+    jint bridge_transaction = 0;
+    {
+        std::lock_guard lock(methods.mutex);
+        bridge_transaction = methods.bridge_transaction;
+    }
+    if (bridge_transaction == 0) return nullptr;
+
     jstring activity = env->NewStringUTF("activity");
     jobject activity_manager = activity
         ? env->CallStaticObjectMethod(methods.service_manager,
@@ -164,7 +171,7 @@ jobject obtain_service_once(JNIEnv* env) {
         env->CallVoidMethod(data, methods.write_token, descriptor);
         env->CallVoidMethod(data, methods.write_int, kGetBinderAction);
         const jboolean handled = env->CallBooleanMethod(
-            activity_manager, methods.transact, kBridgeTransaction, data,
+            activity_manager, methods.transact, bridge_transaction, data,
             reply, 0);
         if (handled && !env->ExceptionCheck()) {
             env->CallVoidMethod(reply, methods.read_exception);
@@ -277,6 +284,15 @@ std::vector<std::string> request_process_options_once(
 }
 
 }  // namespace
+
+void set_bridge_transaction(jint transaction) {
+    std::lock_guard lock(methods.mutex);
+    if (methods.bridge_transaction == transaction) return;
+    methods.bridge_transaction = transaction;
+    // This function runs before the first lookup in each specialized process,
+    // so there cannot be a live cached reference from a previous boot token.
+    methods.service = nullptr;
+}
 
 std::vector<std::string> request_process_options(
     JNIEnv* env, const std::string& package, const std::string& process) {

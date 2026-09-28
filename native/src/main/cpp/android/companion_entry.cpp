@@ -140,6 +140,19 @@ void serve_enabled_check(int client_fd) {
     write_wire_int32(client_fd, ::access(marker.c_str(), F_OK) == 0 ? 1 : 0);
 }
 
+bool serve_bridge_transaction(int client_fd) {
+    const int descriptor = ::open(kBridgeTransactionPath.data(),
+                                  O_RDONLY | O_CLOEXEC);
+    if (descriptor < 0) return false;
+    std::array<std::byte, kWireInt32Size> bytes{};
+    const bool read = read_exact(descriptor, bytes);
+    ::close(descriptor);
+    if (!read || !is_bridge_transaction(decode_wire_int32(bytes))) {
+        return false;
+    }
+    return write_exact(client_fd, bytes);
+}
+
 }  // namespace
 
 void handle_companion_client(int client_fd) {
@@ -156,6 +169,9 @@ void handle_companion_client(int client_fd) {
                 break;
             case CompanionCommand::check_enabled_for_uid:
                 serve_enabled_check(client_fd);
+                break;
+            case CompanionCommand::get_bridge_transaction:
+                if (!serve_bridge_transaction(client_fd)) return;
                 break;
         }
     }

@@ -36,6 +36,9 @@ std::optional<CompanionCommand> decode_companion_command(
         case static_cast<std::int32_t>(
             CompanionCommand::check_enabled_for_uid):
             return CompanionCommand::check_enabled_for_uid;
+        case static_cast<std::int32_t>(
+            CompanionCommand::get_bridge_transaction):
+            return CompanionCommand::get_bridge_transaction;
         default:
             return std::nullopt;
     }

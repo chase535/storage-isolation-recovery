@@ -103,7 +103,7 @@ bool install(JavaVM* vm, JNIEnv* env, TransactionCallback callback) {
     replacement_env_table = new JNINativeInterface(*env->functions);
     replacement_env_table->CallBooleanMethodV = call_boolean;
 
-    if (android_runtime::android_api_level() >= 26 && install_art_override()) {
+    if (install_art_override()) {
         SI_LOGI("installed ART JNI override table");
         return true;
     }

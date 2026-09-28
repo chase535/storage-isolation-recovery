@@ -32,11 +32,18 @@ extern "C" {
 
 extern android_LogPriority xh_log_priority;
 
+#if defined(XH_LOG_DISABLED)
+#define XH_LOG_DEBUG(fmt, ...) do { if (0) __android_log_print(ANDROID_LOG_DEBUG, "", fmt, ##__VA_ARGS__); } while (0)
+#define XH_LOG_INFO(fmt, ...)  do { if (0) __android_log_print(ANDROID_LOG_INFO,  "", fmt, ##__VA_ARGS__); } while (0)
+#define XH_LOG_WARN(fmt, ...)  do { if (0) __android_log_print(ANDROID_LOG_WARN,  "", fmt, ##__VA_ARGS__); } while (0)
+#define XH_LOG_ERROR(fmt, ...) do { if (0) __android_log_print(ANDROID_LOG_ERROR, "", fmt, ##__VA_ARGS__); } while (0)
+#else
 #define XH_LOG_TAG "xhook"
 #define XH_LOG_DEBUG(fmt, ...) do{if(xh_log_priority <= ANDROID_LOG_DEBUG) __android_log_print(ANDROID_LOG_DEBUG, XH_LOG_TAG, fmt, ##__VA_ARGS__);}while(0)
 #define XH_LOG_INFO(fmt, ...)  do{if(xh_log_priority <= ANDROID_LOG_INFO)  __android_log_print(ANDROID_LOG_INFO,  XH_LOG_TAG, fmt, ##__VA_ARGS__);}while(0)
 #define XH_LOG_WARN(fmt, ...)  do{if(xh_log_priority <= ANDROID_LOG_WARN)  __android_log_print(ANDROID_LOG_WARN,  XH_LOG_TAG, fmt, ##__VA_ARGS__);}while(0)
 #define XH_LOG_ERROR(fmt, ...) do{if(xh_log_priority <= ANDROID_LOG_ERROR) __android_log_print(ANDROID_LOG_ERROR, XH_LOG_TAG, fmt, ##__VA_ARGS__);}while(0)
+#endif
 
 #ifdef __cplusplus
 }

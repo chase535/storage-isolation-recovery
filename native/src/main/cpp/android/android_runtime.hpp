@@ -28,7 +28,6 @@ private:
     jmethodID find_class_ = nullptr;
 };
 
-int android_api_level();
 bool clear_pending_exception(JNIEnv* env, const char* operation);
 void* find_loaded_symbol(const char* name);
 

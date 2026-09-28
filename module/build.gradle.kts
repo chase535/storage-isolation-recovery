@@ -140,7 +140,9 @@ val verifyAndroidToolchain = tasks.register("verifyAndroidToolchain") {
         check(androidSupportedApiMax.toInt() == androidRuntimeContractApi.toInt())
         check(androidRuntimeContractApi.toInt() == androidPinnedCompileApi.toInt())
         check(androidSupportedApiMin.toInt() <= androidPinnedCompileApi.toInt())
-        check(androidMinSdk.toInt() <= androidSupportedApiMin.toInt())
+        check(androidMinSdk.toInt() == androidSupportedApiMin.toInt()) {
+            "minSdk must equal the supported floor API $androidSupportedApiMin"
+        }
         val sdk = androidSdkRoot.get()
         check(javaExecutable.isFile) { "missing Java launcher: $javaExecutable" }
         check(d8Jar.get().isFile) { "missing Build Tools D8 library: ${d8Jar.get()}" }

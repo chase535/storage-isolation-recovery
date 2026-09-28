@@ -7,6 +7,7 @@
 
 namespace storage_isolation::bridge_client {
 
+void set_bridge_transaction(jint transaction);
 std::vector<std::string> request_process_options(JNIEnv* env,
                                                  const std::string& package,
                                                  const std::string& process);

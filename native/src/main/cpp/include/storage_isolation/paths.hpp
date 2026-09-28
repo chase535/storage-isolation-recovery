@@ -12,14 +12,12 @@ inline constexpr std::string_view kStateRoot =
     "/data/adb/storage-isolation";
 inline constexpr std::string_view kRuntimeStateDirectory =
     "/data/adb/storage-isolation/.tmp";
+inline constexpr std::string_view kBridgeTransactionPath =
+    "/data/adb/storage-isolation/.tmp/.bridge";
 inline constexpr std::string_view kDaemonDirectory =
     "/data/adb/storage-isolation/bin";
 inline constexpr std::string_view kModuleDexPath =
     "/data/adb/modules/zygisk-storage-isolation/main.dex";
-inline constexpr std::string_view kInstalledDexPath =
-    "/data/system/storage-isolation/main.dex";
-inline constexpr std::string_view kInstalledOatDirectory =
-    "/data/system/storage-isolation/oat";
 
 std::string enabled_marker_path(std::uint32_t uid);
 

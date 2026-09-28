@@ -28,13 +28,12 @@ if(ANDROID)
         vendor/xhook/xhook.c
         vendor/xhook/xh_core.c
         vendor/xhook/xh_elf.c
-        vendor/xhook/xh_jni.c
         vendor/xhook/xh_log.c
         vendor/xhook/xh_util.c
-        vendor/xhook/xh_version.c
     )
     target_include_directories(xhook PUBLIC vendor/xhook)
     target_compile_features(xhook PRIVATE c_std_11)
+    target_compile_definitions(xhook PRIVATE XH_LOG_DISABLED=1)
     target_compile_options(xhook PRIVATE
         -Wall -Wextra -fvisibility=hidden
     )
